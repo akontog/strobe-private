@@ -1,0 +1,21 @@
+{
+  "sessionId": "session-2026-11-20-11-51-54",
+  "app": "geometry-lab",
+  "startedAt": "2026-11-20T09:51:54.743Z",
+  "endedAt": "2026-11-20T09:52:08.508Z",
+  "teacherId": "antonis",
+  "students": [
+    "pp"
+  ],
+  "studentScores": [
+    {
+      "student": "pp",
+      "score": 0
+    }
+  ],
+  "activity": "1.8 Ισοσκελές: Διχοτόμος = Διάμεσος = Ύψος (🧮)",
+  "activityId": "1.8",
+  "chatEnabled": false,
+  "scoreVisible": true,
+  "feedbackEnabled": false
+}

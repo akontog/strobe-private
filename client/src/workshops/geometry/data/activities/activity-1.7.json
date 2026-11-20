@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "activity",
+  "language": "el",
+  "resources": [
+    {
+      "id": "dataset-triangleCongruenceCriteria",
+      "type": "activity-data",
+      "config": {
+        "settings": {},
+        "data": {
+          "bankLabel": "Συνθήκες προς αντιστοίχιση",
+          "scoreCorrect": 1,
+          "scoreIncorrect": 0,
+          "groups": [
+            {
+              "id": "congruence-criterion",
+              "title": "Κριτήριο ισότητας"
+            },
+            {
+              "id": "not-sufficient",
+              "title": "Δεν αρκεί από μόνο του"
+            }
+          ],
+          "items": [
+            {
+              "id": "side-angle-side",
+              "content": "Δύο πλευρές και η περιεχόμενη τους γωνία ίσες.",
+              "correctGroupId": "congruence-criterion"
+            },
+            {
+              "id": "angle-side-angle",
+              "content": "Μία πλευρά και οι δύο προσκείμενες γωνίες ίσες.",
+              "correctGroupId": "congruence-criterion"
+            },
+            {
+              "id": "side-side-side",
+              "content": "Οι τρεις πλευρές ίσες.",
+              "correctGroupId": "congruence-criterion"
+            },
+            {
+              "id": "side-and-opposite-angle",
+              "content": "Μία πλευρά και η απέναντι γωνία ίσες.",
+              "correctGroupId": "not-sufficient"
+            },
+            {
+              "id": "three-angles",
+              "content": "Οι τρεις γωνίες ίσες.",
+              "correctGroupId": "not-sufficient"
+            },
+            {
+              "id": "two-sides",
+              "content": "Δύο πλευρές ίσες.",
+              "correctGroupId": "not-sufficient"
+            },
+            {
+              "id": "side-side-nonincluded-angle",
+              "content": "Δύο πλευρές και μία γωνία ίσες.",
+              "correctGroupId": "not-sufficient"
+            },
+            {
+              "id": "one-side-one-angle",
+              "content": "Μία πλευρά και μία γωνία ίσες.",
+              "correctGroupId": "not-sufficient"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "activity-content-1.7",
+      "type": "activity-content",
+      "region": "center",
+      "config": {
+        "settings": {},
+        "data": {
+          "bankLabel": "Συνθήκες"
+        }
+      }
+    },
+    {
+      "id": "geometry-congruent-triangles-1.7",
+      "type": "plot-widget",
+      "region": "left",
+      "config": {
+        "settings": {
+          "width": 280,
+          "height": 260,
+          "xMin": -7,
+          "xMax": 7,
+          "yMin": -4,
+          "yMax": 5,
+          "showGrid": true,
+          "showLegend": false,
+          "title": "",
+          "accessibleLabel": "Δύο ίσα τρίγωνα ΑΒΓ και ΔΕΖ",
+          "axisLabels": {
+            "x": "x",
+            "y": "y"
+          },
+          "graphItems": [
+            { "id": "a", "type": "point", "x": -5, "y": -2, "label": "Α", "showCoordinates": false },
+            { "id": "b", "type": "point", "x": -2, "y": -2, "label": "Β", "showCoordinates": false },
+            { "id": "g", "type": "point", "x": -4, "y": 1, "label": "Γ", "showCoordinates": false },
+            { "id": "d", "type": "point", "x": 1, "y": -2, "label": "Δ", "showCoordinates": false },
+            { "id": "e", "type": "point", "x": 4, "y": -2, "label": "Ε", "showCoordinates": false },
+            { "id": "z", "type": "point", "x": 2, "y": 1, "label": "Ζ", "showCoordinates": false },
+            { "id": "ab", "type": "segment", "x1": -5, "y1": -2, "x2": -2, "y2": -2 },
+            { "id": "bg", "type": "segment", "x1": -2, "y1": -2, "x2": -4, "y2": 1 },
+            { "id": "ga", "type": "segment", "x1": -4, "y1": 1, "x2": -5, "y2": -2 },
+            { "id": "de", "type": "segment", "x1": 1, "y1": -2, "x2": 4, "y2": -2 },
+            { "id": "ez", "type": "segment", "x1": 4, "y1": -2, "x2": 2, "y2": 1 },
+            { "id": "zd", "type": "segment", "x1": 2, "y1": 1, "x2": 1, "y2": -2 }
+          ],
+          "showTicks": false
+        }
+      }
+    }
+  ],
+  "activity": {
+    "id": "1.7",
+    "code": "1.7",
+    "title": "Κριτήρια ισότητας τριγώνων 🧩",
+    "objective": "Βρες ποιες συνθήκες αρκούν για ισότητα τριγώνων.",
+    "theory": {"title":"Ισότητα τριγώνων","content":"Ίσα τρίγωνα έχουν ίσες αντίστοιχες πλευρές και γωνίες. Κριτήρια: Πλευρά–Γωνία–Πλευρά με την περιεχόμενη γωνία, Γωνία–Πλευρά–Γωνία ή Πλευρά–Πλευρά–Πλευρά."},
+    "mode": "placement-board",
+    "usesResources": [
+      "dataset-triangleCongruenceCriteria",
+      "activity-content-1.7",
+      "geometry-congruent-triangles-1.7"
+    ]
+  }
+}

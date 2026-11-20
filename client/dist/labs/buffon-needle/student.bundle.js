@@ -2139,6 +2139,8 @@ var import_react42 = __toESM(require_react(), 1);
 
 // client/src/shared/components/resources/GeoGebra.jsx
 var import_react43 = __toESM(require_react(), 1);
+var EMPTY_COMMANDS = Object.freeze([]);
+var EMPTY_FIXED_OBJECT_NAMES = Object.freeze([]);
 
 // client/src/shared/components/resources/VisionCollaborationBoard.jsx
 var import_react44 = __toESM(require_react(), 1);

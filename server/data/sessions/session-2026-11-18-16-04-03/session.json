@@ -1,0 +1,21 @@
+{
+  "sessionId": "session-2026-11-18-16-04-03",
+  "app": "geometry-lab",
+  "startedAt": "2026-11-18T14:04:03.706Z",
+  "endedAt": "2026-11-18T14:04:19.902Z",
+  "teacherId": "antonis",
+  "students": [
+    "pp"
+  ],
+  "studentScores": [
+    {
+      "student": "pp",
+      "score": 0
+    }
+  ],
+  "activity": "1.6 Μέσο και ύψος σε σκαληνό τρίγωνο (🧮)",
+  "activityId": "1.6",
+  "chatEnabled": false,
+  "scoreVisible": true,
+  "feedbackEnabled": false
+}

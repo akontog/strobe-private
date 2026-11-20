@@ -17,7 +17,6 @@ import {
   useSessionInputLogger
 } from '../../shared/components';
 import { resolveWorkshopDocument } from '../../shared/components/activities/activityDocument';
-import { getTheoryPath } from '../../shared/components/primitives/workshopTheory';
 import storedActivityData from './data/activities.json';
 const standaloneActivityDocuments = Object.values(import.meta.glob('./data/activities/*.json', {
   eager: true,
@@ -222,7 +221,7 @@ export default function App({ role = 'student' }) {
       />
       <section className="common-zone lab-zone">
         <FullScreenButton />
-        <TheoryButton theory={getTheoryPath(activity.theoryId)} />
+        <TheoryButton theory={activity.theory} />
         <SharedCommonZoneLayout leftPanel={isGeoGebraActivity ? null : (
           <aside className="lab-card lab-card--panel" style={{ flex: '0 1 320px', maxWidth: 320, width: '100%' }}>
             {assignedAngle ? (

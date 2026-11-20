@@ -1,10 +1,11 @@
 ﻿import React, { useEffect, useRef, useState } from 'react';
 import { readIdentitySnapshot } from '../menu/identityStorage';
 import { useSessionInputLogger } from '../activities/SessionLogContext';
-import { requestRealtimeAck } from '../../utils/realtimeAck';
 import './GeoGebra.css';
 
 const GEO_SCRIPT_URL = 'https://www.geogebra.org/apps/deployggb.js';
+const EMPTY_COMMANDS = Object.freeze([]);
+const EMPTY_FIXED_OBJECT_NAMES = Object.freeze([]);
 
 function loadScriptOnce(selector, src, dataName) {
   if (selector()) {
@@ -148,8 +149,8 @@ export default function GeoGebra({
   showZoomButtons = false, // Shows GeoGebra's zoom controls.
   showFullscreenButton = false, // Shows GeoGebra's fullscreen control.
   showSuggestionButtons = false, // Shows GeoGebra's suggestion controls.
-  initialCommands = [], // Creates an activity-specific starter construction in each shared board.
-  fixedObjectNames = [], // Keeps starter construction objects fixed while participants work.
+  initialCommands = EMPTY_COMMANDS, // Creates an activity-specific starter construction in each shared board.
+  fixedObjectNames = EMPTY_FIXED_OBJECT_NAMES, // Keeps starter construction objects fixed while participants work.
   onConnectionChange, // Receives connection status changes.
   onObjectsChange, // Receives construction object changes.
   onPermissionsChange // Receives permission changes.
@@ -211,24 +212,6 @@ export default function GeoGebra({
       activeElement.blur();
     }
   }, [canEditBoard]);
-
-  useEffect(() => {
-    const clearBeforeSession = (event) => {
-      if (!event.detail?.clear || !canEditBoard) return;
-      updateTimersRef.current.forEach((timer) => clearTimeout(timer));
-      updateTimersRef.current.clear();
-      pendingObjectTimersRef.current.forEach((timer) => clearTimeout(timer));
-      pendingObjectTimersRef.current.clear();
-      event.detail.waitUntil(requestRealtimeAck(
-        socketRef.current,
-        'geogebra:clear',
-        'geogebra:clear:ack',
-        { roomId, sessionApp }
-      ));
-    };
-    window.addEventListener('strobe:session-starting', clearBeforeSession);
-    return () => window.removeEventListener('strobe:session-starting', clearBeforeSession);
-  }, [canEditBoard, roomId, sessionApp]);
 
   function emit(event, data) {
     if (!socketRef.current) {
@@ -370,10 +353,6 @@ export default function GeoGebra({
       timers.delete(key);
       const api = ggbApiRef.current;
       if (!api || applyingRemoteRef.current) {
-        return;
-      }
-
-      if (typeof api.isIndependent === 'function' && !api.isIndependent(key)) {
         return;
       }
 

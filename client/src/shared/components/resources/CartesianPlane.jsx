@@ -143,6 +143,7 @@ export default function CartesianPlane({
   const pendingEventsRef = useRef([]);
   const identityRef = useRef(readIdentitySnapshot({ nameFallback: 'Student', colorFallback: '#4ECDC4' }));
   const [participants, setParticipants] = useState([]);
+  const [teacherLoginName, setTeacherLoginName] = useState('');
   const [sharedSettings, setSharedSettings] = useState(null);
   const [pendingLinePoint, setPendingLinePoint] = useState(null);
   const [gestureLine, setGestureLine] = useState(null);
@@ -187,12 +188,32 @@ export default function CartesianPlane({
   const ownLines = participants.find((participant) => participant.own)?.lines || [];
   const distanceSummary = calculateCartesianDistances(ownPoints, activeTargets);
   const isTeacher = ['teacher', 'admin'].includes(String(session?.role || '').toLowerCase());
+  const getParticipantLabel = (participant) => (
+    isTeacher && participant.own && teacherLoginName ? teacherLoginName : participant.name
+  );
   const visibleLineParticipants = activeMode === 'lines' && !isTeacher
     ? participants.filter((participant) => participant.own)
     : participants;
   const visiblePointParticipants = (activeMode === 'lines' || connectPlacedPointsToFixedSegments) && !isTeacher
     ? participants.filter((participant) => participant.own)
     : participants;
+
+  useEffect(() => {
+    if (!isTeacher) {
+      setTeacherLoginName('');
+      return undefined;
+    }
+    let cancelled = false;
+    fetch('/api/auth/session', { cache: 'no-store' })
+      .then((response) => response.ok ? response.json() : null)
+      .then((payload) => {
+        if (!cancelled) setTeacherLoginName(String(payload?.username || '').trim());
+      })
+      .catch(() => {
+        if (!cancelled) setTeacherLoginName('');
+      });
+    return () => { cancelled = true; };
+  }, [isTeacher]);
 
   useEffect(() => {
     function syncIdentity() {
@@ -491,7 +512,7 @@ export default function CartesianPlane({
               textAnchor={labelOnRightEdge ? 'end' : 'start'}
               style={{ fill: participant.color || '#4ECDC4' }}
             >
-              {participant.name}
+                {getParticipantLabel(participant)}
             </text>
             </g>
           );
@@ -538,7 +559,7 @@ export default function CartesianPlane({
                   textAnchor={xToSvg(point.x) > width - padding - 140 ? 'end' : 'start'}
                   style={{ fill: participant.color || '#4ECDC4' }}
                 >
-                  {[placedPointLabel, participant.name].filter(Boolean).join(' · ')}
+                  {[placedPointLabel, getParticipantLabel(participant)].filter(Boolean).join(' · ')}
                 </text>
               ) : placedPointLabel ? (
                 <text className="cartesian-plane-resource__axis-number" x={xToSvg(point.x) + 12} y={yToSvg(point.y) - 12}>{placedPointLabel}</text>

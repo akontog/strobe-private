@@ -23,7 +23,6 @@ import {
   writeIdentityColor,
   writeIdentityName
 } from '../../shared/components';
-import { getTheoryPath } from '../../shared/components/primitives/workshopTheory';
 import { useSessionInputLogger } from '../../shared/components/activities/SessionLogContext';
 import { getAlgebraTileRegionScore } from '../../shared/components/resources/algebraTileScoring';
 import { SCORE_CORRECT, SCORE_INCORRECT, computeStudentScore, getAnswerFieldDefinitions } from './grading';
@@ -1071,7 +1070,7 @@ export default function App({ role = 'teacher' }) {
 
       <section className="common-zone lab-zone">
         <FullScreenButton />
-        <TheoryButton theory={getTheoryPath(activeActivity?.theoryId)} />
+        <TheoryButton theory={activeActivity?.theory} />
         <SharedCommonZoneLayout
           className={isGeogebraAreaActivity ? 'poly-neural-zone--geogebra' : ''}
           isGroupingMode={isGroupingActivity || isPolynomialTypeGroupingActivity}
