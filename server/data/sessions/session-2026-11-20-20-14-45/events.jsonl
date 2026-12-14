@@ -1,0 +1,5 @@
+{"seq":1,"t":1795198486332,"activity":"2.1 Αριθμός Όρων (🧩)","event":"student.joined","student":"pp","data":{}}
+{"seq":2,"t":1795198489370,"activity":"polynomial:2.1:classification","event":"grouping.item.moved","student":"pp","data":{"itemId":"poly-constant-1","from":"__bank__","to":"constant"}}
+{"seq":3,"t":1795198491677,"activity":"polynomial:2.1:classification","event":"grouping.item.moved","student":"pp","data":{"itemId":"poly-constant-3","from":"__bank__","to":"constant"}}
+{"seq":4,"t":1795198492608,"activity":"polynomial:2.1:classification","event":"grouping.item.moved","student":"pp","data":{"itemId":"poly-constant-2","from":"__bank__","to":"constant"}}
+{"seq":5,"t":1795198499275,"activity":"polynomial:2.1:classification","event":"grouping.item.moved","student":"pp","data":{"itemId":"poly-constant-3","from":"constant","to":"monomial"}}

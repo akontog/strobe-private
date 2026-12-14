@@ -12,6 +12,7 @@ export { default as OptionsGrid } from './resources/OptionsGrid';
 export { parseOptionsExpression } from './resources/OptionsGrid';
 export { default as ButtonGrid } from './resources/OptionsGrid';
 export { default as HeroTitle } from './primitives/HeroTitle';
+export { default as MarkdownContent } from './primitives/MarkdownContent';
 export { default as MathFormula } from './primitives/MathFormula';
 export {
   default as GroupsAccordion,

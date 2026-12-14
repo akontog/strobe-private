@@ -37,6 +37,7 @@ export default function GroupsAccordion({
   getDisplayName = defaultGetDisplayName,
   getIsConnected = defaultGetIsConnected,
   getRowStyle,
+  tableClassName = '',
   role = 'student',
   studentName = '',
   activity = '',
@@ -199,7 +200,7 @@ export default function GroupsAccordion({
   return (
     <Accordion title={resolvedTitle} icon={resolvedIcon} open={open}>
       <div className="students-accordion__content">
-        <table className="students-accordion__table">
+        <table className={`students-accordion__table ${tableClassName}`.trim()}>
           <thead>
             {safeHeaderGroups.length > 0 && (
               <tr>

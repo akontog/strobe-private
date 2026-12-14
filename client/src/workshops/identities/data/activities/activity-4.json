@@ -10,126 +10,53 @@
         "settings": {},
         "data": {
           "scoreCorrect": 1,
-          "scoreIncorrect": -0.5,
-          "items": [
+          "scoreIncorrect": 0,
+          "rows": [
             {
-              "id": "sum-square-expansion",
-              "formula": "\\alpha^2+2\\alpha\\beta+\\beta^2"
+              "id": "sum-cube-proof",
+              "title": "Κύβος αθροίσματος",
+              "items": [
+                { "id": "sum-1", "content": "(a + b)³", "initialOrder": 3, "correctOrder": 1 },
+                { "id": "sum-2", "content": "= (a + b)(a + b)²", "initialOrder": 1, "correctOrder": 2 },
+                { "id": "sum-3", "content": "= (a + b)(a² + 2ab + b²)", "initialOrder": 5, "correctOrder": 3 },
+                { "id": "sum-4", "content": "= a³ + 2a²b + ab² + a²b + 2ab² + b³", "initialOrder": 2, "correctOrder": 4 },
+                { "id": "sum-5", "content": "= a³ + 3a²b + 3ab² + b³", "initialOrder": 4, "correctOrder": 5 }
+              ]
             },
             {
-              "id": "difference-square-expansion",
-              "formula": "\\alpha^2-2\\alpha\\beta+\\beta^2"
-            },
-            {
-              "id": "sum-cube-expansion",
-              "formula": "\\alpha^3+3\\alpha^2\\beta+3\\alpha\\beta^2+\\beta^3"
-            },
-            {
-              "id": "difference-cube-expansion",
-              "formula": "\\alpha^3-3\\alpha^2\\beta+3\\alpha\\beta^2-\\beta^3"
-            },
-            {
-              "id": "squares-difference-expansion",
-              "formula": "\\alpha^2-\\beta^2"
+              "id": "difference-cube-proof",
+              "title": "Κύβος διαφοράς",
+              "items": [
+                { "id": "difference-1", "content": "(a − b)³", "initialOrder": 2, "correctOrder": 1 },
+                { "id": "difference-2", "content": "= (a − b)(a − b)²", "initialOrder": 5, "correctOrder": 2 },
+                { "id": "difference-3", "content": "= (a − b)(a² − 2ab + b²)", "initialOrder": 1, "correctOrder": 3 },
+                { "id": "difference-4", "content": "= a³ − 2a²b + ab² − a²b + 2ab² − b³", "initialOrder": 4, "correctOrder": 4 },
+                { "id": "difference-5", "content": "= a³ − 3a²b + 3ab² − b³", "initialOrder": 3, "correctOrder": 5 }
+              ]
             }
-          ],
-          "groups": [
-            {
-              "id": "sum-square",
-              "formula": "(\\alpha+\\beta)^2"
-            },
-            {
-              "id": "difference-square",
-              "formula": "(\\alpha-\\beta)^2"
-            },
-            {
-              "id": "sum-cube",
-              "formula": "(\\alpha+\\beta)^3"
-            },
-            {
-              "id": "difference-cube",
-              "formula": "(\\alpha-\\beta)^3"
-            },
-            {
-              "id": "squares-difference",
-              "formula": "(\\alpha+\\beta)(\\alpha-\\beta)"
-            }
-          ],
-          "correctAnswers": {
-            "sum-square-expansion": "sum-square",
-            "difference-square-expansion": "difference-square",
-            "sum-cube-expansion": "sum-cube",
-            "difference-cube-expansion": "difference-cube",
-            "squares-difference-expansion": "squares-difference"
-          }
+          ]
         }
       }
     },
     {
-      "id": "activity-4-resource-1",
-      "type": "grouping-drag-drop",
+      "id": "activity-3-resource-1",
+      "type": "ordering-board",
       "region": "center",
-      "config": {
-        "settings": {
-          "card": false,
-          "instruction": "Σύρε κάθε ανάπτυξη στην ταυτότητα που επαληθεύει.",
-          "bankLabel": "Αναπτύξεις προς αντιστοίχιση"
-        }
-      }
+      "config": { "settings": {} }
     }
   ],
   "activity": {
     "id": "4",
-    "theoryId": "algebraic-identities",
-    "code": "4.",
-    "title": "Αντιστοίχιση ταυτοτήτων",
-    "objective": "Αντιστοίχισε κάθε ταυτότητα με τη σωστή ανάπτυξή της.",
-    "resultMode": "identityMatching",
-    "mode": "identityMatching",
-    "usesResources": [
-      "activity-data-4",
-      "activity-4-resource-1"
-    ],
-    "labels": {
-      "identityLabel": "Ταυτότητα",
-      "identityVariantTitle": "Επιλογή ταυτότητας",
-      "chooseIdentityVariant": "Επιλέξτε ταυτότητα",
-      "coefficientOfTerm": "Συντελεστής όρου",
-      "exponentOf": "Εκθέτης του",
-      "inTerm": "στον όρο",
-      "identityAriaLabel": "Αλγεβρική ταυτότητα",
-      "term1": "1ος όρος",
-      "term2": "2ος όρος",
-      "term3": "3ος όρος",
-      "termCoefficient": "Συντελεστής όρου {{term}}",
-      "termDegreeA": "Εκθέτης του a (όρος {{term}})",
-      "termDegreeB": "Εκθέτης του b (όρος {{term}})",
-      "enterIdentityTerms": "Συμπλήρωσε όλους τους συντελεστές και εκθέτες για να εμφανιστεί η ανάπτυξη.",
-      "answer": "Απάντηση",
-      "check": "Έλεγχος",
-      "correctFeedback": "Σωστά! Η ταυτότητα είναι πλήρης.",
-      "incorrectFeedback": "Έλεγξε ξανά τους όρους της ανάπτυξης.",
-      "completeRightSide": "Συμπλήρωσε το δεξί μέλος της ταυτότητας.",
-      "studentMode": "Λειτουργία μαθητή",
-      "teacherMode": "Λειτουργία καθηγητή",
-      "activities": "Δραστηριότητα",
-      "chooseActivity": "Επιλογή δραστηριότητας",
-      "matchingInstruction": "Σύρε κάθε ανάπτυξη στην ταυτότητα που επαληθεύει.",
-      "studentTableTitle": "Πίνακας μαθητών",
-      "noStudents": "Δεν υπάρχουν ακόμη μαθητές.",
-      "resourceTable": {
-        "tilesColumn": "Πλακίδια",
-        "leftRegion": "Αριστερά",
-        "rightRegion": "Δεξιά",
-        "topRegion": "Πάνω",
-        "centerRegion": "Κέντρο",
-        "regionSeparator": " · ",
-        "emptyValue": "—",
-        "negativeSign": "−",
-        "positiveSign": "+",
-        "variableA": "a",
-        "variableB": "b"
-      }
-    }
+    "theory": {
+      "title": "Κύβος αθροίσματος και διαφοράς",
+      "content": "Με την επιμεριστική ιδιότητα και τις ταυτότητες του τετραγώνου αθροίσματος και διαφοράς, προκύπτουν: (a + b)³ = a³ + 3a²b + 3ab² + b³ και (a − b)³ = a³ − 3a²b + 3ab² − b³."
+    },
+    "instructions": "Βάλε στη σωστή σειρά τα βήματα που αποδεικνύουν τις ταυτότητες του κύβου αθροίσματος και του κύβου διαφοράς.",
+    "code": "3.",
+    "title": "Κύβος αθροίσματος και διαφοράς",
+    "objective": "Βάλε στη σωστή σειρά τα βήματα που αποδεικνύουν τις ταυτότητες του κύβου αθροίσματος και του κύβου διαφοράς.",
+    "mode": "ordering-board",
+    "resultMode": "identityOrdering",
+    "usesResources": ["activity-data-4", "activity-3-resource-1"]
   }
 }

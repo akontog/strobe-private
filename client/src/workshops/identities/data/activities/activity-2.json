@@ -4,236 +4,98 @@
   "language": "el",
   "resources": [
     {
-      "id": "activity-data-2",
-      "type": "activity-data",
-      "config": {
-        "settings": {},
-        "data": {
-          "scoreCorrect": 1,
-          "scoreIncorrect": -0.5,
-          "variants": [
-            {
-              "id": "sum-cube",
-              "label": "(α+β)^3",
-              "expression": "(\\alpha+\\beta)^3",
-              "objective": "Συμπλήρωσε τους συντελεστές και τους εκθέτες για την ανάπτυξη του κύβου αθροίσματος ή διαφοράς.",
-              "terms": [
-                {
-                  "variables": [
-                    {
-                      "key": "a",
-                      "symbol": "\\alpha",
-                      "label": "α"
-                    }
-                  ],
-                  "correctAnswers": {
-                    "coefficient": 1,
-                    "degreeA": 3
-                  }
-                },
-                {
-                  "variables": [
-                    {
-                      "key": "a",
-                      "symbol": "\\alpha",
-                      "label": "α"
-                    },
-                    {
-                      "key": "b",
-                      "symbol": "\\beta",
-                      "label": "β"
-                    }
-                  ],
-                  "correctAnswers": {
-                    "coefficient": 3,
-                    "degreeA": 2,
-                    "degreeB": 1
-                  }
-                },
-                {
-                  "variables": [
-                    {
-                      "key": "a",
-                      "symbol": "\\alpha",
-                      "label": "α"
-                    },
-                    {
-                      "key": "b",
-                      "symbol": "\\beta",
-                      "label": "β"
-                    }
-                  ],
-                  "correctAnswers": {
-                    "coefficient": 3,
-                    "degreeA": 1,
-                    "degreeB": 2
-                  }
-                },
-                {
-                  "variables": [
-                    {
-                      "key": "b",
-                      "symbol": "\\beta",
-                      "label": "β"
-                    }
-                  ],
-                  "correctAnswers": {
-                    "coefficient": 1,
-                    "degreeB": 3
-                  }
-                }
-              ]
-            },
-            {
-              "id": "difference-cube",
-              "label": "(α-β)^3",
-              "expression": "(\\alpha-\\beta)^3",
-              "objective": "Συμπλήρωσε τους συντελεστές και τους εκθέτες για την ανάπτυξη του κύβου αθροίσματος ή διαφοράς.",
-              "terms": [
-                {
-                  "variables": [
-                    {
-                      "key": "a",
-                      "symbol": "\\alpha",
-                      "label": "α"
-                    }
-                  ],
-                  "correctAnswers": {
-                    "coefficient": 1,
-                    "degreeA": 3
-                  }
-                },
-                {
-                  "variables": [
-                    {
-                      "key": "a",
-                      "symbol": "\\alpha",
-                      "label": "α"
-                    },
-                    {
-                      "key": "b",
-                      "symbol": "\\beta",
-                      "label": "β"
-                    }
-                  ],
-                  "correctAnswers": {
-                    "coefficient": -3,
-                    "degreeA": 2,
-                    "degreeB": 1
-                  }
-                },
-                {
-                  "variables": [
-                    {
-                      "key": "a",
-                      "symbol": "\\alpha",
-                      "label": "α"
-                    },
-                    {
-                      "key": "b",
-                      "symbol": "\\beta",
-                      "label": "β"
-                    }
-                  ],
-                  "correctAnswers": {
-                    "coefficient": 3,
-                    "degreeA": 1,
-                    "degreeB": 2
-                  }
-                },
-                {
-                  "variables": [
-                    {
-                      "key": "b",
-                      "symbol": "\\beta",
-                      "label": "β"
-                    }
-                  ],
-                  "correctAnswers": {
-                    "coefficient": -1,
-                    "degreeB": 3
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "activity-2-resource-1",
-      "type": "identity-expression",
-      "region": "left",
-      "config": {
-        "settings": {
-          "card": true
-        }
-      }
-    },
-    {
-      "id": "activity-2-resource-2",
-      "type": "identity-polynomial",
+      "id": "identity-area-sum-board",
+      "type": "geogebra",
       "region": "center",
       "config": {
         "settings": {
-          "card": true
+          "roomId": "identities-lab-area-sum-square",
+          "initialCommands": [
+            "a = Slider(1, 5, 1, 1, 200, false, true, false, false)",
+            "b = Slider(1, 5, 1, 1, 200, false, true, false, false)",
+            "SetValue(a, 2)",
+            "SetValue(b, 3)",
+            "A = (0, 0)",
+            "B = (a, 0)",
+            "C = (a + b, 0)",
+            "D = (a + b, a)",
+            "E = (a + b, a + b)",
+            "F = (a, a + b)",
+            "G = (0, a + b)",
+            "H = (0, a)",
+            "I = (a, a)",
+            "P_a2 = Polygon(A, B, I, H)",
+            "P_ab_1 = Polygon(B, C, D, I)",
+            "P_ab_2 = Polygon(H, I, F, G)",
+            "P_b2 = Polygon(I, D, E, F)",
+            "SetCaption(P_a2, \"a²\")",
+            "SetCaption(P_ab_1, \"ab\")",
+            "SetCaption(P_ab_2, \"ab\")",
+            "SetCaption(P_b2, \"b²\")",
+            "SetLabelMode(P_a2, 3)",
+            "SetLabelMode(P_ab_1, 3)",
+            "SetLabelMode(P_ab_2, 3)",
+            "SetLabelMode(P_b2, 3)",
+            "SetColor(P_a2, 91, 155, 213)",
+            "SetColor(P_ab_1, 244, 177, 131)",
+            "SetColor(P_ab_2, 244, 177, 131)",
+            "SetColor(P_b2, 169, 208, 142)",
+            "SetFilling(P_a2, 0.65)",
+            "SetFilling(P_ab_1, 0.65)",
+            "SetFilling(P_ab_2, 0.65)",
+            "SetFilling(P_b2, 0.65)",
+            "topstart = (0, a + b + 0.6)",
+            "topsplit = (a, a + b + 0.6)",
+            "topend = (a + b, a + b + 0.6)",
+            "topa = Segment(topstart, topsplit)",
+            "topb = Segment(topsplit, topend)",
+            "leftstart = (-0.6, 0)",
+            "leftsplit = (-0.6, a)",
+            "leftend = (-0.6, a + b)",
+            "lefta = Segment(leftstart, leftsplit)",
+            "leftb = Segment(leftsplit, leftend)",
+            "rightstart = (a + b + 0.6, 0)",
+            "rightend = (a + b + 0.6, a + b)",
+            "rightside = Segment(rightstart, rightend)",
+            "SetCaption(topa, \"a\")",
+            "SetCaption(topb, \"b\")",
+            "SetCaption(lefta, \"a\")",
+            "SetCaption(leftb, \"b\")",
+            "SetCaption(rightside, \"a + b\")",
+            "SetLabelMode(topa, 3)",
+            "SetLabelMode(topb, 3)",
+            "SetLabelMode(lefta, 3)",
+            "SetLabelMode(leftb, 3)",
+            "SetLabelMode(rightside, 3)",
+            "SetLineThickness(topa, 3)",
+            "SetLineThickness(topb, 3)",
+            "SetLineThickness(lefta, 3)",
+            "SetLineThickness(leftb, 3)",
+            "SetLineThickness(rightside, 3)",
+            "SetColor(topa, 70, 70, 70)",
+            "SetColor(topb, 70, 70, 70)",
+            "SetColor(lefta, 70, 70, 70)",
+            "SetColor(leftb, 70, 70, 70)",
+            "SetColor(rightside, 70, 70, 70)",
+            "identity = Text(\"(a + b)² = a² + 2ab + b²\", (0, -1.5))",
+            "SetCaption(identity, \"(a + b)² = a² + 2ab + b²\")",
+            "SetLabelMode(identity, 3)"
+          ],
+          "fixedObjectNames": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "P_a2", "P_ab_1", "P_ab_2", "P_b2", "topstart", "topsplit", "topend", "topa", "topb", "leftstart", "leftsplit", "leftend", "lefta", "leftb", "rightstart", "rightend", "rightside", "identity"]
         }
       }
     }
   ],
   "activity": {
     "id": "2",
-    "theoryId": "algebraic-identities",
     "code": "2.",
-    "title": "Κύβος αθροίσματος και διαφοράς",
-    "objective": "Συμπλήρωσε τους συντελεστές και τους εκθέτες για την ανάπτυξη του κύβου αθροίσματος ή διαφοράς.",
-    "resultMode": "identityPolynomial",
-    "mode": "identityPolynomial",
-    "usesResources": [
-      "activity-data-2",
-      "activity-2-resource-1",
-      "activity-2-resource-2"
-    ],
-    "labels": {
-      "identityLabel": "Ταυτότητα",
-      "identityVariantTitle": "Επιλογή ταυτότητας",
-      "chooseIdentityVariant": "Επιλέξτε ταυτότητα",
-      "coefficientOfTerm": "Συντελεστής όρου",
-      "exponentOf": "Εκθέτης του",
-      "inTerm": "στον όρο",
-      "identityAriaLabel": "Αλγεβρική ταυτότητα",
-      "term1": "1ος όρος",
-      "term2": "2ος όρος",
-      "term3": "3ος όρος",
-      "termCoefficient": "Συντελεστής όρου {{term}}",
-      "termDegreeA": "Εκθέτης του a (όρος {{term}})",
-      "termDegreeB": "Εκθέτης του b (όρος {{term}})",
-      "enterIdentityTerms": "Συμπλήρωσε όλους τους συντελεστές και εκθέτες για να εμφανιστεί η ανάπτυξη.",
-      "answer": "Απάντηση",
-      "check": "Έλεγχος",
-      "correctFeedback": "Σωστά! Η ταυτότητα είναι πλήρης.",
-      "incorrectFeedback": "Έλεγξε ξανά τους όρους της ανάπτυξης.",
-      "completeRightSide": "Συμπλήρωσε το δεξί μέλος της ταυτότητας.",
-      "studentMode": "Λειτουργία μαθητή",
-      "teacherMode": "Λειτουργία καθηγητή",
-      "activities": "Δραστηριότητα",
-      "chooseActivity": "Επιλογή δραστηριότητας",
-      "matchingInstruction": "Σύρε κάθε ανάπτυξη στην ταυτότητα που επαληθεύει.",
-      "studentTableTitle": "Πίνακας μαθητών",
-      "noStudents": "Δεν υπάρχουν ακόμη μαθητές.",
-      "resourceTable": {
-        "tilesColumn": "Πλακίδια",
-        "leftRegion": "Αριστερά",
-        "rightRegion": "Δεξιά",
-        "topRegion": "Πάνω",
-        "centerRegion": "Κέντρο",
-        "regionSeparator": " · ",
-        "emptyValue": "—",
-        "negativeSign": "−",
-        "positiveSign": "+",
-        "variableA": "a",
-        "variableB": "b"
-      }
-    }
+    "title": "Εμβαδά αθροίσματος με μεταβλητές",
+    "objective": "Μετακίνησε τους δρομείς a και b. Παρατήρησε τα τέσσερα ορθογώνια εμβαδά και πώς το συνολικό εμβαδόν του τετραγώνου πλευράς a + b ισούται με a² + 2ab + b².",
+    "theory": {
+      "title": "Το τετράγωνο αθροίσματος με εμβαδά",
+      "content": "Το τετράγωνο πλευράς a + b χωρίζεται σε ένα τετράγωνο εμβαδού a², δύο ορθογώνια εμβαδού ab και ένα τετράγωνο εμβαδού b². Άρα (a + b)² = a² + 2ab + b²."
+    },
+    "mode": "geogebra",
+    "usesResources": ["identity-area-sum-board"]
   }
 }

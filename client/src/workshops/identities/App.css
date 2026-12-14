@@ -15,6 +15,26 @@
   max-width: 49%;
 }
 
+.identities-area-activity-zone {
+  justify-content: center;
+}
+
+.identities-area-tiles-panel {
+  flex: 0 1 1100px;
+  width: 100%;
+  max-width: 1100px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.identities-geogebra-panel {
+  flex: 0 1 1100px;
+  width: 100%;
+  max-width: 1100px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
 .identities-answer-activity-zone .identities-expression-card {
   flex: 0 0 25%;
   max-width: 25%;

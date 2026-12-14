@@ -1,0 +1,21 @@
+{
+  "sessionId": "session-2026-11-20-20-06-36",
+  "app": "polynomial-lab",
+  "startedAt": "2026-11-20T18:06:36.974Z",
+  "endedAt": "2026-11-20T18:06:59.053Z",
+  "teacherId": "antonis",
+  "students": [
+    "pp"
+  ],
+  "studentScores": [
+    {
+      "student": "pp",
+      "score": 0
+    }
+  ],
+  "activity": "3x^2y + 5xy^3 - 7x^4 + 2y^2",
+  "activityId": "poly-basic-1",
+  "chatEnabled": false,
+  "scoreVisible": true,
+  "feedbackEnabled": false
+}

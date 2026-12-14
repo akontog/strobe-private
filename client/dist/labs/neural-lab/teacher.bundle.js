@@ -1113,7 +1113,7 @@ var require_react_dom_development = __commonJS({
         return dispatcher;
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React47 = require_react(), Internals = {
+      var React48 = require_react(), Internals = {
         d: {
           f: noop2,
           r: function() {
@@ -1131,7 +1131,7 @@ var require_react_dom_development = __commonJS({
         },
         p: 0,
         findDOMNode: null
-      }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), REACT_OPTIMISTIC_KEY = /* @__PURE__ */ Symbol.for("react.optimistic_key"), ReactSharedInternals = React47.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+      }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), REACT_OPTIMISTIC_KEY = /* @__PURE__ */ Symbol.for("react.optimistic_key"), ReactSharedInternals = React48.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
       "function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error(
         "React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills"
       );
@@ -1328,10 +1328,10 @@ var require_react_dom = __commonJS({
 });
 
 // client/src/workshops/neural/TeacherView.jsx
-var import_react55 = __toESM(require_react(), 1);
+var import_react56 = __toESM(require_react(), 1);
 
 // client/src/workshops/neural/App.jsx
-var import_react54 = __toESM(require_react(), 1);
+var import_react55 = __toESM(require_react(), 1);
 
 // client/node_modules/react-i18next/dist/es/Trans.js
 var import_react3 = __toESM(require_react(), 1);
@@ -1646,8 +1646,11 @@ function FullScreenButton() {
 }
 
 // client/src/shared/components/primitives/TheoryButton.jsx
-var import_react10 = __toESM(require_react(), 1);
+var import_react11 = __toESM(require_react(), 1);
 var import_react_dom = __toESM(require_react_dom(), 1);
+
+// client/src/shared/components/primitives/MarkdownContent.jsx
+var import_react10 = __toESM(require_react(), 1);
 function parseInlineMarkdown(text) {
   return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g).map((part, index) => {
     if (part.startsWith("**") && part.endsWith("**")) return /* @__PURE__ */ import_react10.default.createElement("strong", { key: index }, part.slice(2, -2));
@@ -1656,7 +1659,7 @@ function parseInlineMarkdown(text) {
     return part;
   });
 }
-function renderMarkdown(markdown) {
+function MarkdownContent({ markdown }) {
   const blocks = String(markdown || "").trim().split(/\n\s*\n/).filter(Boolean);
   return blocks.map((block, index) => {
     const heading = block.match(/^(#{2,6})\s+(.+)$/);
@@ -1668,6 +1671,8 @@ function renderMarkdown(markdown) {
     return /* @__PURE__ */ import_react10.default.createElement("p", { key: index }, parseInlineMarkdown(lines.join(" ")));
   });
 }
+
+// client/src/shared/components/primitives/TheoryButton.jsx
 function parseMarkdownDocument(markdown) {
   const match = String(markdown || "").match(/^#\s+(.+?)\s*\r?\n/);
   return {
@@ -1675,20 +1680,20 @@ function parseMarkdownDocument(markdown) {
     content: match ? markdown.slice(match[0].length) : markdown
   };
 }
-function TheoryButton({ theory }) {
-  const [isOpen, setIsOpen] = (0, import_react10.useState)(false);
-  const [portalTarget, setPortalTarget] = (0, import_react10.useState)(null);
-  const [loadedTheory, setLoadedTheory] = (0, import_react10.useState)(null);
+function TheoryButton({ theory, instructions }) {
+  const [isOpen, setIsOpen] = (0, import_react11.useState)(false);
+  const [portalTarget, setPortalTarget] = (0, import_react11.useState)(null);
+  const [loadedTheory, setLoadedTheory] = (0, import_react11.useState)(null);
   const activeTheory = typeof theory === "string" ? loadedTheory : theory;
   const content = activeTheory?.content;
   const title = activeTheory?.title || "\u0398\u03B5\u03C9\u03C1\u03AF\u03B1";
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     const syncPortalTarget = () => setPortalTarget(document.fullscreenElement || document.body);
     syncPortalTarget();
     document.addEventListener("fullscreenchange", syncPortalTarget);
     return () => document.removeEventListener("fullscreenchange", syncPortalTarget);
   }, []);
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     if (typeof theory !== "string") {
       setLoadedTheory(null);
       return void 0;
@@ -1704,7 +1709,7 @@ function TheoryButton({ theory }) {
       cancelled = true;
     };
   }, [theory]);
-  return /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement(
+  return /* @__PURE__ */ import_react11.default.createElement(import_react11.default.Fragment, null, /* @__PURE__ */ import_react11.default.createElement(
     "button",
     {
       type: "button",
@@ -1715,33 +1720,39 @@ function TheoryButton({ theory }) {
       "aria-expanded": isOpen,
       onClick: () => setIsOpen(true)
     },
-    /* @__PURE__ */ import_react10.default.createElement("span", { "aria-hidden": "true" }, "i")
-  ), isOpen && portalTarget ? (0, import_react_dom.createPortal)(/* @__PURE__ */ import_react10.default.createElement("div", { className: "common-zone-theory-backdrop", onMouseDown: (event) => {
+    /* @__PURE__ */ import_react11.default.createElement("span", { "aria-hidden": "true" }, "i")
+  ), isOpen && portalTarget ? (0, import_react_dom.createPortal)(/* @__PURE__ */ import_react11.default.createElement("div", { className: "common-zone-theory-backdrop", onMouseDown: (event) => {
     if (event.target === event.currentTarget) setIsOpen(false);
-  } }, /* @__PURE__ */ import_react10.default.createElement("section", { className: "common-zone-theory-dialog", role: "dialog", "aria-modal": "true", "aria-labelledby": "common-zone-theory-title" }, /* @__PURE__ */ import_react10.default.createElement("button", { type: "button", className: "common-zone-theory-close", "aria-label": "\u039A\u03BB\u03B5\u03AF\u03C3\u03B9\u03BC\u03BF \u03B8\u03B5\u03C9\u03C1\u03AF\u03B1\u03C2", onClick: () => setIsOpen(false) }, "\xD7"), /* @__PURE__ */ import_react10.default.createElement("h2", { id: "common-zone-theory-title" }, title), /* @__PURE__ */ import_react10.default.createElement("div", { className: "common-zone-theory-content" }, content ? renderMarkdown(content) : "\u0394\u03B5\u03BD \u03AD\u03C7\u03B5\u03B9 \u03C0\u03C1\u03BF\u03C3\u03C4\u03B5\u03B8\u03B5\u03AF \u03B8\u03B5\u03C9\u03C1\u03AF\u03B1 \u03B3\u03B9\u03B1 \u03B1\u03C5\u03C4\u03AE \u03C4\u03B7 \u03B4\u03C1\u03B1\u03C3\u03C4\u03B7\u03C1\u03B9\u03CC\u03C4\u03B7\u03C4\u03B1."))), portalTarget) : null);
-}
-
-// client/src/shared/components/primitives/workshopTheory.js
-function getTheoryPath(theoryId) {
-  if (!theoryId) return void 0;
-  return `/theory/${encodeURIComponent(theoryId)}.md`;
+  } }, /* @__PURE__ */ import_react11.default.createElement("section", { className: "common-zone-theory-dialog", role: "dialog", "aria-modal": "true", "aria-labelledby": "common-zone-theory-title" }, /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "common-zone-theory-close", "aria-label": "\u039A\u03BB\u03B5\u03AF\u03C3\u03B9\u03BC\u03BF \u03B8\u03B5\u03C9\u03C1\u03AF\u03B1\u03C2", onClick: () => setIsOpen(false) }, "\xD7"), /* @__PURE__ */ import_react11.default.createElement("h2", { id: "common-zone-theory-title" }, title), /* @__PURE__ */ import_react11.default.createElement("div", { className: "common-zone-theory-content" }, content ? /* @__PURE__ */ import_react11.default.createElement(MarkdownContent, { markdown: content }) : "\u0394\u03B5\u03BD \u03AD\u03C7\u03B5\u03B9 \u03C0\u03C1\u03BF\u03C3\u03C4\u03B5\u03B8\u03B5\u03AF \u03B8\u03B5\u03C9\u03C1\u03AF\u03B1 \u03B3\u03B9\u03B1 \u03B1\u03C5\u03C4\u03AE \u03C4\u03B7 \u03B4\u03C1\u03B1\u03C3\u03C4\u03B7\u03C1\u03B9\u03CC\u03C4\u03B7\u03C4\u03B1.", instructions ? /* @__PURE__ */ import_react11.default.createElement(import_react11.default.Fragment, null, /* @__PURE__ */ import_react11.default.createElement("h3", null, "\u039F\u03B4\u03B7\u03B3\u03AF\u03B5\u03C2"), /* @__PURE__ */ import_react11.default.createElement(MarkdownContent, { markdown: instructions })) : null))), portalTarget) : null);
 }
 
 // client/src/workshops/neural/data/theory-references.json
 var theory_references_default = {
   activities: {
-    "1": { theoryId: "neural-input-output" },
-    "2": { theoryId: "neural-weighted-products" },
-    "3": { theoryId: "neural-weights-threshold" },
-    "4": { theoryId: "neural-linear-classification" }
+    "1": {
+      theory: { title: "\u0395\u03AF\u03C3\u03BF\u03B4\u03BF\u03B9 \u03BA\u03B1\u03B9 \u03AD\u03BE\u03BF\u03B4\u03BF\u03B9", content: "\u0388\u03BD\u03B1 \u03B1\u03C0\u03BB\u03CC \u03BD\u03B5\u03C5\u03C1\u03C9\u03BD\u03B9\u03BA\u03CC \u03BC\u03BF\u03BD\u03C4\u03AD\u03BB\u03BF \u03B4\u03AD\u03C7\u03B5\u03C4\u03B1\u03B9 \u03B1\u03C1\u03B9\u03B8\u03BC\u03B7\u03C4\u03B9\u03BA\u03AD\u03C2 \u03B5\u03B9\u03C3\u03CC\u03B4\u03BF\u03C5\u03C2 \u03BA\u03B1\u03B9 \u03C5\u03C0\u03BF\u03BB\u03BF\u03B3\u03AF\u03B6\u03B5\u03B9 \u03BC\u03B9\u03B1 \u03AD\u03BE\u03BF\u03B4\u03BF. \u039A\u03AC\u03B8\u03B5 \u03B5\u03AF\u03C3\u03BF\u03B4\u03BF\u03C2 \u03C0\u03BF\u03BB\u03BB\u03B1\u03C0\u03BB\u03B1\u03C3\u03B9\u03AC\u03B6\u03B5\u03C4\u03B1\u03B9 \u03BC\u03B5 \u03C4\u03BF \u03B1\u03BD\u03C4\u03AF\u03C3\u03C4\u03BF\u03B9\u03C7\u03BF \u03B2\u03AC\u03C1\u03BF\u03C2 \u03C4\u03B7\u03C2.\n\n\u0397 \u03AD\u03BE\u03BF\u03B4\u03BF\u03C2 \u03C0\u03C1\u03BF\u03BA\u03CD\u03C0\u03C4\u03B5\u03B9 \u03B1\u03C0\u03CC \u03C4\u03BF \u03AC\u03B8\u03C1\u03BF\u03B9\u03C3\u03BC\u03B1 \u03C4\u03C9\u03BD \u03B3\u03B9\u03BD\u03BF\u03BC\u03AD\u03BD\u03C9\u03BD: o = w\u2081\xB7i\u2081 + w\u2082\xB7i\u2082." },
+      instructions: "\u03A0\u03B1\u03C1\u03B1\u03C4\u03AE\u03C1\u03B7\u03C3\u03B5 \u03C0\u03CE\u03C2 \u03BF\u03B9 \u03B5\u03AF\u03C3\u03BF\u03B4\u03BF\u03B9 \u03BA\u03B1\u03B9 \u03C4\u03B1 \u03B2\u03AC\u03C1\u03B7 \u03BA\u03B1\u03B8\u03BF\u03C1\u03AF\u03B6\u03BF\u03C5\u03BD \u03C4\u03B7\u03BD \u03AD\u03BE\u03BF\u03B4\u03BF \u03C4\u03BF\u03C5 \u03BD\u03B5\u03C5\u03C1\u03CE\u03BD\u03B1."
+    },
+    "2": {
+      theory: { title: "\u0393\u03B9\u03BD\u03CC\u03BC\u03B5\u03BD\u03B1 \u03B5\u03B9\u03C3\u03CC\u03B4\u03C9\u03BD \u03BA\u03B1\u03B9 \u03B2\u03B1\u03C1\u03CE\u03BD", content: "\u039A\u03AC\u03B8\u03B5 \u03C3\u03CD\u03BD\u03B4\u03B5\u03C3\u03B7 \u03B5\u03B9\u03C3\u03CC\u03B4\u03BF\u03C5 \u03C0\u03C1\u03BF\u03C2 \u03BD\u03B5\u03C5\u03C1\u03CE\u03BD\u03B1 \u03AD\u03C7\u03B5\u03B9 \u03AD\u03BD\u03B1 \u03B2\u03AC\u03C1\u03BF\u03C2. \u0397 \u03C3\u03C5\u03BC\u03B2\u03BF\u03BB\u03AE \u03C4\u03B7\u03C2 \u03C3\u03CD\u03BD\u03B4\u03B5\u03C3\u03B7\u03C2 \u03C5\u03C0\u03BF\u03BB\u03BF\u03B3\u03AF\u03B6\u03B5\u03C4\u03B1\u03B9 \u03C0\u03BF\u03BB\u03BB\u03B1\u03C0\u03BB\u03B1\u03C3\u03B9\u03AC\u03B6\u03BF\u03BD\u03C4\u03B1\u03C2 \u03C4\u03B7\u03BD \u03B5\u03AF\u03C3\u03BF\u03B4\u03BF \u03BC\u03B5 \u03C4\u03BF \u03B2\u03AC\u03C1\u03BF\u03C2: w\xB7i.\n\n\u03A4\u03BF \u03C3\u03C5\u03BD\u03BF\u03BB\u03B9\u03BA\u03CC \u03AC\u03B8\u03C1\u03BF\u03B9\u03C3\u03BC\u03B1 \u03B5\u03AF\u03BD\u03B1\u03B9 \u03C4\u03BF \u03AC\u03B8\u03C1\u03BF\u03B9\u03C3\u03BC\u03B1 \u03C4\u03C9\u03BD \u03B5\u03C0\u03B9\u03BC\u03AD\u03C1\u03BF\u03C5\u03C2 \u03B3\u03B9\u03BD\u03BF\u03BC\u03AD\u03BD\u03C9\u03BD." },
+      instructions: "\u03A5\u03C0\u03BF\u03BB\u03CC\u03B3\u03B9\u03C3\u03B5 \u03C4\u03B1 \u03B3\u03B9\u03BD\u03CC\u03BC\u03B5\u03BD\u03B1 \u03B5\u03B9\u03C3\u03CC\u03B4\u03BF\u03C5 \u03BA\u03B1\u03B9 \u03B2\u03AC\u03C1\u03BF\u03C5\u03C2 \u03BA\u03B1\u03B9 \u03C0\u03B1\u03C1\u03B1\u03C4\u03AE\u03C1\u03B7\u03C3\u03B5 \u03C4\u03BF \u03C3\u03C5\u03BD\u03BF\u03BB\u03B9\u03BA\u03CC \u03AC\u03B8\u03C1\u03BF\u03B9\u03C3\u03BC\u03B1."
+    },
+    "3": {
+      theory: { title: "\u0392\u03AC\u03C1\u03B7 \u03BA\u03B1\u03B9 \u03BA\u03B1\u03C4\u03CE\u03C6\u03BB\u03B9", content: "\u03A4\u03B1 \u03B2\u03AC\u03C1\u03B7 \u03BA\u03B1\u03B8\u03BF\u03C1\u03AF\u03B6\u03BF\u03C5\u03BD \u03C0\u03CC\u03C3\u03BF \u03B5\u03C0\u03B7\u03C1\u03B5\u03AC\u03B6\u03B5\u03B9 \u03BA\u03AC\u03B8\u03B5 \u03B5\u03AF\u03C3\u03BF\u03B4\u03BF\u03C2 \u03C4\u03BF \u03B1\u03C0\u03BF\u03C4\u03AD\u03BB\u03B5\u03C3\u03BC\u03B1. \u0398\u03B5\u03C4\u03B9\u03BA\u03CC \u03B2\u03AC\u03C1\u03BF\u03C2 \u03B5\u03BD\u03B9\u03C3\u03C7\u03CD\u03B5\u03B9 \u03C4\u03B7 \u03C3\u03C5\u03BC\u03B2\u03BF\u03BB\u03AE, \u03B5\u03BD\u03CE \u03B1\u03C1\u03BD\u03B7\u03C4\u03B9\u03BA\u03CC \u03B2\u03AC\u03C1\u03BF\u03C2 \u03C4\u03B7\u03BD \u03B1\u03BD\u03C4\u03B9\u03C3\u03C4\u03C1\u03AD\u03C6\u03B5\u03B9.\n\n\u03A4\u03BF \u03AC\u03B8\u03C1\u03BF\u03B9\u03C3\u03BC\u03B1 \u03C4\u03C9\u03BD \u03C3\u03C4\u03B1\u03B8\u03BC\u03B9\u03C3\u03BC\u03AD\u03BD\u03C9\u03BD \u03B5\u03B9\u03C3\u03CC\u03B4\u03C9\u03BD \u03C3\u03C5\u03B3\u03BA\u03C1\u03AF\u03BD\u03B5\u03C4\u03B1\u03B9 \u03BC\u03B5 \u03C4\u03BF \u03BA\u03B1\u03C4\u03CE\u03C6\u03BB\u03B9 \u03B3\u03B9\u03B1 \u03BD\u03B1 \u03BA\u03B1\u03B8\u03BF\u03C1\u03B9\u03C3\u03C4\u03B5\u03AF \u03B7 \u03B5\u03BD\u03B5\u03C1\u03B3\u03BF\u03C0\u03BF\u03AF\u03B7\u03C3\u03B7 \u03C4\u03BF\u03C5 \u03BD\u03B5\u03C5\u03C1\u03CE\u03BD\u03B1." },
+      instructions: "\u039C\u03B5\u03C4\u03B1\u03BA\u03AF\u03BD\u03B7\u03C3\u03B5 \u03C4\u03B1 \u03B2\u03AC\u03C1\u03B7 \u03BA\u03B1\u03B9 \u03C4\u03BF \u03BA\u03B1\u03C4\u03CE\u03C6\u03BB\u03B9 \u03BA\u03B1\u03B9 \u03C0\u03B1\u03C1\u03B1\u03C4\u03AE\u03C1\u03B7\u03C3\u03B5 \u03C0\u03CC\u03C4\u03B5 \u03B5\u03BD\u03B5\u03C1\u03B3\u03BF\u03C0\u03BF\u03B9\u03B5\u03AF\u03C4\u03B1\u03B9 \u03BF \u03BD\u03B5\u03C5\u03C1\u03CE\u03BD\u03B1\u03C2."
+    },
+    "4": {
+      theory: { title: "\u0393\u03C1\u03B1\u03BC\u03BC\u03B9\u03BA\u03AE \u03C4\u03B1\u03BE\u03B9\u03BD\u03CC\u03BC\u03B7\u03C3\u03B7", content: "\u0388\u03BD\u03B1\u03C2 \u03B3\u03C1\u03B1\u03BC\u03BC\u03B9\u03BA\u03CC\u03C2 \u03C4\u03B1\u03BE\u03B9\u03BD\u03BF\u03BC\u03B7\u03C4\u03AE\u03C2 \u03C3\u03C5\u03BD\u03B4\u03C5\u03AC\u03B6\u03B5\u03B9 \u03C4\u03B9\u03C2 \u03B5\u03B9\u03C3\u03CC\u03B4\u03BF\u03C5\u03C2 \u03BC\u03B5 \u03B2\u03AC\u03C1\u03B7 \u03BA\u03B1\u03B9 \u03C3\u03C5\u03B3\u03BA\u03C1\u03AF\u03BD\u03B5\u03B9 \u03C4\u03BF \u03B1\u03C0\u03BF\u03C4\u03AD\u03BB\u03B5\u03C3\u03BC\u03B1 \u03BC\u03B5 \u03AD\u03BD\u03B1 \u03CC\u03C1\u03B9\u03BF. \u039C\u03B5\u03C4\u03B1\u03B2\u03AC\u03BB\u03BB\u03BF\u03BD\u03C4\u03B1\u03C2 \u03C4\u03B1 \u03B2\u03AC\u03C1\u03B7 \u03AE \u03C4\u03BF \u03CC\u03C1\u03B9\u03BF \u03B1\u03BB\u03BB\u03AC\u03B6\u03B5\u03B9 \u03BF \u03C4\u03C1\u03CC\u03C0\u03BF\u03C2 \u03BC\u03B5 \u03C4\u03BF\u03BD \u03BF\u03C0\u03BF\u03AF\u03BF \u03C7\u03C9\u03C1\u03AF\u03B6\u03BF\u03BD\u03C4\u03B1\u03B9 \u03BF\u03B9 \u03C0\u03B5\u03C1\u03B9\u03C0\u03C4\u03CE\u03C3\u03B5\u03B9\u03C2 \u03C3\u03B5 \u03BA\u03B1\u03C4\u03B7\u03B3\u03BF\u03C1\u03AF\u03B5\u03C2.\n\n\u0397 \u03B1\u03C0\u03CC\u03C6\u03B1\u03C3\u03B7 \u03B2\u03B1\u03C3\u03AF\u03B6\u03B5\u03C4\u03B1\u03B9 \u03C3\u03C4\u03BF \u03C0\u03C1\u03CC\u03C3\u03B7\u03BC\u03BF \u03C4\u03B7\u03C2 \u03B4\u03B9\u03B1\u03C6\u03BF\u03C1\u03AC\u03C2 \u03B1\u03BD\u03AC\u03BC\u03B5\u03C3\u03B1 \u03C3\u03C4\u03BF \u03C3\u03C4\u03B1\u03B8\u03BC\u03B9\u03C3\u03BC\u03AD\u03BD\u03BF \u03AC\u03B8\u03C1\u03BF\u03B9\u03C3\u03BC\u03B1 \u03BA\u03B1\u03B9 \u03C4\u03BF \u03BA\u03B1\u03C4\u03CE\u03C6\u03BB\u03B9." },
+      instructions: "\u03A1\u03CD\u03B8\u03BC\u03B9\u03C3\u03B5 \u03C4\u03B1 \u03B2\u03AC\u03C1\u03B7 \u03BA\u03B1\u03B9 \u03C4\u03BF \u03BA\u03B1\u03C4\u03CE\u03C6\u03BB\u03B9 \u03CE\u03C3\u03C4\u03B5 \u03BD\u03B1 \u03C4\u03B1\u03BE\u03B9\u03BD\u03BF\u03BC\u03AE\u03C3\u03B5\u03B9\u03C2 \u03C3\u03C9\u03C3\u03C4\u03AC \u03C4\u03B1 \u03C0\u03B1\u03C1\u03B1\u03B4\u03B5\u03AF\u03B3\u03BC\u03B1\u03C4\u03B1."
+    }
   }
 };
 
 // client/src/workshops/neural/components/DatasetSelector.jsx
-var import_react50 = __toESM(require_react(), 1);
+var import_react51 = __toESM(require_react(), 1);
 
 // client/src/shared/components/layouts/Accordion.jsx
-var import_react11 = __toESM(require_react(), 1);
+var import_react12 = __toESM(require_react(), 1);
 var Accordion = ({
   title,
   // Main heading displayed on the accordion button.
@@ -1760,9 +1771,9 @@ var Accordion = ({
   children
   // Content shown inside the accordion.
 }) => {
-  const [isOpen, setIsOpen] = (0, import_react11.useState)(open || defaultOpen);
+  const [isOpen, setIsOpen] = (0, import_react12.useState)(open || defaultOpen);
   const prefix = icon ? `${icon} ` : "";
-  return /* @__PURE__ */ import_react11.default.createElement("div", { className: ["accordion", className].filter(Boolean).join(" ") }, /* @__PURE__ */ import_react11.default.createElement(
+  return /* @__PURE__ */ import_react12.default.createElement("div", { className: ["accordion", className].filter(Boolean).join(" ") }, /* @__PURE__ */ import_react12.default.createElement(
     "button",
     {
       type: "button",
@@ -1774,19 +1785,19 @@ var Accordion = ({
         onToggle?.(nextOpen);
       }
     },
-    /* @__PURE__ */ import_react11.default.createElement("span", null, prefix, title, subtitle ? /* @__PURE__ */ import_react11.default.createElement("small", { className: "accordion-subtitle" }, subtitle) : null),
-    /* @__PURE__ */ import_react11.default.createElement("span", { className: "accordion-icon" }, isOpen ? "-" : "+")
-  ), /* @__PURE__ */ import_react11.default.createElement("div", { className: ["accordion-content", isOpen ? "open" : ""].filter(Boolean).join(" ") }, children));
+    /* @__PURE__ */ import_react12.default.createElement("span", null, prefix, title, subtitle ? /* @__PURE__ */ import_react12.default.createElement("small", { className: "accordion-subtitle" }, subtitle) : null),
+    /* @__PURE__ */ import_react12.default.createElement("span", { className: "accordion-icon" }, isOpen ? "-" : "+")
+  ), /* @__PURE__ */ import_react12.default.createElement("div", { className: ["accordion-content", isOpen ? "open" : ""].filter(Boolean).join(" ") }, children));
 };
 
 // client/src/shared/components/services/QrAccordion.jsx
-var import_react12 = __toESM(require_react(), 1);
+var import_react13 = __toESM(require_react(), 1);
 
 // client/src/shared/components/services/DataAccordion.jsx
-var import_react14 = __toESM(require_react(), 1);
+var import_react15 = __toESM(require_react(), 1);
 
 // client/src/shared/components/activities/SessionLogContext.jsx
-var import_react13 = __toESM(require_react(), 1);
+var import_react14 = __toESM(require_react(), 1);
 
 // client/src/shared/components/menu/identityStorage.js
 var NAME_KEY = "strobeStudentConnectName";
@@ -1825,9 +1836,9 @@ function readIdentityColor(fallback = "#4ECDC4") {
 }
 
 // client/src/shared/components/activities/SessionLogContext.jsx
-var SessionLogContext = (0, import_react13.createContext)(null);
+var SessionLogContext = (0, import_react14.createContext)(null);
 function useSessionInputLogger() {
-  return (0, import_react13.useContext)(SessionLogContext);
+  return (0, import_react14.useContext)(SessionLogContext);
 }
 
 // client/src/shared/components/services/DataAccordion.jsx
@@ -1863,18 +1874,18 @@ function DataAccordion({
   const session = useSessionInputLogger();
   const normalizedOptions = normalizeOptions(options, getOptionLabel);
   const selectedOption = normalizedOptions.find((option) => option.value === String(value));
-  const previousValue = (0, import_react14.useRef)(String(value || ""));
-  (0, import_react14.useEffect)(() => {
+  const previousValue = (0, import_react15.useRef)(String(value || ""));
+  (0, import_react15.useEffect)(() => {
     if (previousValue.current === String(value || "")) return;
     previousValue.current = String(value || "");
     window.dispatchEvent(new CustomEvent("strobe:activity-changed", { detail: { activityId: String(value || "") } }));
   }, [value]);
-  (0, import_react14.useEffect)(() => {
+  (0, import_react15.useEffect)(() => {
     if (session?.role !== "teacher" || !session.activeSessionId || !selectedOption?.label) return;
     session.updateActivity(selectedOption.label, value).catch(() => {
     });
   }, [selectedOption?.label, session?.activeSessionId, session?.role, session?.updateActivity, value]);
-  (0, import_react14.useEffect)(() => {
+  (0, import_react15.useEffect)(() => {
     if (session?.role !== "teacher" || !session.app || !value) return;
     fetch("/teacher/classroom/selection", {
       method: "POST",
@@ -1892,7 +1903,7 @@ function DataAccordion({
       window.alert(error.message || "Could not end the current session.");
     }
   };
-  return /* @__PURE__ */ import_react14.default.createElement(Accordion, { title, icon }, /* @__PURE__ */ import_react14.default.createElement("div", { className: `data-accordion__wrapper ${wrapperClassName}`.trim() }, /* @__PURE__ */ import_react14.default.createElement("div", { className: `data-accordion__select-group ${groupClassName}`.trim() }, /* @__PURE__ */ import_react14.default.createElement("label", { className: `data-accordion__label ${labelClassName}`.trim(), htmlFor: selectId }, label), /* @__PURE__ */ import_react14.default.createElement(
+  return /* @__PURE__ */ import_react15.default.createElement(Accordion, { title, icon }, /* @__PURE__ */ import_react15.default.createElement("div", { className: `data-accordion__wrapper ${wrapperClassName}`.trim() }, /* @__PURE__ */ import_react15.default.createElement("div", { className: `data-accordion__select-group ${groupClassName}`.trim() }, /* @__PURE__ */ import_react15.default.createElement("label", { className: `data-accordion__label ${labelClassName}`.trim(), htmlFor: selectId }, label), /* @__PURE__ */ import_react15.default.createElement(
     "select",
     {
       id: selectId,
@@ -1900,41 +1911,41 @@ function DataAccordion({
       value,
       onChange: (event) => handleChange(event.target.value)
     },
-    normalizedOptions.length === 0 && emptyLabel ? /* @__PURE__ */ import_react14.default.createElement("option", { value: "" }, emptyLabel) : null,
-    normalizedOptions.map((option) => /* @__PURE__ */ import_react14.default.createElement("option", { key: option.key, value: option.value }, option.label))
+    normalizedOptions.length === 0 && emptyLabel ? /* @__PURE__ */ import_react15.default.createElement("option", { value: "" }, emptyLabel) : null,
+    normalizedOptions.map((option) => /* @__PURE__ */ import_react15.default.createElement("option", { key: option.key, value: option.value }, option.label))
   )), children));
 }
 
 // client/src/shared/components/layouts/SharedCommonZoneLayout.jsx
-var import_react15 = __toESM(require_react(), 1);
-
-// client/src/shared/components/layouts/Toolbar.jsx
 var import_react16 = __toESM(require_react(), 1);
 
-// client/src/shared/components/services/ActivitiesAccordion.jsx
+// client/src/shared/components/layouts/Toolbar.jsx
 var import_react17 = __toESM(require_react(), 1);
+
+// client/src/shared/components/services/ActivitiesAccordion.jsx
 var import_react18 = __toESM(require_react(), 1);
-
-// client/src/shared/components/resources/PlacementBoard.jsx
-var import_react20 = __toESM(require_react(), 1);
-
-// client/src/shared/components/primitives/GroupingItemBank.jsx
 var import_react19 = __toESM(require_react(), 1);
 
-// client/src/shared/components/resources/OrderingBoard.jsx
+// client/src/shared/components/resources/PlacementBoard.jsx
 var import_react21 = __toESM(require_react(), 1);
 
+// client/src/shared/components/primitives/GroupingItemBank.jsx
+var import_react20 = __toESM(require_react(), 1);
+
+// client/src/shared/components/resources/OrderingBoard.jsx
+var import_react22 = __toESM(require_react(), 1);
+
 // client/src/shared/components/resources/VennBoard.jsx
-var import_react23 = __toESM(require_react(), 1);
+var import_react24 = __toESM(require_react(), 1);
 
 // client/src/shared/components/primitives/MathFormula.jsx
-var import_react22 = __toESM(require_react(), 1);
+var import_react23 = __toESM(require_react(), 1);
 function MathFormula({
   formula = ""
   // MathJax-compatible formula rendered by the component.
 }) {
-  const containerRef = (0, import_react22.useRef)(null);
-  (0, import_react22.useEffect)(() => {
+  const containerRef = (0, import_react23.useRef)(null);
+  (0, import_react23.useEffect)(() => {
     if (!containerRef.current) return void 0;
     containerRef.current.innerHTML = formula || "";
     const tryTypeset = () => {
@@ -1956,14 +1967,14 @@ function MathFormula({
     }, 120);
     return () => window.clearInterval(intervalId);
   }, [formula]);
-  return /* @__PURE__ */ import_react22.default.createElement("span", { ref: containerRef });
+  return /* @__PURE__ */ import_react23.default.createElement("span", { ref: containerRef });
 }
 
 // client/src/shared/components/resources/OptionsGrid.jsx
-var import_react24 = __toESM(require_react(), 1);
+var import_react25 = __toESM(require_react(), 1);
 
 // client/src/shared/components/primitives/HeroTitle.jsx
-var import_react25 = __toESM(require_react(), 1);
+var import_react26 = __toESM(require_react(), 1);
 function HeroTitle({
   children,
   // Heading content when title is not set.
@@ -1975,11 +1986,11 @@ function HeroTitle({
   // Additional CSS classes for the title block.
 }) {
   const resolvedTitle = title || children;
-  return /* @__PURE__ */ import_react25.default.createElement("div", { className: `hero ${className}`.trim() }, /* @__PURE__ */ import_react25.default.createElement("div", { className: "hero-title" }, resolvedTitle), subtitle ? /* @__PURE__ */ import_react25.default.createElement("p", { className: "hero-subtitle" }, subtitle) : null);
+  return /* @__PURE__ */ import_react26.default.createElement("div", { className: `hero ${className}`.trim() }, /* @__PURE__ */ import_react26.default.createElement("div", { className: "hero-title" }, resolvedTitle), subtitle ? /* @__PURE__ */ import_react26.default.createElement("div", { className: "hero-subtitle" }, subtitle) : null);
 }
 
 // client/src/shared/components/services/GroupsAccordion.jsx
-var import_react26 = __toESM(require_react(), 1);
+var import_react27 = __toESM(require_react(), 1);
 var defaultGetRowKey = (participant, index) => participant.id || participant.sessionId || participant.username || participant.name || index;
 var defaultGetDisplayName = (participant, fallbackName) => participant.username || participant.name || participant.displayName || fallbackName;
 var defaultGetIsConnected = (participant) => participant && typeof participant.isConnected === "boolean" ? participant.isConnected : participant && typeof participant.connected === "boolean" ? participant.connected : true;
@@ -2000,6 +2011,7 @@ function GroupsAccordion({
   getDisplayName: getDisplayName2 = defaultGetDisplayName,
   getIsConnected = defaultGetIsConnected,
   getRowStyle,
+  tableClassName = "",
   role = "student",
   studentName = "",
   activity = "",
@@ -2007,14 +2019,14 @@ function GroupsAccordion({
 }) {
   const { t: t3 } = useTranslation(["common", "interface"]);
   const sessionLogging = useSessionInputLogger();
-  const [settingsSaving, setSettingsSaving] = (0, import_react26.useState)(false);
-  const [sessionParticipants, setSessionParticipants] = (0, import_react26.useState)([]);
-  const [selectedActivityId, setSelectedActivityId] = (0, import_react26.useState)("");
-  const participantSnapshots = (0, import_react26.useRef)(/* @__PURE__ */ new Map());
+  const [settingsSaving, setSettingsSaving] = (0, import_react27.useState)(false);
+  const [sessionParticipants, setSessionParticipants] = (0, import_react27.useState)([]);
+  const [selectedActivityId, setSelectedActivityId] = (0, import_react27.useState)("");
+  const participantSnapshots = (0, import_react27.useRef)(/* @__PURE__ */ new Map());
   const isTeacher = role === "teacher" || sessionLogging?.role === "teacher";
   const liveRows = Array.isArray(participants) ? participants : [];
-  const liveRowsRef = (0, import_react26.useRef)(liveRows);
-  const staleLiveSignature = (0, import_react26.useRef)(null);
+  const liveRowsRef = (0, import_react27.useRef)(liveRows);
+  const staleLiveSignature = (0, import_react27.useRef)(null);
   liveRowsRef.current = liveRows;
   const activityId = selectedActivityId || (sessionLogging?.activeSessionId ? sessionLogging.activeActivityId : sessionLogging?.completedSession?.activityId) || "";
   const sessionKey = sessionLogging?.activeSessionId || sessionLogging?.completedSession?.sessionId || "";
@@ -2048,7 +2060,7 @@ function GroupsAccordion({
     nameFallback,
     participants
   });
-  (0, import_react26.useEffect)(() => {
+  (0, import_react27.useEffect)(() => {
     if (isTeacher || !studentName || !activity || !Number.isFinite(Number(currentScore))) return void 0;
     const timer = window.setTimeout(() => {
       fetch("/api/scores/current", {
@@ -2065,7 +2077,7 @@ function GroupsAccordion({
     }, 250);
     return () => window.clearTimeout(timer);
   }, [activity, currentScore, isTeacher, sessionLogging?.activeSessionId, studentName]);
-  (0, import_react26.useEffect)(() => {
+  (0, import_react27.useEffect)(() => {
     const handleActivityChange = (event) => {
       setSelectedActivityId(String(event.detail?.activityId || ""));
       setSessionParticipants([]);
@@ -2086,7 +2098,7 @@ function GroupsAccordion({
       window.removeEventListener("strobe:session-started", handleSessionStarted);
     };
   }, []);
-  (0, import_react26.useEffect)(() => {
+  (0, import_react27.useEffect)(() => {
     if (!isTeacher || !sessionLogging?.app) {
       setSessionParticipants([]);
       return void 0;
@@ -2113,7 +2125,7 @@ function GroupsAccordion({
       window.clearInterval(timer);
     };
   }, [activityId, isTeacher, sessionLogging?.app]);
-  (0, import_react26.useEffect)(() => {
+  (0, import_react27.useEffect)(() => {
     if (sessionLogging?.activeSessionId) participantSnapshots.current.clear();
   }, [sessionLogging?.activeSessionId]);
   if (!shouldRenderTable) return null;
@@ -2148,7 +2160,7 @@ function GroupsAccordion({
       setSettingsSaving(false);
     }
   }
-  return /* @__PURE__ */ import_react26.default.createElement(Accordion, { title: resolvedTitle, icon: resolvedIcon, open }, /* @__PURE__ */ import_react26.default.createElement("div", { className: "students-accordion__content" }, /* @__PURE__ */ import_react26.default.createElement("table", { className: "students-accordion__table" }, /* @__PURE__ */ import_react26.default.createElement("thead", null, safeHeaderGroups.length > 0 && /* @__PURE__ */ import_react26.default.createElement("tr", null, /* @__PURE__ */ import_react26.default.createElement("th", { "aria-hidden": "true", style: { border: "none", background: "transparent", padding: 0 } }), safeHeaderGroups.map((group, index) => /* @__PURE__ */ import_react26.default.createElement(
+  return /* @__PURE__ */ import_react27.default.createElement(Accordion, { title: resolvedTitle, icon: resolvedIcon, open }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "students-accordion__content" }, /* @__PURE__ */ import_react27.default.createElement("table", { className: `students-accordion__table ${tableClassName}`.trim() }, /* @__PURE__ */ import_react27.default.createElement("thead", null, safeHeaderGroups.length > 0 && /* @__PURE__ */ import_react27.default.createElement("tr", null, /* @__PURE__ */ import_react27.default.createElement("th", { "aria-hidden": "true", style: { border: "none", background: "transparent", padding: 0 } }), safeHeaderGroups.map((group, index) => /* @__PURE__ */ import_react27.default.createElement(
     "th",
     {
       key: group.key || group.label || index,
@@ -2157,17 +2169,17 @@ function GroupsAccordion({
       className: group.className || ""
     },
     group.label
-  )), Array.from({ length: Math.max(0, extraColumns.length - groupedSpanTotal) }).map((_, index) => /* @__PURE__ */ import_react26.default.createElement(
+  )), Array.from({ length: Math.max(0, extraColumns.length - groupedSpanTotal) }).map((_, index) => /* @__PURE__ */ import_react27.default.createElement(
     "th",
     {
       key: `header-group-gap-${index}`,
       "aria-hidden": "true",
       style: { border: "none", background: "transparent", padding: 0 }
     }
-  ))), /* @__PURE__ */ import_react26.default.createElement("tr", null, /* @__PURE__ */ import_react26.default.createElement("th", null, /* @__PURE__ */ import_react26.default.createElement("div", { style: { display: "grid", justifyItems: "start", gap: "0.35rem" } }, /* @__PURE__ */ import_react26.default.createElement("span", null, nameColumnLabel || t3("student")), /* @__PURE__ */ import_react26.default.createElement("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.35rem 0.7rem" } }, isTeacher ? /* @__PURE__ */ import_react26.default.createElement(import_react26.default.Fragment, null, /* @__PURE__ */ import_react26.default.createElement("label", { style: { display: "inline-flex", alignItems: "center", gap: "0.3rem", fontSize: "0.72rem", fontWeight: 600, whiteSpace: "normal" } }, /* @__PURE__ */ import_react26.default.createElement("input", { type: "checkbox", checked: sessionLogging?.scoreVisible !== false, disabled: settingsSaving, onChange: updateScore }), /* @__PURE__ */ import_react26.default.createElement("span", null, t3("showScoreToStudents", { ns: "common" }))), /* @__PURE__ */ import_react26.default.createElement("label", { style: { display: "inline-flex", alignItems: "center", gap: "0.3rem", fontSize: "0.72rem", fontWeight: 600, whiteSpace: "normal" } }, /* @__PURE__ */ import_react26.default.createElement("input", { type: "checkbox", checked: Boolean(sessionLogging?.feedbackEnabled), disabled: settingsSaving, onChange: updateFeedback }), /* @__PURE__ */ import_react26.default.createElement("span", null, t3("enableFeedback", { ns: "common" })))) : null, nameHeaderControl))), extraColumns.map((column, index) => /* @__PURE__ */ import_react26.default.createElement("th", { key: column.key || column.label || index }, column.label)))), /* @__PURE__ */ import_react26.default.createElement("tbody", null, rows.length === 0 && /* @__PURE__ */ import_react26.default.createElement("tr", null, /* @__PURE__ */ import_react26.default.createElement("td", { colSpan: totalColumns, style: { textAlign: "center", opacity: 0.7 } }, resolvedEmptyMessage)), rows.map((participant, index) => {
+  ))), /* @__PURE__ */ import_react27.default.createElement("tr", null, /* @__PURE__ */ import_react27.default.createElement("th", null, /* @__PURE__ */ import_react27.default.createElement("div", { style: { display: "grid", justifyItems: "start", gap: "0.35rem" } }, /* @__PURE__ */ import_react27.default.createElement("span", null, nameColumnLabel || t3("student")), /* @__PURE__ */ import_react27.default.createElement("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.35rem 0.7rem" } }, isTeacher ? /* @__PURE__ */ import_react27.default.createElement(import_react27.default.Fragment, null, /* @__PURE__ */ import_react27.default.createElement("label", { style: { display: "inline-flex", alignItems: "center", gap: "0.3rem", fontSize: "0.72rem", fontWeight: 600, whiteSpace: "normal" } }, /* @__PURE__ */ import_react27.default.createElement("input", { type: "checkbox", checked: sessionLogging?.scoreVisible !== false, disabled: settingsSaving, onChange: updateScore }), /* @__PURE__ */ import_react27.default.createElement("span", null, t3("showScoreToStudents", { ns: "common" }))), /* @__PURE__ */ import_react27.default.createElement("label", { style: { display: "inline-flex", alignItems: "center", gap: "0.3rem", fontSize: "0.72rem", fontWeight: 600, whiteSpace: "normal" } }, /* @__PURE__ */ import_react27.default.createElement("input", { type: "checkbox", checked: Boolean(sessionLogging?.feedbackEnabled), disabled: settingsSaving, onChange: updateFeedback }), /* @__PURE__ */ import_react27.default.createElement("span", null, t3("enableFeedback", { ns: "common" })))) : null, nameHeaderControl))), extraColumns.map((column, index) => /* @__PURE__ */ import_react27.default.createElement("th", { key: column.key || column.label || index }, column.label)))), /* @__PURE__ */ import_react27.default.createElement("tbody", null, rows.length === 0 && /* @__PURE__ */ import_react27.default.createElement("tr", null, /* @__PURE__ */ import_react27.default.createElement("td", { colSpan: totalColumns, style: { textAlign: "center", opacity: 0.7 } }, resolvedEmptyMessage)), rows.map((participant, index) => {
     const isConnected = getIsConnected(participant, index);
     const displayName = getDisplayName2(participant, resolvedFallback, index);
-    return /* @__PURE__ */ import_react26.default.createElement("tr", { key: getRowKey(participant, index), style: typeof getRowStyle === "function" ? getRowStyle(participant, index) : void 0 }, /* @__PURE__ */ import_react26.default.createElement("td", { style: { whiteSpace: "nowrap" } }, /* @__PURE__ */ import_react26.default.createElement(
+    return /* @__PURE__ */ import_react27.default.createElement("tr", { key: getRowKey(participant, index), style: typeof getRowStyle === "function" ? getRowStyle(participant, index) : void 0 }, /* @__PURE__ */ import_react27.default.createElement("td", { style: { whiteSpace: "nowrap" } }, /* @__PURE__ */ import_react27.default.createElement(
       "span",
       {
         className: "green-dot",
@@ -2180,7 +2192,7 @@ function GroupsAccordion({
           marginRight: "0.5rem"
         }
       }
-    ), displayName), extraColumns.map((column, columnIndex) => /* @__PURE__ */ import_react26.default.createElement(
+    ), displayName), extraColumns.map((column, columnIndex) => /* @__PURE__ */ import_react27.default.createElement(
       "td",
       {
         key: column.key || column.label || columnIndex,
@@ -2193,17 +2205,17 @@ function GroupsAccordion({
 }
 
 // client/src/shared/components/primitives/BlueNumberBox.jsx
-var import_react27 = __toESM(require_react(), 1);
-
-// client/src/shared/components/primitives/GridButton.jsx
 var import_react28 = __toESM(require_react(), 1);
 
+// client/src/shared/components/primitives/GridButton.jsx
+var import_react29 = __toESM(require_react(), 1);
+
 // client/src/shared/components/resources/AlgebraTiles.jsx
-var import_react30 = __toESM(require_react(), 1);
+var import_react31 = __toESM(require_react(), 1);
 var import_react_dom2 = __toESM(require_react_dom(), 1);
 
 // client/src/shared/components/primitives/MathJaxText.jsx
-var import_react29 = __toESM(require_react(), 1);
+var import_react30 = __toESM(require_react(), 1);
 
 // client/src/shared/components/resources/AlgebraTiles.jsx
 function getResponsiveGridUnit() {
@@ -2217,16 +2229,16 @@ var T_CHART_HORIZONTAL_ROW_Y = GRID_UNIT * 2;
 var T_CHART_VERTICAL_COLUMN_X = GRID_UNIT * 4;
 
 // client/src/shared/components/resources/NumberLine.jsx
-var import_react31 = __toESM(require_react(), 1);
-
-// client/src/shared/components/resources/CartesianPlane.jsx
 var import_react32 = __toESM(require_react(), 1);
 
+// client/src/shared/components/resources/CartesianPlane.jsx
+var import_react33 = __toESM(require_react(), 1);
+
 // client/src/shared/components/resources/EntryGrid.jsx
-var import_react34 = __toESM(require_react(), 1);
+var import_react35 = __toESM(require_react(), 1);
 
 // client/src/shared/components/primitives/SharedInputBox.jsx
-var import_react33 = __toESM(require_react(), 1);
+var import_react34 = __toESM(require_react(), 1);
 var MINUS_KEY = "\u2212";
 var DELETE_KEY = "\u232B";
 var KEYS = ["7", "8", "9", "4", "5", "6", "1", "2", "3", MINUS_KEY, "0", DELETE_KEY];
@@ -2253,21 +2265,21 @@ function SharedInputBox({
 }) {
   const sessionLogging = useSessionInputLogger();
   const canEdit = sessionLogging?.canEdit ?? true;
-  const [isKeypadOpen, setIsKeypadOpen] = import_react33.default.useState(false);
-  const wrapperRef = import_react33.default.useRef(null);
-  const effectiveId = id || import_react33.default.useId();
+  const [isKeypadOpen, setIsKeypadOpen] = import_react34.default.useState(false);
+  const wrapperRef = import_react34.default.useRef(null);
+  const effectiveId = id || import_react34.default.useId();
   const isDisabled = disabled || !canEdit;
-  import_react33.default.useEffect(() => {
+  import_react34.default.useEffect(() => {
     const clearOnSessionStart = (event) => {
       if (event.detail?.clear && canEdit) onChange?.({ target: { value: "" } });
     };
     window.addEventListener("strobe:session-starting", clearOnSessionStart);
     return () => window.removeEventListener("strobe:session-starting", clearOnSessionStart);
   }, [canEdit, onChange]);
-  import_react33.default.useEffect(() => {
+  import_react34.default.useEffect(() => {
     if (isDisabled) setIsKeypadOpen(false);
   }, [isDisabled]);
-  import_react33.default.useEffect(() => {
+  import_react34.default.useEffect(() => {
     if (!isKeypadOpen) return void 0;
     const closeOnOutsidePointer = (event) => {
       if (!wrapperRef.current?.contains(event.target)) setIsKeypadOpen(false);
@@ -2304,7 +2316,7 @@ function SharedInputBox({
     }
     updateValue(nextValue);
   };
-  return /* @__PURE__ */ import_react33.default.createElement("div", { ref: wrapperRef, className: wrapperClassName }, showLabel && label ? /* @__PURE__ */ import_react33.default.createElement("label", { className: finalLabelClassName, htmlFor: effectiveId }, label) : null, /* @__PURE__ */ import_react33.default.createElement(
+  return /* @__PURE__ */ import_react34.default.createElement("div", { ref: wrapperRef, className: wrapperClassName }, showLabel && label ? /* @__PURE__ */ import_react34.default.createElement("label", { className: finalLabelClassName, htmlFor: effectiveId }, label) : null, /* @__PURE__ */ import_react34.default.createElement(
     "input",
     {
       id: effectiveId,
@@ -2331,7 +2343,7 @@ function SharedInputBox({
       "aria-haspopup": "dialog",
       "aria-expanded": isKeypadOpen
     }
-  ), isKeypadOpen && !isDisabled ? /* @__PURE__ */ import_react33.default.createElement("div", { className: "shared-input-box__keypad", role: "group", "aria-label": `${label || "Input"} numeric keypad` }, KEYS.filter((key) => (key !== MINUS_KEY || (min === void 0 || Number(min) < 0)) && (key !== DELETE_KEY || String(value ?? "") !== "")).map((key) => /* @__PURE__ */ import_react33.default.createElement(
+  ), isKeypadOpen && !isDisabled ? /* @__PURE__ */ import_react34.default.createElement("div", { className: "shared-input-box__keypad", role: "group", "aria-label": `${label || "Input"} numeric keypad` }, KEYS.filter((key) => (key !== MINUS_KEY || (min === void 0 || Number(min) < 0)) && (key !== DELETE_KEY || String(value ?? "") !== "")).map((key) => /* @__PURE__ */ import_react34.default.createElement(
     "button",
     {
       key,
@@ -2342,7 +2354,7 @@ function SharedInputBox({
       "aria-label": key === DELETE_KEY ? "Delete last digit" : key === MINUS_KEY ? "Toggle minus" : key
     },
     key
-  )), allowDecimals ? /* @__PURE__ */ import_react33.default.createElement("button", { type: "button", className: "shared-input-box__key", onMouseDown: (event) => event.preventDefault(), onClick: () => handleKey("."), "aria-label": "Decimal point" }, ".") : null, /* @__PURE__ */ import_react33.default.createElement("button", { type: "button", className: "shared-input-box__key shared-input-box__key--done", onClick: () => setIsKeypadOpen(false) }, "OK")) : null);
+  )), allowDecimals ? /* @__PURE__ */ import_react34.default.createElement("button", { type: "button", className: "shared-input-box__key", onMouseDown: (event) => event.preventDefault(), onClick: () => handleKey("."), "aria-label": "Decimal point" }, ".") : null, /* @__PURE__ */ import_react34.default.createElement("button", { type: "button", className: "shared-input-box__key shared-input-box__key--done", onClick: () => setIsKeypadOpen(false) }, "OK")) : null);
 }
 
 // client/src/shared/components/resources/EntryGrid.jsx
@@ -2359,7 +2371,7 @@ function renderField(field, index, labelClassName, activity, keyPrefix = "") {
       const value = Number((min + optionIndex * step).toPrecision(12));
       return { value, label: field.optionLabels?.[optionIndex] ?? String(value) };
     });
-    return /* @__PURE__ */ import_react34.default.createElement("div", { key, className: fieldClassName }, field.label ? /* @__PURE__ */ import_react34.default.createElement("span", { className: labelClassName }, field.label) : null, /* @__PURE__ */ import_react34.default.createElement(
+    return /* @__PURE__ */ import_react35.default.createElement("div", { key, className: fieldClassName }, field.label ? /* @__PURE__ */ import_react35.default.createElement("span", { className: labelClassName }, field.label) : null, /* @__PURE__ */ import_react35.default.createElement(
       "div",
       {
         className: "activity-choice-grid",
@@ -2370,7 +2382,7 @@ function renderField(field, index, labelClassName, activity, keyPrefix = "") {
       choices.map((choice, optionIndex) => {
         const option = typeof choice === "object" ? choice : { value: choice, label: field.optionLabels?.[optionIndex] ?? String(choice) };
         const selected = String(field.value ?? "") === String(option.value);
-        return /* @__PURE__ */ import_react34.default.createElement(
+        return /* @__PURE__ */ import_react35.default.createElement(
           "button",
           {
             key: `${key}-${optionIndex}`,
@@ -2385,12 +2397,12 @@ function renderField(field, index, labelClassName, activity, keyPrefix = "") {
     ));
   }
   if (field.kind === "token") {
-    return /* @__PURE__ */ import_react34.default.createElement("span", { key, className: fieldClassName, style: cellStyle, "aria-hidden": field.ariaHidden ?? true }, field.value);
+    return /* @__PURE__ */ import_react35.default.createElement("span", { key, className: fieldClassName, style: cellStyle, "aria-hidden": field.ariaHidden ?? true }, field.value);
   }
   if (field.kind === "output" || field.editable === false) {
-    return /* @__PURE__ */ import_react34.default.createElement("div", { key, className: fieldClassName, style: cellStyle }, field.label ? /* @__PURE__ */ import_react34.default.createElement("span", { className: labelClassName }, field.label) : null, /* @__PURE__ */ import_react34.default.createElement("div", { className: field.displayClassName || "activity-input-grid__output" }, field.value ?? field.fallback ?? "-"));
+    return /* @__PURE__ */ import_react35.default.createElement("div", { key, className: fieldClassName, style: cellStyle }, field.label ? /* @__PURE__ */ import_react35.default.createElement("span", { className: labelClassName }, field.label) : null, /* @__PURE__ */ import_react35.default.createElement("div", { className: field.displayClassName || "activity-input-grid__output" }, field.value ?? field.fallback ?? "-"));
   }
-  return /* @__PURE__ */ import_react34.default.createElement(
+  return /* @__PURE__ */ import_react35.default.createElement(
     SharedInputBox,
     {
       key,
@@ -2431,49 +2443,49 @@ function EntryGrid({
     gridTemplateColumns: `repeat(${Math.max(1, Number(columns) || 1)}, minmax(0, 1fr))`,
     ...rows ? { gridTemplateRows: `repeat(${Math.max(1, Number(rows) || 1)}, auto)` } : {}
   };
-  return /* @__PURE__ */ import_react34.default.createElement("div", { className: gridClassName, style: gridStyle }, groups.length ? groups.map((group, groupIndex) => {
+  return /* @__PURE__ */ import_react35.default.createElement("div", { className: gridClassName, style: gridStyle }, groups.length ? groups.map((group, groupIndex) => {
     const groupColumns = Math.max(1, Number(group.columns || columns) || 1);
-    return /* @__PURE__ */ import_react34.default.createElement("fieldset", { key: group.id || `group-${groupIndex}`, className: "activity-input-grid__group" }, group.legend ? /* @__PURE__ */ import_react34.default.createElement("legend", null, group.legendFormat === "mathjax" ? /* @__PURE__ */ import_react34.default.createElement(MathFormula, { formula: group.legend }) : group.legend) : null, columnLabels.length ? /* @__PURE__ */ import_react34.default.createElement("div", { className: "activity-input-grid__column-labels", style: { gridTemplateColumns: `repeat(${groupColumns}, minmax(0, 1fr))` } }, columnLabels.map((label, labelIndex) => /* @__PURE__ */ import_react34.default.createElement("span", { key: `${groupIndex}-label-${labelIndex}` }, label))) : null, /* @__PURE__ */ import_react34.default.createElement("div", { className: "activity-input-grid__group-fields", style: { gridTemplateColumns: `repeat(${groupColumns}, minmax(0, 1fr))` } }, (group.fields || []).map((field, index) => renderField(field, index, labelClassName, activity, `${group.id || groupIndex}-`))));
+    return /* @__PURE__ */ import_react35.default.createElement("fieldset", { key: group.id || `group-${groupIndex}`, className: "activity-input-grid__group" }, group.legend ? /* @__PURE__ */ import_react35.default.createElement("legend", null, group.legendFormat === "mathjax" ? /* @__PURE__ */ import_react35.default.createElement(MathFormula, { formula: group.legend }) : group.legend) : null, columnLabels.length ? /* @__PURE__ */ import_react35.default.createElement("div", { className: "activity-input-grid__column-labels", style: { gridTemplateColumns: `repeat(${groupColumns}, minmax(0, 1fr))` } }, columnLabels.map((label, labelIndex) => /* @__PURE__ */ import_react35.default.createElement("span", { key: `${groupIndex}-label-${labelIndex}` }, label))) : null, /* @__PURE__ */ import_react35.default.createElement("div", { className: "activity-input-grid__group-fields", style: { gridTemplateColumns: `repeat(${groupColumns}, minmax(0, 1fr))` } }, (group.fields || []).map((field, index) => renderField(field, index, labelClassName, activity, `${group.id || groupIndex}-`))));
   }) : fields.map((field, index) => renderField(field, index, labelClassName, activity)));
 }
 
 // client/src/shared/components/activities/ActivitySettingsAccordion.jsx
-var import_react41 = __toESM(require_react(), 1);
-
-// client/src/shared/components/widgets/WidgetRenderer.jsx
-var import_react39 = __toESM(require_react(), 1);
-
-// client/src/shared/components/widgets/IconWidget.jsx
-var import_react35 = __toESM(require_react(), 1);
-
-// client/src/shared/components/widgets/EquationWidget.jsx
-var import_react36 = __toESM(require_react(), 1);
-
-// client/src/shared/components/widgets/PlotWidget.jsx
-var import_react37 = __toESM(require_react(), 1);
-
-// client/src/shared/components/widgets/MathPreviewWidget.jsx
-var import_react38 = __toESM(require_react(), 1);
-
-// client/src/shared/components/activities/ActivityResourcePreview.jsx
-var import_react40 = __toESM(require_react(), 1);
-
-// client/src/shared/components/primitives/SharedInputRow.jsx
 var import_react42 = __toESM(require_react(), 1);
 
-// client/src/shared/components/resources/GeoGebra.jsx
+// client/src/shared/components/widgets/WidgetRenderer.jsx
+var import_react40 = __toESM(require_react(), 1);
+
+// client/src/shared/components/widgets/IconWidget.jsx
+var import_react36 = __toESM(require_react(), 1);
+
+// client/src/shared/components/widgets/EquationWidget.jsx
+var import_react37 = __toESM(require_react(), 1);
+
+// client/src/shared/components/widgets/PlotWidget.jsx
+var import_react38 = __toESM(require_react(), 1);
+
+// client/src/shared/components/widgets/MathPreviewWidget.jsx
+var import_react39 = __toESM(require_react(), 1);
+
+// client/src/shared/components/activities/ActivityResourcePreview.jsx
+var import_react41 = __toESM(require_react(), 1);
+
+// client/src/shared/components/primitives/SharedInputRow.jsx
 var import_react43 = __toESM(require_react(), 1);
+
+// client/src/shared/components/resources/GeoGebra.jsx
+var import_react44 = __toESM(require_react(), 1);
 var EMPTY_COMMANDS = Object.freeze([]);
 var EMPTY_FIXED_OBJECT_NAMES = Object.freeze([]);
 
 // client/src/shared/components/resources/VisionCollaborationBoard.jsx
-var import_react44 = __toESM(require_react(), 1);
-
-// client/src/shared/components/menu/ConnectionNameControl.jsx
 var import_react45 = __toESM(require_react(), 1);
 
-// client/src/shared/components/menu/LanguageSwitcher.jsx
+// client/src/shared/components/menu/ConnectionNameControl.jsx
 var import_react46 = __toESM(require_react(), 1);
+
+// client/src/shared/components/menu/LanguageSwitcher.jsx
+var import_react47 = __toESM(require_react(), 1);
 
 // client/node_modules/i18next/dist/esm/i18next.js
 var isString2 = (obj) => typeof obj === "string";
@@ -7409,13 +7421,13 @@ instance.on("languageChanged", (language) => {
 });
 
 // client/src/shared/components/menu/StudentIdentityControl.jsx
-var import_react47 = __toESM(require_react(), 1);
-
-// client/src/shared/components/menu/RoleAccessControl.jsx
 var import_react48 = __toESM(require_react(), 1);
 
-// client/src/shared/components/services/ChatAccordion.jsx
+// client/src/shared/components/menu/RoleAccessControl.jsx
 var import_react49 = __toESM(require_react(), 1);
+
+// client/src/shared/components/services/ChatAccordion.jsx
+var import_react50 = __toESM(require_react(), 1);
 
 // client/src/workshops/neural/components/DatasetSelector.jsx
 var DatasetSelector = ({
@@ -7436,7 +7448,7 @@ var DatasetSelector = ({
   const t3 = (key, options) => tInterface(`workshops.neural.${key}`, options);
   const currentData = datasets[currentDataset];
   if (!currentData) {
-    return /* @__PURE__ */ import_react50.default.createElement("div", null, t3("noData"));
+    return /* @__PURE__ */ import_react51.default.createElement("div", null, t3("noData"));
   }
   const linearDemos = currentData.linear_demos || [];
   const activeInputSelection = {
@@ -7470,7 +7482,7 @@ var DatasetSelector = ({
     if (typeof separable.i2 === "boolean") return separable.i2 ? "\u2705" : "\u274C";
     return "\u274C";
   };
-  return /* @__PURE__ */ import_react50.default.createElement(
+  return /* @__PURE__ */ import_react51.default.createElement(
     DataAccordion,
     {
       title: t3("datasetsTitle"),
@@ -7484,14 +7496,14 @@ var DatasetSelector = ({
       })),
       onChange: onDatasetChange
     },
-    /* @__PURE__ */ import_react50.default.createElement("div", { className: "control-bar" }, /* @__PURE__ */ import_react50.default.createElement("div", { className: "select-group" }, /* @__PURE__ */ import_react50.default.createElement("label", null, t3("chooseExample")), /* @__PURE__ */ import_react50.default.createElement(
+    /* @__PURE__ */ import_react51.default.createElement("div", { className: "control-bar" }, /* @__PURE__ */ import_react51.default.createElement("div", { className: "select-group" }, /* @__PURE__ */ import_react51.default.createElement("label", null, t3("chooseExample")), /* @__PURE__ */ import_react51.default.createElement(
       "select",
       {
         value: currentExample,
         onChange: (e) => onExampleChange(parseInt(e.target.value, 10))
       },
-      datasets[currentDataset].examples.map((ex, idx) => /* @__PURE__ */ import_react50.default.createElement("option", { key: idx, value: idx }, ex.icon, " ", t3(`exampleLabels.${currentDataset}.${idx}`, { defaultValue: ex.name })))
-    )), /* @__PURE__ */ import_react50.default.createElement("div", { className: "select-group" }, /* @__PURE__ */ import_react50.default.createElement("label", null, t3("activeInputs")), /* @__PURE__ */ import_react50.default.createElement("div", { className: "inputs-toggle-group" }, /* @__PURE__ */ import_react50.default.createElement("label", { className: "input-toggle-item" }, /* @__PURE__ */ import_react50.default.createElement(
+      datasets[currentDataset].examples.map((ex, idx) => /* @__PURE__ */ import_react51.default.createElement("option", { key: idx, value: idx }, ex.icon, " ", t3(`exampleLabels.${currentDataset}.${idx}`, { defaultValue: ex.name })))
+    )), /* @__PURE__ */ import_react51.default.createElement("div", { className: "select-group" }, /* @__PURE__ */ import_react51.default.createElement("label", null, t3("activeInputs")), /* @__PURE__ */ import_react51.default.createElement("div", { className: "inputs-toggle-group" }, /* @__PURE__ */ import_react51.default.createElement("label", { className: "input-toggle-item" }, /* @__PURE__ */ import_react51.default.createElement(
       "input",
       {
         type: "checkbox",
@@ -7505,7 +7517,7 @@ var DatasetSelector = ({
           }
         }
       }
-    ), /* @__PURE__ */ import_react50.default.createElement("span", null, features?.i1?.icon, " ", t3(`featureLabels.${currentDataset}.i1`, { defaultValue: features?.i1?.label || t3("inputOne") }))), /* @__PURE__ */ import_react50.default.createElement("label", { className: "input-toggle-item" }, /* @__PURE__ */ import_react50.default.createElement(
+    ), /* @__PURE__ */ import_react51.default.createElement("span", null, features?.i1?.icon, " ", t3(`featureLabels.${currentDataset}.i1`, { defaultValue: features?.i1?.label || t3("inputOne") }))), /* @__PURE__ */ import_react51.default.createElement("label", { className: "input-toggle-item" }, /* @__PURE__ */ import_react51.default.createElement(
       "input",
       {
         type: "checkbox",
@@ -7519,29 +7531,29 @@ var DatasetSelector = ({
           }
         }
       }
-    ), /* @__PURE__ */ import_react50.default.createElement("span", null, features?.i2?.icon, " ", t3(`featureLabels.${currentDataset}.i2`, { defaultValue: features?.i2?.label || t3("inputTwo") }))))), /* @__PURE__ */ import_react50.default.createElement("div", { className: "select-group" }, /* @__PURE__ */ import_react50.default.createElement("label", null, t3("separation"), " ", isLinearDemoDisabled ? demoIconWhenDisabled : ""), /* @__PURE__ */ import_react50.default.createElement(
+    ), /* @__PURE__ */ import_react51.default.createElement("span", null, features?.i2?.icon, " ", t3(`featureLabels.${currentDataset}.i2`, { defaultValue: features?.i2?.label || t3("inputTwo") }))))), /* @__PURE__ */ import_react51.default.createElement("div", { className: "select-group" }, /* @__PURE__ */ import_react51.default.createElement("label", null, t3("separation"), " ", isLinearDemoDisabled ? demoIconWhenDisabled : ""), /* @__PURE__ */ import_react51.default.createElement(
       "select",
       {
         value: currentLinearDemoIndex !== void 0 ? currentLinearDemoIndex : "",
         onChange: (e) => onLinearDemoChange(e.target.value !== "" ? parseInt(e.target.value, 10) : void 0),
         disabled: isLinearDemoDisabled
       },
-      /* @__PURE__ */ import_react50.default.createElement("option", { value: "" }, t3("selectPrompt")),
+      /* @__PURE__ */ import_react51.default.createElement("option", { value: "" }, t3("selectPrompt")),
       linearDemos.map((demo, idx) => {
         const label = t3(`exampleLabels.${currentDataset}.${idx}`, { defaultValue: demo.example });
         const status = resolveSeparableStatus(demo.separable);
         const thresholdInfo = resolveThresholdLabel(demo.threshold);
-        return /* @__PURE__ */ import_react50.default.createElement("option", { key: idx, value: idx }, idx + 1, ". ", label, " ", status, thresholdInfo);
+        return /* @__PURE__ */ import_react51.default.createElement("option", { key: idx, value: idx }, idx + 1, ". ", label, " ", status, thresholdInfo);
       })
     )))
   );
 };
 
 // client/src/workshops/neural/components/VerticalProducts.jsx
-var import_react52 = __toESM(require_react(), 1);
+var import_react53 = __toESM(require_react(), 1);
 
 // client/src/workshops/neural/components/ProductRow.jsx
-var import_react51 = __toESM(require_react(), 1);
+var import_react52 = __toESM(require_react(), 1);
 var ProductRow = ({
   icon,
   label,
@@ -7555,7 +7567,7 @@ var ProductRow = ({
   onInputChange,
   onWeightChange,
   onProductChange
-}) => /* @__PURE__ */ import_react51.default.createElement("div", { className: "product-row" }, /* @__PURE__ */ import_react51.default.createElement("div", { className: "product-left" }, /* @__PURE__ */ import_react51.default.createElement("div", { className: "feature-label" }, /* @__PURE__ */ import_react51.default.createElement("span", { className: "icon-small" }, icon), /* @__PURE__ */ import_react51.default.createElement("span", { className: "feature-text" }, label)), /* @__PURE__ */ import_react51.default.createElement(
+}) => /* @__PURE__ */ import_react52.default.createElement("div", { className: "product-row" }, /* @__PURE__ */ import_react52.default.createElement("div", { className: "product-left" }, /* @__PURE__ */ import_react52.default.createElement("div", { className: "feature-label" }, /* @__PURE__ */ import_react52.default.createElement("span", { className: "icon-small" }, icon), /* @__PURE__ */ import_react52.default.createElement("span", { className: "feature-text" }, label)), /* @__PURE__ */ import_react52.default.createElement(
   EntryGrid,
   {
     activity,
@@ -7646,7 +7658,7 @@ var VerticalProducts = ({
   };
   const renderTotalControl = () => {
     if (studentAnswerMode) {
-      return /* @__PURE__ */ import_react52.default.createElement(
+      return /* @__PURE__ */ import_react53.default.createElement(
         "input",
         {
           className: "student-answer-input",
@@ -7661,7 +7673,7 @@ var VerticalProducts = ({
       );
     }
     if (totalEditable) {
-      return /* @__PURE__ */ import_react52.default.createElement("div", { className: `input-wrapper ${showThreshold && threshold ? threshold.satisfied ? "threshold-true" : "threshold-false" : ""}` }, /* @__PURE__ */ import_react52.default.createElement(
+      return /* @__PURE__ */ import_react53.default.createElement("div", { className: `input-wrapper ${showThreshold && threshold ? threshold.satisfied ? "threshold-true" : "threshold-false" : ""}` }, /* @__PURE__ */ import_react53.default.createElement(
         "input",
         {
           className: "student-answer-input",
@@ -7675,9 +7687,9 @@ var VerticalProducts = ({
         }
       ));
     }
-    return /* @__PURE__ */ import_react52.default.createElement(import_react52.default.Fragment, null, /* @__PURE__ */ import_react52.default.createElement("div", { className: "equal-symbol" }, "="), /* @__PURE__ */ import_react52.default.createElement("div", { className: `total-result ${showThreshold && threshold ? threshold.satisfied ? "threshold-true" : "threshold-false" : ""}` }, total));
+    return /* @__PURE__ */ import_react53.default.createElement(import_react53.default.Fragment, null, /* @__PURE__ */ import_react53.default.createElement("div", { className: "equal-symbol" }, "="), /* @__PURE__ */ import_react53.default.createElement("div", { className: `total-result ${showThreshold && threshold ? threshold.satisfied ? "threshold-true" : "threshold-false" : ""}` }, total));
   };
-  return /* @__PURE__ */ import_react52.default.createElement("div", { className: "vertical-products" }, /* @__PURE__ */ import_react52.default.createElement("div", { className: "big-icon" }, /* @__PURE__ */ import_react52.default.createElement("span", null, icon)), /* @__PURE__ */ import_react52.default.createElement("div", { className: "products-stack" }, showInput1 && /* @__PURE__ */ import_react52.default.createElement(
+  return /* @__PURE__ */ import_react53.default.createElement("div", { className: "vertical-products" }, /* @__PURE__ */ import_react53.default.createElement("div", { className: "big-icon" }, /* @__PURE__ */ import_react53.default.createElement("span", null, icon)), /* @__PURE__ */ import_react53.default.createElement("div", { className: "products-stack" }, showInput1 && /* @__PURE__ */ import_react53.default.createElement(
     ProductRow,
     {
       activity,
@@ -7701,7 +7713,7 @@ var VerticalProducts = ({
         }
       }
     }
-  ), showInput2 && /* @__PURE__ */ import_react52.default.createElement(
+  ), showInput2 && /* @__PURE__ */ import_react53.default.createElement(
     ProductRow,
     {
       activity,
@@ -7725,11 +7737,11 @@ var VerticalProducts = ({
         }
       }
     }
-  ), showTotal && /* @__PURE__ */ import_react52.default.createElement("div", { className: "product-row total-product-row" }, /* @__PURE__ */ import_react52.default.createElement("div", { className: "product-left total-row-ghost", "aria-hidden": "true" }, /* @__PURE__ */ import_react52.default.createElement("span", { className: "icon-small total-row-ghost-item" }, "+"), /* @__PURE__ */ import_react52.default.createElement("span", { className: "feature-text total-row-ghost-item" }, "placeholder"), /* @__PURE__ */ import_react52.default.createElement("div", { className: "math-group total-row-ghost-item" }, /* @__PURE__ */ import_react52.default.createElement("div", { className: "blue-number-box" }, "0"), /* @__PURE__ */ import_react52.default.createElement("div", { className: "multiply-symbol" }, "\xD7"), /* @__PURE__ */ import_react52.default.createElement("div", { className: "red-number-box" }, "0"))), /* @__PURE__ */ import_react52.default.createElement("div", { className: "total-line total-row-output" }, renderTotalControl()))), /* @__PURE__ */ import_react52.default.createElement("div", { className: `demo-icon ${hasDemoIcon ? "has-icon" : "no-frame"}`, title: demoLabel || "\u0391\u03BD\u03C4\u03B9\u03BA\u03B5\u03AF\u03BC\u03B5\u03BD\u03BF-\u03C3\u03C4\u03CC\u03C7\u03BF\u03C2" }, /* @__PURE__ */ import_react52.default.createElement("span", null, demoIcon || ""), showThresholdUnderIcon && /* @__PURE__ */ import_react52.default.createElement("div", { className: "demo-icon-threshold" }, thresholdValue)));
+  ), showTotal && /* @__PURE__ */ import_react53.default.createElement("div", { className: "product-row total-product-row" }, /* @__PURE__ */ import_react53.default.createElement("div", { className: "product-left total-row-ghost", "aria-hidden": "true" }, /* @__PURE__ */ import_react53.default.createElement("span", { className: "icon-small total-row-ghost-item" }, "+"), /* @__PURE__ */ import_react53.default.createElement("span", { className: "feature-text total-row-ghost-item" }, "placeholder"), /* @__PURE__ */ import_react53.default.createElement("div", { className: "math-group total-row-ghost-item" }, /* @__PURE__ */ import_react53.default.createElement("div", { className: "blue-number-box" }, "0"), /* @__PURE__ */ import_react53.default.createElement("div", { className: "multiply-symbol" }, "\xD7"), /* @__PURE__ */ import_react53.default.createElement("div", { className: "red-number-box" }, "0"))), /* @__PURE__ */ import_react53.default.createElement("div", { className: "total-line total-row-output" }, renderTotalControl()))), /* @__PURE__ */ import_react53.default.createElement("div", { className: `demo-icon ${hasDemoIcon ? "has-icon" : "no-frame"}`, title: demoLabel || "\u0391\u03BD\u03C4\u03B9\u03BA\u03B5\u03AF\u03BC\u03B5\u03BD\u03BF-\u03C3\u03C4\u03CC\u03C7\u03BF\u03C2" }, /* @__PURE__ */ import_react53.default.createElement("span", null, demoIcon || ""), showThresholdUnderIcon && /* @__PURE__ */ import_react53.default.createElement("div", { className: "demo-icon-threshold" }, thresholdValue)));
 };
 
 // client/src/workshops/neural/components/ExamplesClassifier.jsx
-var import_react53 = __toESM(require_react(), 1);
+var import_react54 = __toESM(require_react(), 1);
 function computeOutput({ i1, i2 }, { w1, w2 }, activeInputs) {
   const term1 = activeInputs.i1 ? w1 * i1 : 0;
   const term2 = activeInputs.i2 ? w2 * i2 : 0;
@@ -7788,7 +7800,7 @@ var ExamplesClassifier = ({
   const demo = datasetData?.linear_demos?.[currentLinearDemoIndex];
   const threshold = resolveThreshold(demo?.threshold, activeInputs);
   const showResultDetails = activityId === "4";
-  const classifiedExamples = (0, import_react53.useMemo)(() => {
+  const classifiedExamples = (0, import_react54.useMemo)(() => {
     if (!datasetData?.examples) return [];
     return datasetData.examples.map((ex) => {
       const output = computeOutput({ i1: ex.i1, i2: ex.i2 }, safeWeights, activeInputs);
@@ -7803,7 +7815,7 @@ var ExamplesClassifier = ({
     safeWeights.w1,
     safeWeights.w2
   ]);
-  const confusionMatrix = (0, import_react53.useMemo)(() => {
+  const confusionMatrix = (0, import_react54.useMemo)(() => {
     if (!showResultDetails || !demo || !threshold) {
       return null;
     }
@@ -7826,19 +7838,19 @@ var ExamplesClassifier = ({
   if (!datasetData) {
     return null;
   }
-  return /* @__PURE__ */ import_react53.default.createElement(
+  return /* @__PURE__ */ import_react54.default.createElement(
     Accordion,
     {
       title: t3("examplesClassifier"),
       icon: " \u{1F50E} "
     },
-    /* @__PURE__ */ import_react53.default.createElement("div", { className: "data-section" }, /* @__PURE__ */ import_react53.default.createElement("table", { className: "data-table" }, /* @__PURE__ */ import_react53.default.createElement("thead", null, /* @__PURE__ */ import_react53.default.createElement("tr", null, /* @__PURE__ */ import_react53.default.createElement("th", null, t3("chooseExample")), activeInputs.i1 && /* @__PURE__ */ import_react53.default.createElement("th", null, features?.i1?.icon, " ", t3(`featureLabels.${currentDataset}.i1`, { defaultValue: features?.i1?.label })), activeInputs.i2 && /* @__PURE__ */ import_react53.default.createElement("th", null, features?.i2?.icon, " ", t3(`featureLabels.${currentDataset}.i2`, { defaultValue: features?.i2?.label })), /* @__PURE__ */ import_react53.default.createElement("th", null, "w1\xB7i1 + w2\xB7i2"), showResultDetails && /* @__PURE__ */ import_react53.default.createElement("th", null, t3("result")))), /* @__PURE__ */ import_react53.default.createElement("tbody", null, classifiedExamples.map((ex, idx) => /* @__PURE__ */ import_react53.default.createElement("tr", { key: idx }, /* @__PURE__ */ import_react53.default.createElement("td", null, /* @__PURE__ */ import_react53.default.createElement("span", { className: "icon-in-table" }, ex.icon), " ", t3(`exampleLabels.${currentDataset}.${idx}`, { defaultValue: ex.name })), activeInputs.i1 && /* @__PURE__ */ import_react53.default.createElement("td", { className: "weight-value" }, ex.i1), activeInputs.i2 && /* @__PURE__ */ import_react53.default.createElement("td", { className: "weight-value" }, ex.i2), /* @__PURE__ */ import_react53.default.createElement("td", { className: "weight-value" }, ex.output.toFixed(2)), showResultDetails && /* @__PURE__ */ import_react53.default.createElement("td", { className: threshold ? ex.result ? "result-positive" : "result-negative" : "" }, threshold ? ex.result ? "\u2705 \u0398\u03B5\u03C4\u03B9\u03BA\u03CC" : "\u274C \u0391\u03C1\u03BD\u03B7\u03C4\u03B9\u03BA\u03CC" : ""))))), /* @__PURE__ */ import_react53.default.createElement("div", { className: "data-section", style: { marginTop: "0.8rem" } }, /* @__PURE__ */ import_react53.default.createElement("table", { className: "data-table" }, /* @__PURE__ */ import_react53.default.createElement("thead", null, /* @__PURE__ */ import_react53.default.createElement("tr", null, /* @__PURE__ */ import_react53.default.createElement("th", { colSpan: "3", style: {
+    /* @__PURE__ */ import_react54.default.createElement("div", { className: "data-section" }, /* @__PURE__ */ import_react54.default.createElement("table", { className: "data-table" }, /* @__PURE__ */ import_react54.default.createElement("thead", null, /* @__PURE__ */ import_react54.default.createElement("tr", null, /* @__PURE__ */ import_react54.default.createElement("th", null, t3("chooseExample")), activeInputs.i1 && /* @__PURE__ */ import_react54.default.createElement("th", null, features?.i1?.icon, " ", t3(`featureLabels.${currentDataset}.i1`, { defaultValue: features?.i1?.label })), activeInputs.i2 && /* @__PURE__ */ import_react54.default.createElement("th", null, features?.i2?.icon, " ", t3(`featureLabels.${currentDataset}.i2`, { defaultValue: features?.i2?.label })), /* @__PURE__ */ import_react54.default.createElement("th", null, "w1\xB7i1 + w2\xB7i2"), showResultDetails && /* @__PURE__ */ import_react54.default.createElement("th", null, t3("result")))), /* @__PURE__ */ import_react54.default.createElement("tbody", null, classifiedExamples.map((ex, idx) => /* @__PURE__ */ import_react54.default.createElement("tr", { key: idx }, /* @__PURE__ */ import_react54.default.createElement("td", null, /* @__PURE__ */ import_react54.default.createElement("span", { className: "icon-in-table" }, ex.icon), " ", t3(`exampleLabels.${currentDataset}.${idx}`, { defaultValue: ex.name })), activeInputs.i1 && /* @__PURE__ */ import_react54.default.createElement("td", { className: "weight-value" }, ex.i1), activeInputs.i2 && /* @__PURE__ */ import_react54.default.createElement("td", { className: "weight-value" }, ex.i2), /* @__PURE__ */ import_react54.default.createElement("td", { className: "weight-value" }, ex.output.toFixed(2)), showResultDetails && /* @__PURE__ */ import_react54.default.createElement("td", { className: threshold ? ex.result ? "result-positive" : "result-negative" : "" }, threshold ? ex.result ? "\u2705 \u0398\u03B5\u03C4\u03B9\u03BA\u03CC" : "\u274C \u0391\u03C1\u03BD\u03B7\u03C4\u03B9\u03BA\u03CC" : ""))))), /* @__PURE__ */ import_react54.default.createElement("div", { className: "data-section", style: { marginTop: "0.8rem" } }, /* @__PURE__ */ import_react54.default.createElement("table", { className: "data-table" }, /* @__PURE__ */ import_react54.default.createElement("thead", null, /* @__PURE__ */ import_react54.default.createElement("tr", null, /* @__PURE__ */ import_react54.default.createElement("th", { colSpan: "3", style: {
       textAlign: "center",
       fontSize: "1.2rem",
       fontWeight: "bold",
       padding: "10px 0",
       borderBottom: "2px solid #e2e8f0"
-    } }, t3("confusionMatrix"))), /* @__PURE__ */ import_react53.default.createElement("tr", null, /* @__PURE__ */ import_react53.default.createElement("th", { rowSpan: "2" }, t3("actualClass")), /* @__PURE__ */ import_react53.default.createElement("th", { colSpan: "2" }, t3("prediction"))), /* @__PURE__ */ import_react53.default.createElement("tr", null, /* @__PURE__ */ import_react53.default.createElement("th", null, t3("positive")), /* @__PURE__ */ import_react53.default.createElement("th", null, t3("negative")))), /* @__PURE__ */ import_react53.default.createElement("tbody", null, /* @__PURE__ */ import_react53.default.createElement("tr", null, /* @__PURE__ */ import_react53.default.createElement("td", null, t3("positive")), /* @__PURE__ */ import_react53.default.createElement("td", { className: "result-positive" }, "TP: ", metricValue("tp")), /* @__PURE__ */ import_react53.default.createElement("td", { className: "result-negative" }, "FN: ", metricValue("fn"))), /* @__PURE__ */ import_react53.default.createElement("tr", null, /* @__PURE__ */ import_react53.default.createElement("td", null, t3("negative")), /* @__PURE__ */ import_react53.default.createElement("td", { className: "result-negative" }, "FP: ", metricValue("fp")), /* @__PURE__ */ import_react53.default.createElement("td", { className: "result-positive" }, "TN: ", metricValue("tn")))))), /* @__PURE__ */ import_react53.default.createElement("div", { className: "student-inline-note", style: { marginTop: "0.6rem" } }, t3("currentWeights"), ": w1 = ", safeWeights.w1, ", w2 = ", safeWeights.w2, showResultDetails && threshold && ` | threshold: ${threshold.op} ${threshold.boundary}`))
+    } }, t3("confusionMatrix"))), /* @__PURE__ */ import_react54.default.createElement("tr", null, /* @__PURE__ */ import_react54.default.createElement("th", { rowSpan: "2" }, t3("actualClass")), /* @__PURE__ */ import_react54.default.createElement("th", { colSpan: "2" }, t3("prediction"))), /* @__PURE__ */ import_react54.default.createElement("tr", null, /* @__PURE__ */ import_react54.default.createElement("th", null, t3("positive")), /* @__PURE__ */ import_react54.default.createElement("th", null, t3("negative")))), /* @__PURE__ */ import_react54.default.createElement("tbody", null, /* @__PURE__ */ import_react54.default.createElement("tr", null, /* @__PURE__ */ import_react54.default.createElement("td", null, t3("positive")), /* @__PURE__ */ import_react54.default.createElement("td", { className: "result-positive" }, "TP: ", metricValue("tp")), /* @__PURE__ */ import_react54.default.createElement("td", { className: "result-negative" }, "FN: ", metricValue("fn"))), /* @__PURE__ */ import_react54.default.createElement("tr", null, /* @__PURE__ */ import_react54.default.createElement("td", null, t3("negative")), /* @__PURE__ */ import_react54.default.createElement("td", { className: "result-negative" }, "FP: ", metricValue("fp")), /* @__PURE__ */ import_react54.default.createElement("td", { className: "result-positive" }, "TN: ", metricValue("tn")))))), /* @__PURE__ */ import_react54.default.createElement("div", { className: "student-inline-note", style: { marginTop: "0.6rem" } }, t3("currentWeights"), ": w1 = ", safeWeights.w1, ", w2 = ", safeWeights.w2, showResultDetails && threshold && ` | threshold: ${threshold.op} ${threshold.boundary}`))
   );
 };
 
@@ -8145,40 +8157,40 @@ var App = ({ role = "teacher" }) => {
   const { t: tInterface, i18n } = useTranslation("interface");
   const { t: tNav } = useTranslation("navigation");
   const t3 = (key, options) => tInterface(`workshops.neural.${key}`, options);
-  const wsRef = (0, import_react54.useRef)(null);
-  const reconnectTimerRef = (0, import_react54.useRef)(null);
-  const hasRegisteredRef = (0, import_react54.useRef)(false);
-  const suppressNextStudentStateSendRef = (0, import_react54.useRef)(false);
-  const lastSentStudentStateRef = (0, import_react54.useRef)("");
-  const prevTeacherActivityRef = (0, import_react54.useRef)("1");
-  const [currentDataset, setCurrentDataset] = (0, import_react54.useState)("vehicles");
-  const [currentExample, setCurrentExample] = (0, import_react54.useState)(0);
-  const [currentLinearDemoIndex, setCurrentLinearDemoIndex] = (0, import_react54.useState)(void 0);
-  const [lessonLinearDemoIndex, setLessonLinearDemoIndex] = (0, import_react54.useState)(void 0);
-  const [selectedActivity, setSelectedActivity] = (0, import_react54.useState)("1");
-  const [lessonActivity, setLessonActivity] = (0, import_react54.useState)("1");
-  const [teacherInputs, setTeacherInputs] = (0, import_react54.useState)({ i1: 4, i2: 1 });
-  const [studentInputs, setStudentInputs] = (0, import_react54.useState)({ i1: "", i2: "" });
-  const [teacherProducts, setTeacherProducts] = (0, import_react54.useState)({ p1: "", p2: "" });
-  const [studentProducts, setStudentProducts] = (0, import_react54.useState)({ p1: "", p2: "" });
-  const [teacherTotal, setTeacherTotal] = (0, import_react54.useState)("");
-  const [studentTotal, setStudentTotal] = (0, import_react54.useState)("");
-  const [dynamicW1, setDynamicW1] = (0, import_react54.useState)(2);
-  const [dynamicW2, setDynamicW2] = (0, import_react54.useState)(3);
-  const [isSocketConnected, setIsSocketConnected] = (0, import_react54.useState)(false);
-  const [participants, setParticipants] = (0, import_react54.useState)([]);
-  const [roster, setRoster] = (0, import_react54.useState)([]);
-  const [lessonInputs, setLessonInputs] = (0, import_react54.useState)({ i1: 4, i2: 1 });
-  const [lessonProducts, setLessonProducts] = (0, import_react54.useState)({ p1: "", p2: "" });
-  const [lessonTotal, setLessonTotal] = (0, import_react54.useState)("");
-  const [lessonWeights, setLessonWeights] = (0, import_react54.useState)({ w1: 2, w2: 3 });
-  const [lessonThreshold, setLessonThreshold] = (0, import_react54.useState)(DEFAULT_THRESHOLD_RULE);
-  const [selectedInputs, setSelectedInputs] = (0, import_react54.useState)(DEFAULT_SELECTED_INPUTS);
-  const [lessonSelectedInputs, setLessonSelectedInputs] = (0, import_react54.useState)(DEFAULT_SELECTED_INPUTS);
-  const [lessonDataset, setLessonDataset] = (0, import_react54.useState)("vehicles");
-  const [lessonExampleIndex, setLessonExampleIndex] = (0, import_react54.useState)(0);
-  const [lessonIcon, setLessonIcon] = (0, import_react54.useState)("??");
-  const [lessonName, setLessonName] = (0, import_react54.useState)("\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD");
+  const wsRef = (0, import_react55.useRef)(null);
+  const reconnectTimerRef = (0, import_react55.useRef)(null);
+  const hasRegisteredRef = (0, import_react55.useRef)(false);
+  const suppressNextStudentStateSendRef = (0, import_react55.useRef)(false);
+  const lastSentStudentStateRef = (0, import_react55.useRef)("");
+  const prevTeacherActivityRef = (0, import_react55.useRef)("1");
+  const [currentDataset, setCurrentDataset] = (0, import_react55.useState)("vehicles");
+  const [currentExample, setCurrentExample] = (0, import_react55.useState)(0);
+  const [currentLinearDemoIndex, setCurrentLinearDemoIndex] = (0, import_react55.useState)(void 0);
+  const [lessonLinearDemoIndex, setLessonLinearDemoIndex] = (0, import_react55.useState)(void 0);
+  const [selectedActivity, setSelectedActivity] = (0, import_react55.useState)("1");
+  const [lessonActivity, setLessonActivity] = (0, import_react55.useState)("1");
+  const [teacherInputs, setTeacherInputs] = (0, import_react55.useState)({ i1: 4, i2: 1 });
+  const [studentInputs, setStudentInputs] = (0, import_react55.useState)({ i1: "", i2: "" });
+  const [teacherProducts, setTeacherProducts] = (0, import_react55.useState)({ p1: "", p2: "" });
+  const [studentProducts, setStudentProducts] = (0, import_react55.useState)({ p1: "", p2: "" });
+  const [teacherTotal, setTeacherTotal] = (0, import_react55.useState)("");
+  const [studentTotal, setStudentTotal] = (0, import_react55.useState)("");
+  const [dynamicW1, setDynamicW1] = (0, import_react55.useState)(2);
+  const [dynamicW2, setDynamicW2] = (0, import_react55.useState)(3);
+  const [isSocketConnected, setIsSocketConnected] = (0, import_react55.useState)(false);
+  const [participants, setParticipants] = (0, import_react55.useState)([]);
+  const [roster, setRoster] = (0, import_react55.useState)([]);
+  const [lessonInputs, setLessonInputs] = (0, import_react55.useState)({ i1: 4, i2: 1 });
+  const [lessonProducts, setLessonProducts] = (0, import_react55.useState)({ p1: "", p2: "" });
+  const [lessonTotal, setLessonTotal] = (0, import_react55.useState)("");
+  const [lessonWeights, setLessonWeights] = (0, import_react55.useState)({ w1: 2, w2: 3 });
+  const [lessonThreshold, setLessonThreshold] = (0, import_react55.useState)(DEFAULT_THRESHOLD_RULE);
+  const [selectedInputs, setSelectedInputs] = (0, import_react55.useState)(DEFAULT_SELECTED_INPUTS);
+  const [lessonSelectedInputs, setLessonSelectedInputs] = (0, import_react55.useState)(DEFAULT_SELECTED_INPUTS);
+  const [lessonDataset, setLessonDataset] = (0, import_react55.useState)("vehicles");
+  const [lessonExampleIndex, setLessonExampleIndex] = (0, import_react55.useState)(0);
+  const [lessonIcon, setLessonIcon] = (0, import_react55.useState)("??");
+  const [lessonName, setLessonName] = (0, import_react55.useState)("\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD");
   const NEURAL_ACTIVITY_OPTIONS = [
     { value: "1", label: t3("activity1") },
     { value: "2", label: t3("activity2") },
@@ -8190,15 +8202,15 @@ var App = ({ role = "teacher" }) => {
     const match = NEURAL_ACTIVITY_OPTIONS.find((option) => option.value === normalizedId);
     return match ? match.label : fallback;
   };
-  const [lessonActivityTitle, setLessonActivityTitle] = (0, import_react54.useState)(getNeuralActivityTitle("1"));
-  (0, import_react54.useEffect)(() => setLessonActivityTitle(getNeuralActivityTitle(lessonActivity)), [i18n.resolvedLanguage, lessonActivity]);
-  const [studentName, setStudentName] = (0, import_react54.useState)(() => {
+  const [lessonActivityTitle, setLessonActivityTitle] = (0, import_react55.useState)(getNeuralActivityTitle("1"));
+  (0, import_react55.useEffect)(() => setLessonActivityTitle(getNeuralActivityTitle(lessonActivity)), [i18n.resolvedLanguage, lessonActivity]);
+  const [studentName, setStudentName] = (0, import_react55.useState)(() => {
     return readIdentityName(`Student-${Math.floor(Math.random() * 900 + 100)}`);
   });
-  const [studentColor, setStudentColor] = (0, import_react54.useState)(() => {
+  const [studentColor, setStudentColor] = (0, import_react55.useState)(() => {
     return readIdentityColor(randomIdentityColor());
   });
-  (0, import_react54.useEffect)(() => {
+  (0, import_react55.useEffect)(() => {
     function syncIdentity() {
       const next = readIdentitySnapshot({
         nameFallback: `Student-${Math.floor(Math.random() * 900 + 100)}`,
@@ -8215,7 +8227,7 @@ var App = ({ role = "teacher" }) => {
       window.removeEventListener("storage", syncIdentity);
     };
   }, []);
-  const [studentNameInput, setStudentNameInput] = (0, import_react54.useState)(studentName);
+  const [studentNameInput, setStudentNameInput] = (0, import_react55.useState)(studentName);
   const currentExampleData = datasets_default[currentDataset].examples[currentExample];
   const currentDatasetLinearDemos = datasets_default[currentDataset]?.linear_demos || [];
   const teacherThresholdFromDemo = resolveThresholdBySelectedInputs(
@@ -8337,7 +8349,7 @@ var App = ({ role = "teacher" }) => {
       lesson: lessonPatch
     });
   };
-  (0, import_react54.useEffect)(() => {
+  (0, import_react55.useEffect)(() => {
     let cancelled = false;
     const clearReconnect = () => {
       if (reconnectTimerRef.current) {
@@ -8494,7 +8506,7 @@ var App = ({ role = "teacher" }) => {
       }
     };
   }, [isScreen, isStudent]);
-  (0, import_react54.useEffect)(() => {
+  (0, import_react55.useEffect)(() => {
     if (!isSocketConnected) return;
     if (isStudent) {
       sendSocketMessage({ type: "register_student", name: studentName, color: studentColor });
@@ -8504,7 +8516,7 @@ var App = ({ role = "teacher" }) => {
       sendSocketMessage({ type: "register_teacher", name: studentName || "Teacher" });
     }
   }, [isScreen, isSocketConnected, isStudent, studentColor, studentName]);
-  (0, import_react54.useEffect)(() => {
+  (0, import_react55.useEffect)(() => {
     if (!isStudent || !isSocketConnected) return;
     if (suppressNextStudentStateSendRef.current) {
       suppressNextStudentStateSendRef.current = false;
@@ -8526,7 +8538,7 @@ var App = ({ role = "teacher" }) => {
     lastSentStudentStateRef.current = serialized;
     sendSocketMessage(payload);
   }, [dynamicW1, dynamicW2, studentInputs.i1, studentInputs.i2, studentProducts.p1, studentProducts.p2, studentTotal, isSocketConnected, isStudent]);
-  (0, import_react54.useEffect)(() => {
+  (0, import_react55.useEffect)(() => {
     if (!isTeacher || !isSocketConnected) return;
     const lessonInputsPayload = {
       i1: currentExampleData.i1,
@@ -8568,7 +8580,7 @@ var App = ({ role = "teacher" }) => {
     selectedInputs.i1,
     selectedInputs.i2
   ]);
-  (0, import_react54.useEffect)(() => {
+  (0, import_react55.useEffect)(() => {
     if (!isTeacher) {
       return;
     }
@@ -8609,7 +8621,7 @@ var App = ({ role = "teacher" }) => {
     }
     prevTeacherActivityRef.current = selectedActivity;
   }, [isTeacher, selectedActivity, currentExampleData.i1, currentExampleData.i2]);
-  (0, import_react54.useEffect)(() => {
+  (0, import_react55.useEffect)(() => {
     if (!isStudent) {
       return;
     }
@@ -8623,7 +8635,13 @@ var App = ({ role = "teacher" }) => {
     }
   }, [isStudent, lessonActivity, lessonExampleIndex]);
   const sortedParticipants = [...participants].sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
-  return /* @__PURE__ */ import_react54.default.createElement(import_react54.default.Fragment, null, /* @__PURE__ */ import_react54.default.createElement(HeroTitle, null, tNav("items.neural"), " - ", /* @__PURE__ */ import_react54.default.createElement(MathFormula, { formula: heroTitle })), /* @__PURE__ */ import_react54.default.createElement("section", { className: "common-zone lab-zone" }, isScreen && /* @__PURE__ */ import_react54.default.createElement(import_react54.default.Fragment, null, /* @__PURE__ */ import_react54.default.createElement("div", { className: "screen-top-bar" }, /* @__PURE__ */ import_react54.default.createElement("strong", null, t3("classroomView")), /* @__PURE__ */ import_react54.default.createElement("span", null, datasets_default[safeDisplayDataset].emoji, " ", t3(`datasetLabels.${safeDisplayDataset}`, { defaultValue: datasets_default[safeDisplayDataset].label })), /* @__PURE__ */ import_react54.default.createElement("span", null, displayIcon, " ", displayName), /* @__PURE__ */ import_react54.default.createElement("span", null, "i1=", i1, ", i2=", i2), /* @__PURE__ */ import_react54.default.createElement("span", null, "w1=", currentW1, ", w2=", currentW2), /* @__PURE__ */ import_react54.default.createElement("span", null, "o=", total)), /* @__PURE__ */ import_react54.default.createElement("div", { className: "operation-tree", "aria-label": t3("operationTree") }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "tree-level" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "tree-node tree-root" }, "o = ", total)), /* @__PURE__ */ import_react54.default.createElement("div", { className: "tree-connect" }), /* @__PURE__ */ import_react54.default.createElement("div", { className: "tree-level tree-two" }, /* @__PURE__ */ import_react54.default.createElement("div", { className: "tree-node" }, "w1 \xD7 i1 = ", prod1), /* @__PURE__ */ import_react54.default.createElement("div", { className: "tree-node" }, "w2 \xD7 i2 = ", prod2)))), /* @__PURE__ */ import_react54.default.createElement(FullScreenButton, null), /* @__PURE__ */ import_react54.default.createElement(TheoryButton, { theory: getTheoryPath(theory_references_default.activities[activeActivity]?.theoryId) }), /* @__PURE__ */ import_react54.default.createElement(
+  return /* @__PURE__ */ import_react55.default.createElement(import_react55.default.Fragment, null, /* @__PURE__ */ import_react55.default.createElement(HeroTitle, null, tNav("items.neural"), " - ", /* @__PURE__ */ import_react55.default.createElement(MathFormula, { formula: heroTitle })), /* @__PURE__ */ import_react55.default.createElement("section", { className: "common-zone lab-zone" }, isScreen && /* @__PURE__ */ import_react55.default.createElement(import_react55.default.Fragment, null, /* @__PURE__ */ import_react55.default.createElement("div", { className: "screen-top-bar" }, /* @__PURE__ */ import_react55.default.createElement("strong", null, t3("classroomView")), /* @__PURE__ */ import_react55.default.createElement("span", null, datasets_default[safeDisplayDataset].emoji, " ", t3(`datasetLabels.${safeDisplayDataset}`, { defaultValue: datasets_default[safeDisplayDataset].label })), /* @__PURE__ */ import_react55.default.createElement("span", null, displayIcon, " ", displayName), /* @__PURE__ */ import_react55.default.createElement("span", null, "i1=", i1, ", i2=", i2), /* @__PURE__ */ import_react55.default.createElement("span", null, "w1=", currentW1, ", w2=", currentW2), /* @__PURE__ */ import_react55.default.createElement("span", null, "o=", total)), /* @__PURE__ */ import_react55.default.createElement("div", { className: "operation-tree", "aria-label": t3("operationTree") }, /* @__PURE__ */ import_react55.default.createElement("div", { className: "tree-level" }, /* @__PURE__ */ import_react55.default.createElement("div", { className: "tree-node tree-root" }, "o = ", total)), /* @__PURE__ */ import_react55.default.createElement("div", { className: "tree-connect" }), /* @__PURE__ */ import_react55.default.createElement("div", { className: "tree-level tree-two" }, /* @__PURE__ */ import_react55.default.createElement("div", { className: "tree-node" }, "w1 \xD7 i1 = ", prod1), /* @__PURE__ */ import_react55.default.createElement("div", { className: "tree-node" }, "w2 \xD7 i2 = ", prod2)))), /* @__PURE__ */ import_react55.default.createElement(FullScreenButton, null), /* @__PURE__ */ import_react55.default.createElement(
+    TheoryButton,
+    {
+      theory: theory_references_default.activities[activeActivity]?.theory,
+      instructions: theory_references_default.activities[activeActivity]?.instructions
+    }
+  ), /* @__PURE__ */ import_react55.default.createElement(
     VerticalProducts,
     {
       activity: `neural-lab:${activeActivity}`,
@@ -8676,7 +8694,7 @@ var App = ({ role = "teacher" }) => {
       thresholdValue: demoFooterText,
       showThresholdUnderIcon
     }
-  )), (isTeacher || isScreen || isStudent) && /* @__PURE__ */ import_react54.default.createElement(
+  )), (isTeacher || isScreen || isStudent) && /* @__PURE__ */ import_react55.default.createElement(
     ExamplesClassifier,
     {
       datasets: datasets_default,
@@ -8687,7 +8705,7 @@ var App = ({ role = "teacher" }) => {
       features: localizedFeatures,
       weights: { w1: currentW1, w2: currentW2 }
     }
-  ), isTeacher && /* @__PURE__ */ import_react54.default.createElement(import_react54.default.Fragment, null, /* @__PURE__ */ import_react54.default.createElement(
+  ), isTeacher && /* @__PURE__ */ import_react55.default.createElement(import_react55.default.Fragment, null, /* @__PURE__ */ import_react55.default.createElement(
     DataAccordion,
     {
       title: t3("activitiesTitle"),
@@ -8697,7 +8715,7 @@ var App = ({ role = "teacher" }) => {
       value: selectedActivity,
       onChange: setSelectedActivity
     }
-  ), /* @__PURE__ */ import_react54.default.createElement(
+  ), /* @__PURE__ */ import_react55.default.createElement(
     DatasetSelector,
     {
       datasets: datasets_default,
@@ -8737,7 +8755,7 @@ var App = ({ role = "teacher" }) => {
       isLinearDemoDisabled: ["1", "2", "3"].includes(selectedActivity),
       demoIconWhenDisabled: "?"
     }
-  )), (isTeacher || isScreen) && /* @__PURE__ */ import_react54.default.createElement("div", { className: "live-table-wrap" }, /* @__PURE__ */ import_react54.default.createElement(
+  )), (isTeacher || isScreen) && /* @__PURE__ */ import_react55.default.createElement("div", { className: "live-table-wrap" }, /* @__PURE__ */ import_react55.default.createElement(
     GroupsAccordion,
     {
       participants: sortedParticipants,
@@ -8748,11 +8766,11 @@ var App = ({ role = "teacher" }) => {
       getIsConnected: (student) => student.isConnected ?? true,
       columns: [
         ...lessonSelectedInputs?.i1 ? [
-          { key: "i1", label: `i? (${localizedFeatures.i1.label})`, render: (student) => /* @__PURE__ */ import_react54.default.createElement(import_react54.default.Fragment, null, student?.inputs?.i1 ?? lessonInputs.i1, " ", /* @__PURE__ */ import_react54.default.createElement("span", { className: "icon-in-table" }, localizedFeatures.i1.icon)) },
+          { key: "i1", label: `i? (${localizedFeatures.i1.label})`, render: (student) => /* @__PURE__ */ import_react55.default.createElement(import_react55.default.Fragment, null, student?.inputs?.i1 ?? lessonInputs.i1, " ", /* @__PURE__ */ import_react55.default.createElement("span", { className: "icon-in-table" }, localizedFeatures.i1.icon)) },
           { key: "w1", label: "w1", className: "weight-value", style: { background: "#ef4444", color: "white" }, render: (student) => student.weights?.w1 ?? (lessonActivity !== "3" && lessonActivity !== "4" ? 2 : "-") }
         ] : [],
         ...lessonSelectedInputs?.i2 ? [
-          { key: "i2", label: `i? (${localizedFeatures.i2.label})`, render: (student) => /* @__PURE__ */ import_react54.default.createElement(import_react54.default.Fragment, null, student?.inputs?.i2 ?? lessonInputs.i2, " ", /* @__PURE__ */ import_react54.default.createElement("span", { className: "icon-in-table" }, localizedFeatures.i2.icon)) },
+          { key: "i2", label: `i? (${localizedFeatures.i2.label})`, render: (student) => /* @__PURE__ */ import_react55.default.createElement(import_react55.default.Fragment, null, student?.inputs?.i2 ?? lessonInputs.i2, " ", /* @__PURE__ */ import_react55.default.createElement("span", { className: "icon-in-table" }, localizedFeatures.i2.icon)) },
           { key: "w2", label: "w2", className: "weight-value", style: { background: "#ef4444", color: "white" }, render: (student) => student.weights?.w2 ?? (lessonActivity !== "3" && lessonActivity !== "4" ? 3 : "-") }
         ] : [],
         ...["2", "3", "4"].includes(lessonActivity) && lessonSelectedInputs?.i1 ? [{ key: "p1", label: "w1 ? i1", render: (student) => student?.products?.p1 ?? "-" }] : [],
@@ -8764,7 +8782,7 @@ var App = ({ role = "teacher" }) => {
           render: (student) => {
             const resultValue = student.total ?? student.result ?? "-";
             const showThreshold = lessonActivity === "4";
-            return /* @__PURE__ */ import_react54.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: "0.3rem" } }, /* @__PURE__ */ import_react54.default.createElement("span", null, resultValue), showThreshold && typeof student.aboveThreshold === "boolean" ? /* @__PURE__ */ import_react54.default.createElement("span", { style: { marginLeft: "0.45rem", fontWeight: 700, color: student.aboveThreshold ? "#059669" : "#dc2626" } }, student.aboveThreshold ? `${effectiveThresholdRule.op} ${effectiveThresholdRule.boundary}` : `${t3("belowThreshold")} ${effectiveThresholdRule.op} ${effectiveThresholdRule.boundary}`) : null);
+            return /* @__PURE__ */ import_react55.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: "0.3rem" } }, /* @__PURE__ */ import_react55.default.createElement("span", null, resultValue), showThreshold && typeof student.aboveThreshold === "boolean" ? /* @__PURE__ */ import_react55.default.createElement("span", { style: { marginLeft: "0.45rem", fontWeight: 700, color: student.aboveThreshold ? "#059669" : "#dc2626" } }, student.aboveThreshold ? `${effectiveThresholdRule.op} ${effectiveThresholdRule.boundary}` : `${t3("belowThreshold")} ${effectiveThresholdRule.op} ${effectiveThresholdRule.boundary}`) : null);
           }
         }
       ]
@@ -8775,7 +8793,7 @@ var App_default = App;
 
 // client/src/workshops/neural/TeacherView.jsx
 function TeacherView() {
-  return /* @__PURE__ */ import_react55.default.createElement(App_default, { role: "teacher" });
+  return /* @__PURE__ */ import_react56.default.createElement(App_default, { role: "teacher" });
 }
 var TeacherView_default = TeacherView;
 export {

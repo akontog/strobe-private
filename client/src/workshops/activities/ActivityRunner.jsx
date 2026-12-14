@@ -367,7 +367,10 @@ export default function ActivityRunner({ role = 'student', activity: suppliedAct
       {role === 'teacher' && activity.notes ? <p className="activity-runner-notes">{activity.notes}</p> : null}
       <section className="common-zone lab-zone">
         <FullScreenButton />
-        <TheoryButton theory={getTheoryPath(resourceActivity.theoryId) || resourceActivity.theory} />
+        <TheoryButton
+          theory={resourceActivity.theory || getTheoryPath(resourceActivity.theoryId)}
+          instructions={resourceActivity.instructions || resourceActivity.objective}
+        />
         <SharedCommonZoneLayout
         leftPanel={widgetPanel('left')}
         centerPanel={(

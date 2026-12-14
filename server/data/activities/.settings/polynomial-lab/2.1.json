@@ -1,5 +1,5 @@
 {
   "chatEnabled": true,
   "scoreVisible": true,
-  "feedbackEnabled": true
+  "feedbackEnabled": false
 }

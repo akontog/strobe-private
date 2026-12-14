@@ -1,0 +1,21 @@
+{
+  "sessionId": "session-2026-11-20-20-16-45",
+  "app": "polynomial-lab",
+  "startedAt": "2026-11-20T18:16:45.125Z",
+  "endedAt": "2026-11-20T18:17:07.800Z",
+  "teacherId": "antonis",
+  "students": [
+    "pp"
+  ],
+  "studentScores": [
+    {
+      "student": "pp",
+      "score": 2
+    }
+  ],
+  "activity": "(3x^2 + 5xy - 2y^2) + (4x^2 - 3xy + y^2)",
+  "activityId": "poly-group-1",
+  "chatEnabled": false,
+  "scoreVisible": true,
+  "feedbackEnabled": false
+}

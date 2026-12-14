@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "activity",
+  "language": "el",
+  "resources": [
+    {
+      "id": "geometry-isosceles-coincident-lines-1.9",
+      "type": "geogebra",
+      "region": "center",
+      "config": {
+        "settings": {
+          "roomId": "geometry-lab-1-8-isosceles-triangle",
+         "initialCommands": [
+            "Α = (-4, 0)",
+            "Β = (4, 0)",
+            "perpendicularBisector = PerpendicularBisector(Α, Β)",
+            "Γ = Point(perpendicularBisector)",
+            "SetCoords(Γ, 0, 5)",
+            "τμήμαΑΒ = Segment(Α, Β)",
+            "τμήμαΒΓ = Segment(Β, Γ)",
+            "τμήμαΓΑ = Segment(Γ, Α)",
+            "SetDecoration(τμήμαΓΑ, 1)",
+            "SetDecoration(τμήμαΒΓ, 1)",
+            "Μ = Midpoint(Α, Β)",
+            "τμήμαΑΜ = Segment(Α, Μ)",
+            "τμήμαΒΜ = Segment(Β, Μ)",
+            "SetDecoration(τμήμαΑΜ, 2)",
+            "SetDecoration(τμήμαΒΜ, 2)",
+            "γωνίαΑ = Angle(Β, Α, Γ)",
+            "γωνίαΒ = Angle(Α, Β, Γ)",
+            "SetDecoration(γωνίαΑ, 1)",
+            "SetDecoration(γωνίαΒ, 1)",
+            "SetVisibleInView(perpendicularBisector, 1, true)",
+            "median = Segment(Γ, Μ)"
+          ],
+          "fixedObjectNames": [
+            
+          ]
+        }
+      }
+    }
+  ],
+  "activity": {
+    "id": "1.9",
+    "code": "1.9",
+    "title": "Ισοσκελές: Διχοτόμος = Διάμεσος = Ύψος (🧮)",
+    "objective": "Παρατήρησε ότι στο ισοσκελές τρίγωνο η διάμεσος από την κορυφή προς τη βάση συμπίπτει με τη διχοτόμο και το ύψος.",
+    "theory": {"title":"Ισοσκελές τρίγωνο: διάμεσος, ύψος και διχοτόμος","content":"Σε ισοσκελές τρίγωνο, η κορυφή ισαπέχει από τα άκρα της βάσης και βρίσκεται στη μεσοκάθετό της.\n\nΗ διάμεσος από την κορυφή προς τη βάση είναι ταυτόχρονα:\n\n- ύψος, επειδή είναι κάθετη στη βάση·\n- διχοτόμος, επειδή χωρίζει τη γωνία της κορυφής σε δύο ίσες γωνίες."},
+    "mode": "geogebra",
+    "usesResources": [
+      "geometry-isosceles-coincident-lines-1.9"
+    ]
+  }
+}

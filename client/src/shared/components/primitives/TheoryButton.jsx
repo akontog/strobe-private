@@ -1,29 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-
-function parseInlineMarkdown(text) {
-  return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g).map((part, index) => {
-    if (part.startsWith('**') && part.endsWith('**')) return <strong key={index}>{part.slice(2, -2)}</strong>;
-    if (part.startsWith('*') && part.endsWith('*')) return <em key={index}>{part.slice(1, -1)}</em>;
-    if (part.startsWith('`') && part.endsWith('`')) return <code key={index}>{part.slice(1, -1)}</code>;
-    return part;
-  });
-}
-
-function renderMarkdown(markdown) {
-  const blocks = String(markdown || '').trim().split(/\n\s*\n/).filter(Boolean);
-  return blocks.map((block, index) => {
-    const heading = block.match(/^(#{2,6})\s+(.+)$/);
-    if (heading) return <h3 key={index}>{parseInlineMarkdown(heading[2])}</h3>;
-    const lines = block.split('\n');
-    if (lines.every((line) => /^\s*[-*]\s+/.test(line))) {
-      return <ul key={index}>{lines.map((line, itemIndex) => (
-        <li key={itemIndex}>{parseInlineMarkdown(line.replace(/^\s*[-*]\s+/, ''))}</li>
-      ))}</ul>;
-    }
-    return <p key={index}>{parseInlineMarkdown(lines.join(' '))}</p>;
-  });
-}
+import MarkdownContent from './MarkdownContent';
 
 function parseMarkdownDocument(markdown) {
   const match = String(markdown || '').match(/^#\s+(.+?)\s*\r?\n/);
@@ -34,7 +11,7 @@ function parseMarkdownDocument(markdown) {
 }
 
 /** Shows the Markdown theory attached to the currently selected activity. */
-export default function TheoryButton({ theory }) {
+export default function TheoryButton({ theory, instructions }) {
   const [isOpen, setIsOpen] = useState(false);
   const [portalTarget, setPortalTarget] = useState(null);
   const [loadedTheory, setLoadedTheory] = useState(null);
@@ -74,7 +51,13 @@ export default function TheoryButton({ theory }) {
       <section className="common-zone-theory-dialog" role="dialog" aria-modal="true" aria-labelledby="common-zone-theory-title">
         <button type="button" className="common-zone-theory-close" aria-label="Κλείσιμο θεωρίας" onClick={() => setIsOpen(false)}>×</button>
         <h2 id="common-zone-theory-title">{title}</h2>
-        <div className="common-zone-theory-content">{content ? renderMarkdown(content) : 'Δεν έχει προστεθεί θεωρία για αυτή τη δραστηριότητα.'}</div>
+        <div className="common-zone-theory-content">
+          {content ? <MarkdownContent markdown={content} /> : 'Δεν έχει προστεθεί θεωρία για αυτή τη δραστηριότητα.'}
+          {instructions ? <>
+            <h3>Οδηγίες</h3>
+            <MarkdownContent markdown={instructions} />
+          </> : null}
+        </div>
       </section>
     </div>, portalTarget) : null}
   </>;

@@ -4,149 +4,48 @@
     "language":  "el",
     "resources":  [
                       {
-                          "id":  "dataset-triangleSides",
-                          "type":  "activity-data",
-                          "config":  {
-                                         "settings":  {
-
-                                                      },
-                                         "data":  {
-                                                      "bankLabel":  "Τρίγωνα προς ταξινόμηση",
-                                                      "scoreCorrect":  1,
-                                                      "scoreIncorrect":  0,
-                                                      "groups":  [
-                                                                     {
-                                                                         "id":  "scalene",
-                                                                         "title":  "Σκαληνό"
-                                                                     },
-                                                                     {
-                                                                         "id":  "isosceles",
-                                                                         "title":  "Ισοσκελές"
-                                                                     },
-                                                                     {
-                                                                         "id":  "equilateral",
-                                                                         "title":  "Ισόπλευρο"
-                                                                     }
-                                                                 ],
-                                                      "items":  [
-                                                                    {
-                                                                        "id":  "scalene-1",
-                                                                        "content":  "Πλευρές: 4 cm, 5 cm, 6 cm",
-                                                                        "correctGroupId":  "scalene"
-                                                                    },
-                                                                    {
-                                                                        "id":  "scalene-2",
-                                                                        "content":  "Πλευρές: 5 cm, 6 cm, 7 cm",
-                                                                        "correctGroupId":  "scalene"
-                                                                    },
-                                                                    {
-                                                                        "id":  "isosceles-1",
-                                                                        "content":  "Πλευρές: 5 cm, 5 cm, 6 cm",
-                                                                        "correctGroupId":  "isosceles"
-                                                                    },
-                                                                    {
-                                                                        "id":  "isosceles-2",
-                                                                        "content":  "Πλευρές: 7 cm, 7 cm, 10 cm",
-                                                                        "correctGroupId":  "isosceles"
-                                                                    },
-                                                                    {
-                                                                        "id":  "equilateral-1",
-                                                                        "content":  "Πλευρές: 4 cm, 4 cm, 4 cm",
-                                                                        "correctGroupId":  "equilateral"
-                                                                    },
-                                                                    {
-                                                                        "id":  "equilateral-2",
-                                                                        "content":  "Πλευρές: 6 cm, 6 cm, 6 cm",
-                                                                        "correctGroupId":  "equilateral"
-                                                                    }
-                                                                ]
-                                                  }
-                                     }
-                      },
-                      {
-                          "id":  "activity-content-1.4",
-                          "type":  "activity-content",
+                          "id":  "geometry-triangle-plane-1.4",
+                          "type":  "cartesian-plane",
                           "region":  "center",
                           "config":  {
                                          "settings":  {
-
-                                                      },
-                                         "data":  {
-                                                      "bankLabel":  "Τρίγωνα προς ταξινόμηση"
-                                                  }
-                                     }
-                      },
-                      {
-                          "id":  "geometry-triangle-plot-1.4",
-                          "type":  "plot-widget",
-                          "region":  "left",
-                          "config":  {
-                                         "settings":  {
-                                                          "width":  280,
-                                                          "height":  260,
-                                                          "xMin":  -6,
-                                                          "xMax":  6,
-                                                          "yMin":  -4,
-                                                          "yMax":  6,
-                                                          "showGrid":  true,
-                                                          "showLegend":  false,
-                                                          "title":  "",
-                                                          "accessibleLabel":  "Σκαληνό τρίγωνο ΑΒΓ σε σύστημα αξόνων",
-                                                          "axisLabels":  {
-                                                                             "x":  "x",
-                                                                             "y":  "y"
-                                                                         },
-                                                          "graphItems":  [
-                                                                             {
-                                                                                 "id":  "vertex-a",
-                                                                                 "label":  "Α",
-                                                                                 "showCoordinates":  true,
-                                                                                 "y":  -2,
-                                                                                 "type":  "point",
-                                                                                 "x":  -4
-                                                                             },
-                                                                             {
-                                                                                 "id":  "vertex-b",
-                                                                                 "label":  "Β",
-                                                                                 "showCoordinates":  true,
-                                                                                 "y":  -1,
-                                                                                 "type":  "point",
-                                                                                 "x":  4
-                                                                             },
-                                                                             {
-                                                                                 "id":  "vertex-g",
-                                                                                 "label":  "Γ",
-                                                                                 "showCoordinates":  true,
-                                                                                 "y":  4,
-                                                                                 "type":  "point",
-                                                                                 "x":  1
-                                                                             },
-                                                                             {
-                                                                                 "id":  "side-ab",
-                                                                                 "y2":  -1,
-                                                                                 "type":  "segment",
-                                                                                 "y1":  -2,
-                                                                                 "x1":  -4,
-                                                                                 "x2":  4
-                                                                             },
-                                                                             {
-                                                                                 "id":  "side-bg",
-                                                                                 "y2":  4,
-                                                                                 "type":  "segment",
-                                                                                 "y1":  -1,
-                                                                                 "x1":  4,
-                                                                                 "x2":  1
-                                                                             },
-                                                                             {
-                                                                                 "id":  "side-ga",
-                                                                                 "y2":  -2,
-                                                                                 "type":  "segment",
-                                                                                 "y1":  4,
-                                                                                 "x1":  1,
-                                                                                 "x2":  -4
-                                                                             }
-                                                                         ],
-                                                          "showTicks":  false
+                                                          "minX":  -6,
+                                                          "maxX":  6,
+                                                          "minY":  -4,
+                                                          "maxY":  6,
+                                                          "mode":  "points",
+                                                          "maxPoints":  1,
+                                                          "replacePointsOnClick":  true,
+                                                          "placedPointLabel":  "Γ",
+                                                          "fixedPoints":  [
+                                                                              {
+                                                                                  "id":  "vertex-a",
+                                                                                  "x":  -4,
+                                                                                  "y":  -1,
+                                                                                  "label":  "Α"
+                                                                              },
+                                                                              {
+                                                                                  "id":  "vertex-b",
+                                                                                  "x":  4,
+                                                                                  "y":  -1,
+                                                                                  "label":  "Β"
+                                                                              }
+                                                                          ],
+                                                          "fixedSegments":  [
+                                                                                {
+                                                                                    "id":  "base-ab",
+                                                                                    "start":  {
+                                                                                                  "x":  -4,
+                                                                                                  "y":  -1
+                                                                                              },
+                                                                                    "end":  {
+                                                                                                "x":  4,
+                                                                                                "y":  -1
+                                                                                            },
+                                                                                    "color":  "#2563eb"
+                                                                                }
+                                                                            ],
+                                                          "connectPlacedPointsToFixedSegments":  true
                                                       }
                                      }
                       }
@@ -154,15 +53,13 @@
     "activity":  {
                      "id":  "1.4",
                      "code":  "1.4",
-                     "title":  "Είδη τριγώνων ανάλογα με τη σχέση πλευρών (🧩)",
-                     "objective":  "Ταξινόμησε κάθε τρίγωνο με βάση τα μήκη των πλευρών του.",
+                     "title":  "Κατασκευή τριγώνων ανάλογα με τις γωνίες (📐)",
+                     "objective":  "Με βάση το σταθερό τμήμα ΑΒ, κάνε κλικ για να τοποθετήσεις το Γ και να σχηματίσεις το τρίγωνο που αντιστοιχεί στην ανάθεσή σου.",
 
-                     "theory": {"title":"Είδη τριγώνων ως προς τις πλευρές","content":"Ισόπλευρο έχει τρεις ίσες πλευρές, ισοσκελές δύο και σκαληνό τρεις διαφορετικές. Σε ισοσκελές τρίγωνο οι γωνίες απέναντι από τις ίσες πλευρές είναι ίσες."},
-                     "mode":  "placement-board",
+                     "theory": {"title":"Κατασκευή τριγώνου με δεδομένο τύπο γωνιών","content":"Με δεδομένη βάση ΑΒ, τοποθέτησε το Γ έτσι ώστε το τρίγωνο να έχει τον ζητούμενο τύπο.\n\n- **Οξυγώνιο:** όλες οι γωνίες είναι οξείες.\n- **Ορθογώνιο:** μία γωνία είναι ορθή.\n- **Αμβλυγώνιο:** μία γωνία είναι αμβλεία."},
+                     "mode":  "cartesian-triangle",
                      "usesResources":  [
-                                           "dataset-triangleSides",
-                                           "activity-content-1.4",
-                                           "geometry-triangle-plot-1.4"
+                                           "geometry-triangle-plane-1.4"
                                        ]
                  }
 }

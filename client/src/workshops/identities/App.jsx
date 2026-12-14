@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import '../../shared/i18n';
 import FullScreenButton from '../../shared/components/primitives/FullScreenButton';
 import TheoryButton from '../../shared/components/primitives/TheoryButton';
-import { getTheoryPath } from '../../shared/components/primitives/workshopTheory';
 import {
   Accordion,
   ActivitiesAccordion,
@@ -11,10 +10,13 @@ import {
   HeroTitle,
   MathFormula,
   GroupingDragDrop,
+  PlacementBoard,
+  OrderingBoard,
   AlgebraTiles,
   readIdentityName,
   SharedCommonZoneLayout,
-  InputGrid
+  InputGrid,
+  CollaborativeGeoGebra
 } from '../../shared/components';
 import { useSessionInputLogger } from '../../shared/components/activities/SessionLogContext';
 import storedActivityData from './data/activities.json';
@@ -29,6 +31,19 @@ const activityData = resolveWorkshopDocument(storedActivityData, standaloneActiv
 const { activities: ACTIVITY_LIBRARY } = activityData;
 
 function computeActivityScore(activity, answers) {
+  if (activity?.resultMode === 'identityOrdering') {
+    const pointsForCorrect = activity.scoreCorrect ?? 1;
+    return (activity.rows || []).reduce((score, row) => {
+      const currentOrder = answers?.orderings?.[row.id];
+      if (!Array.isArray(currentOrder)) return score;
+      const correctOrder = [...row.items]
+        .sort((left, right) => Number(left.correctOrder) - Number(right.correctOrder))
+        .map((item) => String(item.id));
+      return score + (correctOrder.length === currentOrder.length
+        && correctOrder.every((itemId, index) => String(currentOrder[index]) === itemId) ? pointsForCorrect : 0);
+    }, 0);
+  }
+
   if (activity?.resultMode === 'algebraTiles' || activity?.tileScoring) {
     return getAlgebraTileRegionScore(answers?.tiles, 'area', activity.tileScoring).score;
   }
@@ -48,6 +63,14 @@ function computeActivityScore(activity, answers) {
     }, 0);
   }
 
+  if (activity?.resultMode === 'identityClassification') {
+    return (activity.items || []).reduce((score, item) => {
+      const groupId = answers?.[item.id];
+      if (!groupId) return score;
+      return score + (groupId === item.correctGroupId ? pointsForCorrect : pointsForIncorrect);
+    }, 0);
+  }
+
   const expectedAnswers = Array.isArray(correctAnswers)
     ? correctAnswers.flatMap((term, index) => Object.entries(term).map(([field, value]) => [`part-${index}-${field}`, value]))
     : Object.entries(correctAnswers);
@@ -62,6 +85,7 @@ function computeActivityScore(activity, answers) {
 export default function App({ role = 'student' }) {
   const { t: tUi } = useTranslation('interface');
   const labels = activityData.labels || {};
+  const resourceTableLabels = labels.resourceTable || {};
   const t = (key, options = {}) => {
     const template = labels[key] || key;
     return String(template).replace(/\{\{(\w+)\}\}/g, (_, name) => (options?.[name] ?? ''));
@@ -73,7 +97,7 @@ export default function App({ role = 'student' }) {
   const [studentName, setStudentName] = useState(() => readIdentityName('Student'));
   const studentNameRef = useRef(studentName);
   const [selectedActivityId, setSelectedActivityId] = useState(initialActivity.id);
-  const [selectedIdentityVariantId, setSelectedIdentityVariantId] = useState(initialActivity.variants[0].id);
+  const [selectedIdentityVariantId, setSelectedIdentityVariantId] = useState(initialActivity.identityOptions?.[0]?.id || '');
   const [answersByActivity, setAnswersByActivity] = useState({});
   const [students, setStudents] = useState([]);
   const [participants, setParticipants] = useState([]);
@@ -129,9 +153,9 @@ export default function App({ role = 'student' }) {
             const nextActivity = ACTIVITY_LIBRARY.find((activity) => activity.id === message.lesson.activityId);
             if (nextActivity) {
               setSelectedActivityId(nextActivity.id);
-              const nextVariant = nextActivity.variants?.find((variant) => variant.id === message.lesson.variantId);
+              const nextVariant = nextActivity.identityOptions?.find((variant) => variant.id === message.lesson.variantId);
               if (nextVariant) setSelectedIdentityVariantId(nextVariant.id);
-              else if (nextActivity.variants?.[0]) setSelectedIdentityVariantId(nextActivity.variants[0].id);
+              else if (nextActivity.identityOptions?.[0]) setSelectedIdentityVariantId(nextActivity.identityOptions[0].id);
             }
           }
         }
@@ -173,7 +197,7 @@ export default function App({ role = 'student' }) {
     const socket = wsRef.current;
     if (!isTeacher || !isSocketConnected || !socket || socket.readyState !== WebSocket.OPEN) return;
     const activity = ACTIVITY_LIBRARY.find((item) => item.id === selectedActivityId) || ACTIVITY_LIBRARY[0];
-    const variant = activity.variants?.find((item) => item.id === selectedIdentityVariantId) || activity.variants?.[0];
+    const variant = activity.identityOptions?.find((item) => item.id === selectedIdentityVariantId) || activity.identityOptions?.[0];
     socket.send(JSON.stringify({
       type: 'teacher_lesson',
       lesson: { activityId: activity.id, variantId: variant?.id || '' }
@@ -184,15 +208,21 @@ export default function App({ role = 'student' }) {
     () => ACTIVITY_LIBRARY.find((activity) => activity.id === selectedActivityId) || ACTIVITY_LIBRARY[0],
     [selectedActivityId]
   );
-  const activeIdentityVariant = activeActivity.variants?.find((variant) => variant.id === selectedIdentityVariantId)
-    || activeActivity.variants?.[0];
+  const activeIdentityVariant = activeActivity.identityOptions?.find((variant) => variant.id === selectedIdentityVariantId)
+    || activeActivity.identityOptions?.[0];
+
+  useEffect(() => {
+    if (!activeActivity.identityOptions?.length) return;
+    if (activeActivity.identityOptions.some((variant) => variant.id === selectedIdentityVariantId)) return;
+    setSelectedIdentityVariantId(activeActivity.identityOptions[0].id);
+  }, [activeActivity, selectedIdentityVariantId]);
 
   useEffect(() => {
     if (!isTeacher) return undefined;
     let cancelled = false;
     const loadStudents = async () => {
       try {
-        const response = await fetch(`/api/session-logs/active/identities-lab/students?activityId=${encodeURIComponent(activeIdentityVariant.id)}`, { cache: 'no-store' });
+        const response = await fetch(`/api/session-logs/active/identities-lab/students?activityId=${encodeURIComponent(activeIdentityVariant?.id || '')}`, { cache: 'no-store' });
         const payload = response.ok ? await response.json() : null;
         if (!cancelled) setStudents(Array.isArray(payload?.students) ? payload.students : []);
       } catch {
@@ -205,7 +235,7 @@ export default function App({ role = 'student' }) {
       cancelled = true;
       window.clearInterval(intervalId);
     };
-  }, [activeIdentityVariant.id, isTeacher]);
+  }, [activeIdentityVariant?.id, isTeacher]);
 
   useEffect(() => {
     if (!isTeacher || !sessionLogging?.scoreVisible) {
@@ -237,10 +267,13 @@ export default function App({ role = 'student' }) {
   const answerPreviewWidget = activityWidgets.find((widget) => widget.type === 'math-preview' && widget.region === 'bottom');
   const isPolynomialActivity = centerWidget?.type === 'identity-polynomial';
   const isGroupingActivity = centerWidget?.type === 'grouping-drag-drop';
+  const isPlacementActivity = centerWidget?.type === 'placement-board';
   const isAlgebraTilesActivity = centerWidget?.type === 'algebra-tiles';
+  const isGeoGebraActivity = centerWidget?.type === 'geogebra';
+  const isOrderingBoardActivity = centerWidget?.type === 'ordering-board';
   const activeExercise = activeActivity.variants ? activeIdentityVariant : activeActivity;
   const answerActivityKey = activeActivity.variants
-    ? `${selectedActivityId}:${activeIdentityVariant.id}`
+    ? `${selectedActivityId}:${activeIdentityVariant?.id || ''}`
     : selectedActivityId;
   const activeAnswers = answersByActivity[answerActivityKey] || { term1: '', term2: '', term3: '' };
   const sortedStudents = useMemo(
@@ -265,7 +298,7 @@ export default function App({ role = 'student' }) {
   const leftPanel = expressionWidget ? (
     <div className={`${expressionWidget.card ? 'lab-card lab-card--highlight ' : ''}poly-expression-card identities-expression-card`} aria-label={t('identityAriaLabel')}>
         <div className="lab-math-box poly-expression-math">
-          <MathFormula formula={`\\(${activeExercise.expression}\\)`} />
+          <MathFormula formula={`\\(${activeIdentityVariant?.expression || activeExercise.expression}\\)`} />
         </div>
     </div>
   ) : null;
@@ -349,13 +382,56 @@ export default function App({ role = 'student' }) {
           </div>}
         </div>
       ) : isAlgebraTilesActivity ? (
-        <AlgebraTiles
-          activity={`identities:${answerActivityKey}`}
-          mode={centerWidget.mode || centerWidget.layout}
-          variables={centerWidget.variables}
-          tiles={activeAnswers.tiles || []}
-          onTilesChange={(tiles) => updateAnswer('tiles', tiles)}
+        <div className="identities-area-tiles-panel">
+          <AlgebraTiles
+            activity={`identities:${answerActivityKey}`}
+            mode={centerWidget.mode || centerWidget.layout}
+            variables={centerWidget.variables}
+            tiles={activeAnswers.tiles || []}
+            onTilesChange={(tiles) => updateAnswer('tiles', tiles)}
+            showSelectionHint={false}
+          />
+        </div>
+      ) : isGeoGebraActivity ? (
+        <div className="identities-geogebra-panel">
+          <CollaborativeGeoGebra
+            roomId={centerWidget.roomId}
+            sessionApp="identities-lab"
+            editable={isTeacher || Boolean(sessionLogging?.activeSessionId)}
+            showStatus={false}
+            showToolBar={false}
+            showAlgebraView={false}
+            showAlgebraInput={false}
+            showMenuBar={false}
+            showResetIcon={false}
+            showZoomButtons={false}
+            showFullscreenButton={false}
+            showSuggestionButtons={false}
+            initialCommands={centerWidget.initialCommands}
+            fixedObjectNames={centerWidget.fixedObjectNames}
+          />
+        </div>
+      ) : isOrderingBoardActivity ? (
+        <OrderingBoard
+          key={selectedActivityId}
+          rows={activeActivity.rows || []}
+          orderings={activeAnswers.orderings || {}}
+          onChange={(orderings) => updateAnswer('orderings', orderings)}
+          activity={`identities:${selectedActivityId}`}
         />
+      ) : isPlacementActivity ? (
+        <div className="identities-matching-panel">
+          <PlacementBoard
+            activity={`identities:${selectedActivityId}`}
+            items={activeActivity.items || []}
+            groups={activeActivity.groups || []}
+            placements={activeAnswers}
+            onChange={(placements) => {
+              setAnswersByActivity((current) => ({ ...current, [answerActivityKey]: placements }));
+            }}
+            bankLabel={activeActivity.bankLabel}
+          />
+        </div>
       ) : (
         <div className="identities-matching-panel">
           <p className="identities-note">{centerWidget.instruction || t('matchingInstruction')}</p>
@@ -386,17 +462,19 @@ export default function App({ role = 'student' }) {
   return (
     <>
       <HeroTitle
-        title={`${activityData.workshop.title} - ${activeActivity.code} ${activeActivity.title}`}
-        subtitle={activeExercise.objective || activeActivity.objective}
+        title={`${activityData.workshop.title} - ${activeActivity.code} ${activeActivity.identityOptions?.length ? 'Ταυτότητες' : activeActivity.title}`}
       />
 
       <section className="common-zone lab-zone">
         <FullScreenButton />
-        <TheoryButton theory={getTheoryPath(activeActivity.theoryId)} />
+        <TheoryButton
+          theory={activeActivity.theory}
+          instructions={activeActivity.instructions || activeActivity.objective}
+        />
        
 
         <SharedCommonZoneLayout
-          className={`linear-neural-zone identities-neural-zone${isPolynomialActivity || isGroupingActivity ? ' identities-answer-activity-zone' : ''}`}
+          className={`linear-neural-zone identities-neural-zone${isPolynomialActivity || isGroupingActivity || isPlacementActivity || isAlgebraTilesActivity || isGeoGebraActivity ? ' identities-answer-activity-zone' : ''}${isAlgebraTilesActivity || isGeoGebraActivity ? ' identities-area-activity-zone' : ''}`}
           leftPanel={leftPanel}
           centerPanel={centerPanel}
           rightPanel={null}
@@ -408,7 +486,7 @@ export default function App({ role = 'student' }) {
           <ActivitiesAccordion
             options={ACTIVITY_LIBRARY.map((activity) => ({
               value: activity.id,
-              label: `${activity.code} ${activity.title}`
+              label: `${activity.code} ${activity.identityOptions?.length ? 'Ταυτότητες' : activity.title}`
             }))}
             value={selectedActivityId}
             onChange={(nextId) => {
@@ -424,14 +502,14 @@ export default function App({ role = 'student' }) {
               { key: 'term1', label: t('term1'), render: (student) => student.answers?.[student.activityId]?.term1 || '�' },
               { key: 'term2', label: t('term2'), render: (student) => student.answers?.[student.activityId]?.term2 || '�' },
               { key: 'term3', label: t('term3'), render: (student) => student.answers?.[student.activityId]?.term3 || '�' },
-              { key: 'a', label: activityData.labels.resourceTable.variableA, render: (student) => student.answers?.[student.activityId]?.a || activityData.labels.resourceTable.emptyValue },
-              { key: 'b', label: activityData.labels.resourceTable.variableB, render: (student) => student.answers?.[student.activityId]?.b || activityData.labels.resourceTable.emptyValue },
+              { key: 'a', label: resourceTableLabels.variableA || 'a', render: (student) => student.answers?.[student.activityId]?.a || resourceTableLabels.emptyValue || '—' },
+              { key: 'b', label: resourceTableLabels.variableB || 'b', render: (student) => student.answers?.[student.activityId]?.b || resourceTableLabels.emptyValue || '—' },
               ...(isAlgebraTilesActivity ? [{
                 key: 'tiles',
-                label: activityData.labels.resourceTable.tilesColumn,
+                label: resourceTableLabels.tilesColumn || t('activities'),
                 render: (student) => {
                   const tiles = student.answers?.[student.activityId]?.tiles || [];
-                  const tableLabels = activityData.labels.resourceTable;
+                  const tableLabels = resourceTableLabels;
                   const show = (subset) => subset.map((tile) => `${tile.sign < 0 ? tableLabels.negativeSign : tableLabels.positiveSign}${tile.type}`).join(' ') || tableLabels.emptyValue;
                   const mode = centerWidget.mode || (centerWidget.layout === 't-chart' ? 'area' : centerWidget.layout);
                   if (mode === 'equation') return `${tableLabels.leftRegion}: ${show(tiles.filter((tile) => tile.side !== 'right'))}${tableLabels.regionSeparator}${tableLabels.rightRegion}: ${show(tiles.filter((tile) => tile.side === 'right'))}`;
@@ -459,12 +537,14 @@ export default function App({ role = 'student' }) {
         role={role}
         studentName={studentName}
         activity={`identities:${answerActivityKey}`}
-        currentScore={computeActivityScore(isGroupingActivity ? activeActivity : activeExercise, activeAnswers)}
+        currentScore={computeActivityScore(isGroupingActivity || isOrderingBoardActivity ? activeActivity : activeExercise, activeAnswers)}
       />
-      {isTeacher && activeActivity.variants ? (
+      {isTeacher && activeActivity.identityOptions?.length ? (
         <ActivitiesAccordion
-          options={activeActivity.variants.map((variant) => ({ value: variant.id, label: variant.label }))}
-          value={activeIdentityVariant.id}
+          title="Ταυτότητες"
+          label="Επίλεξε ταυτότητα"
+          options={activeActivity.identityOptions.map((variant) => ({ value: variant.id, label: variant.label }))}
+          value={activeIdentityVariant?.id || ''}
           onChange={setSelectedIdentityVariantId}
         />
       ) : null}

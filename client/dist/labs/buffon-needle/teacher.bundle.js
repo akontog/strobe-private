@@ -1113,7 +1113,7 @@ var require_react_dom_development = __commonJS({
         return dispatcher;
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React43 = require_react(), Internals = {
+      var React44 = require_react(), Internals = {
         d: {
           f: noop2,
           r: function() {
@@ -1131,7 +1131,7 @@ var require_react_dom_development = __commonJS({
         },
         p: 0,
         findDOMNode: null
-      }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), REACT_OPTIMISTIC_KEY = /* @__PURE__ */ Symbol.for("react.optimistic_key"), ReactSharedInternals = React43.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+      }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), REACT_OPTIMISTIC_KEY = /* @__PURE__ */ Symbol.for("react.optimistic_key"), ReactSharedInternals = React44.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
       "function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error(
         "React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills"
       );
@@ -1328,10 +1328,10 @@ var require_react_dom = __commonJS({
 });
 
 // client/src/workshops/buffon-needle/TeacherView.jsx
-var import_react51 = __toESM(require_react(), 1);
+var import_react52 = __toESM(require_react(), 1);
 
 // client/src/workshops/buffon-needle/App.jsx
-var import_react50 = __toESM(require_react(), 1);
+var import_react51 = __toESM(require_react(), 1);
 
 // client/node_modules/react-i18next/dist/es/Trans.js
 var import_react3 = __toESM(require_react(), 1);
@@ -1738,11 +1738,34 @@ function HeroTitle({
   // Additional CSS classes for the title block.
 }) {
   const resolvedTitle = title || children;
-  return /* @__PURE__ */ import_react23.default.createElement("div", { className: `hero ${className}`.trim() }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "hero-title" }, resolvedTitle), subtitle ? /* @__PURE__ */ import_react23.default.createElement("p", { className: "hero-subtitle" }, subtitle) : null);
+  return /* @__PURE__ */ import_react23.default.createElement("div", { className: `hero ${className}`.trim() }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "hero-title" }, resolvedTitle), subtitle ? /* @__PURE__ */ import_react23.default.createElement("div", { className: "hero-subtitle" }, subtitle) : null);
+}
+
+// client/src/shared/components/primitives/MarkdownContent.jsx
+var import_react24 = __toESM(require_react(), 1);
+function parseInlineMarkdown(text) {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g).map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**")) return /* @__PURE__ */ import_react24.default.createElement("strong", { key: index }, part.slice(2, -2));
+    if (part.startsWith("*") && part.endsWith("*")) return /* @__PURE__ */ import_react24.default.createElement("em", { key: index }, part.slice(1, -1));
+    if (part.startsWith("`") && part.endsWith("`")) return /* @__PURE__ */ import_react24.default.createElement("code", { key: index }, part.slice(1, -1));
+    return part;
+  });
+}
+function MarkdownContent({ markdown }) {
+  const blocks = String(markdown || "").trim().split(/\n\s*\n/).filter(Boolean);
+  return blocks.map((block, index) => {
+    const heading = block.match(/^(#{2,6})\s+(.+)$/);
+    if (heading) return /* @__PURE__ */ import_react24.default.createElement("h3", { key: index }, parseInlineMarkdown(heading[2]));
+    const lines = block.split("\n");
+    if (lines.every((line) => /^\s*[-*]\s+/.test(line))) {
+      return /* @__PURE__ */ import_react24.default.createElement("ul", { key: index }, lines.map((line, itemIndex) => /* @__PURE__ */ import_react24.default.createElement("li", { key: itemIndex }, parseInlineMarkdown(line.replace(/^\s*[-*]\s+/, "")))));
+    }
+    return /* @__PURE__ */ import_react24.default.createElement("p", { key: index }, parseInlineMarkdown(lines.join(" ")));
+  });
 }
 
 // client/src/shared/components/services/GroupsAccordion.jsx
-var import_react24 = __toESM(require_react(), 1);
+var import_react25 = __toESM(require_react(), 1);
 var defaultGetRowKey = (participant, index) => participant.id || participant.sessionId || participant.username || participant.name || index;
 var defaultGetDisplayName = (participant, fallbackName) => participant.username || participant.name || participant.displayName || fallbackName;
 var defaultGetIsConnected = (participant) => participant && typeof participant.isConnected === "boolean" ? participant.isConnected : participant && typeof participant.connected === "boolean" ? participant.connected : true;
@@ -1763,6 +1786,7 @@ function GroupsAccordion({
   getDisplayName: getDisplayName2 = defaultGetDisplayName,
   getIsConnected = defaultGetIsConnected,
   getRowStyle,
+  tableClassName = "",
   role = "student",
   studentName = "",
   activity = "",
@@ -1770,14 +1794,14 @@ function GroupsAccordion({
 }) {
   const { t: t3 } = useTranslation(["common", "interface"]);
   const sessionLogging = useSessionInputLogger();
-  const [settingsSaving, setSettingsSaving] = (0, import_react24.useState)(false);
-  const [sessionParticipants, setSessionParticipants] = (0, import_react24.useState)([]);
-  const [selectedActivityId, setSelectedActivityId] = (0, import_react24.useState)("");
-  const participantSnapshots = (0, import_react24.useRef)(/* @__PURE__ */ new Map());
+  const [settingsSaving, setSettingsSaving] = (0, import_react25.useState)(false);
+  const [sessionParticipants, setSessionParticipants] = (0, import_react25.useState)([]);
+  const [selectedActivityId, setSelectedActivityId] = (0, import_react25.useState)("");
+  const participantSnapshots = (0, import_react25.useRef)(/* @__PURE__ */ new Map());
   const isTeacher = role === "teacher" || sessionLogging?.role === "teacher";
   const liveRows = Array.isArray(participants) ? participants : [];
-  const liveRowsRef = (0, import_react24.useRef)(liveRows);
-  const staleLiveSignature = (0, import_react24.useRef)(null);
+  const liveRowsRef = (0, import_react25.useRef)(liveRows);
+  const staleLiveSignature = (0, import_react25.useRef)(null);
   liveRowsRef.current = liveRows;
   const activityId = selectedActivityId || (sessionLogging?.activeSessionId ? sessionLogging.activeActivityId : sessionLogging?.completedSession?.activityId) || "";
   const sessionKey = sessionLogging?.activeSessionId || sessionLogging?.completedSession?.sessionId || "";
@@ -1811,7 +1835,7 @@ function GroupsAccordion({
     nameFallback,
     participants
   });
-  (0, import_react24.useEffect)(() => {
+  (0, import_react25.useEffect)(() => {
     if (isTeacher || !studentName || !activity || !Number.isFinite(Number(currentScore))) return void 0;
     const timer = window.setTimeout(() => {
       fetch("/api/scores/current", {
@@ -1828,7 +1852,7 @@ function GroupsAccordion({
     }, 250);
     return () => window.clearTimeout(timer);
   }, [activity, currentScore, isTeacher, sessionLogging?.activeSessionId, studentName]);
-  (0, import_react24.useEffect)(() => {
+  (0, import_react25.useEffect)(() => {
     const handleActivityChange = (event) => {
       setSelectedActivityId(String(event.detail?.activityId || ""));
       setSessionParticipants([]);
@@ -1849,7 +1873,7 @@ function GroupsAccordion({
       window.removeEventListener("strobe:session-started", handleSessionStarted);
     };
   }, []);
-  (0, import_react24.useEffect)(() => {
+  (0, import_react25.useEffect)(() => {
     if (!isTeacher || !sessionLogging?.app) {
       setSessionParticipants([]);
       return void 0;
@@ -1876,7 +1900,7 @@ function GroupsAccordion({
       window.clearInterval(timer);
     };
   }, [activityId, isTeacher, sessionLogging?.app]);
-  (0, import_react24.useEffect)(() => {
+  (0, import_react25.useEffect)(() => {
     if (sessionLogging?.activeSessionId) participantSnapshots.current.clear();
   }, [sessionLogging?.activeSessionId]);
   if (!shouldRenderTable) return null;
@@ -1911,7 +1935,7 @@ function GroupsAccordion({
       setSettingsSaving(false);
     }
   }
-  return /* @__PURE__ */ import_react24.default.createElement(Accordion, { title: resolvedTitle, icon: resolvedIcon, open }, /* @__PURE__ */ import_react24.default.createElement("div", { className: "students-accordion__content" }, /* @__PURE__ */ import_react24.default.createElement("table", { className: "students-accordion__table" }, /* @__PURE__ */ import_react24.default.createElement("thead", null, safeHeaderGroups.length > 0 && /* @__PURE__ */ import_react24.default.createElement("tr", null, /* @__PURE__ */ import_react24.default.createElement("th", { "aria-hidden": "true", style: { border: "none", background: "transparent", padding: 0 } }), safeHeaderGroups.map((group, index) => /* @__PURE__ */ import_react24.default.createElement(
+  return /* @__PURE__ */ import_react25.default.createElement(Accordion, { title: resolvedTitle, icon: resolvedIcon, open }, /* @__PURE__ */ import_react25.default.createElement("div", { className: "students-accordion__content" }, /* @__PURE__ */ import_react25.default.createElement("table", { className: `students-accordion__table ${tableClassName}`.trim() }, /* @__PURE__ */ import_react25.default.createElement("thead", null, safeHeaderGroups.length > 0 && /* @__PURE__ */ import_react25.default.createElement("tr", null, /* @__PURE__ */ import_react25.default.createElement("th", { "aria-hidden": "true", style: { border: "none", background: "transparent", padding: 0 } }), safeHeaderGroups.map((group, index) => /* @__PURE__ */ import_react25.default.createElement(
     "th",
     {
       key: group.key || group.label || index,
@@ -1920,17 +1944,17 @@ function GroupsAccordion({
       className: group.className || ""
     },
     group.label
-  )), Array.from({ length: Math.max(0, extraColumns.length - groupedSpanTotal) }).map((_, index) => /* @__PURE__ */ import_react24.default.createElement(
+  )), Array.from({ length: Math.max(0, extraColumns.length - groupedSpanTotal) }).map((_, index) => /* @__PURE__ */ import_react25.default.createElement(
     "th",
     {
       key: `header-group-gap-${index}`,
       "aria-hidden": "true",
       style: { border: "none", background: "transparent", padding: 0 }
     }
-  ))), /* @__PURE__ */ import_react24.default.createElement("tr", null, /* @__PURE__ */ import_react24.default.createElement("th", null, /* @__PURE__ */ import_react24.default.createElement("div", { style: { display: "grid", justifyItems: "start", gap: "0.35rem" } }, /* @__PURE__ */ import_react24.default.createElement("span", null, nameColumnLabel || t3("student")), /* @__PURE__ */ import_react24.default.createElement("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.35rem 0.7rem" } }, isTeacher ? /* @__PURE__ */ import_react24.default.createElement(import_react24.default.Fragment, null, /* @__PURE__ */ import_react24.default.createElement("label", { style: { display: "inline-flex", alignItems: "center", gap: "0.3rem", fontSize: "0.72rem", fontWeight: 600, whiteSpace: "normal" } }, /* @__PURE__ */ import_react24.default.createElement("input", { type: "checkbox", checked: sessionLogging?.scoreVisible !== false, disabled: settingsSaving, onChange: updateScore }), /* @__PURE__ */ import_react24.default.createElement("span", null, t3("showScoreToStudents", { ns: "common" }))), /* @__PURE__ */ import_react24.default.createElement("label", { style: { display: "inline-flex", alignItems: "center", gap: "0.3rem", fontSize: "0.72rem", fontWeight: 600, whiteSpace: "normal" } }, /* @__PURE__ */ import_react24.default.createElement("input", { type: "checkbox", checked: Boolean(sessionLogging?.feedbackEnabled), disabled: settingsSaving, onChange: updateFeedback }), /* @__PURE__ */ import_react24.default.createElement("span", null, t3("enableFeedback", { ns: "common" })))) : null, nameHeaderControl))), extraColumns.map((column, index) => /* @__PURE__ */ import_react24.default.createElement("th", { key: column.key || column.label || index }, column.label)))), /* @__PURE__ */ import_react24.default.createElement("tbody", null, rows.length === 0 && /* @__PURE__ */ import_react24.default.createElement("tr", null, /* @__PURE__ */ import_react24.default.createElement("td", { colSpan: totalColumns, style: { textAlign: "center", opacity: 0.7 } }, resolvedEmptyMessage)), rows.map((participant, index) => {
+  ))), /* @__PURE__ */ import_react25.default.createElement("tr", null, /* @__PURE__ */ import_react25.default.createElement("th", null, /* @__PURE__ */ import_react25.default.createElement("div", { style: { display: "grid", justifyItems: "start", gap: "0.35rem" } }, /* @__PURE__ */ import_react25.default.createElement("span", null, nameColumnLabel || t3("student")), /* @__PURE__ */ import_react25.default.createElement("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.35rem 0.7rem" } }, isTeacher ? /* @__PURE__ */ import_react25.default.createElement(import_react25.default.Fragment, null, /* @__PURE__ */ import_react25.default.createElement("label", { style: { display: "inline-flex", alignItems: "center", gap: "0.3rem", fontSize: "0.72rem", fontWeight: 600, whiteSpace: "normal" } }, /* @__PURE__ */ import_react25.default.createElement("input", { type: "checkbox", checked: sessionLogging?.scoreVisible !== false, disabled: settingsSaving, onChange: updateScore }), /* @__PURE__ */ import_react25.default.createElement("span", null, t3("showScoreToStudents", { ns: "common" }))), /* @__PURE__ */ import_react25.default.createElement("label", { style: { display: "inline-flex", alignItems: "center", gap: "0.3rem", fontSize: "0.72rem", fontWeight: 600, whiteSpace: "normal" } }, /* @__PURE__ */ import_react25.default.createElement("input", { type: "checkbox", checked: Boolean(sessionLogging?.feedbackEnabled), disabled: settingsSaving, onChange: updateFeedback }), /* @__PURE__ */ import_react25.default.createElement("span", null, t3("enableFeedback", { ns: "common" })))) : null, nameHeaderControl))), extraColumns.map((column, index) => /* @__PURE__ */ import_react25.default.createElement("th", { key: column.key || column.label || index }, column.label)))), /* @__PURE__ */ import_react25.default.createElement("tbody", null, rows.length === 0 && /* @__PURE__ */ import_react25.default.createElement("tr", null, /* @__PURE__ */ import_react25.default.createElement("td", { colSpan: totalColumns, style: { textAlign: "center", opacity: 0.7 } }, resolvedEmptyMessage)), rows.map((participant, index) => {
     const isConnected = getIsConnected(participant, index);
     const displayName = getDisplayName2(participant, resolvedFallback, index);
-    return /* @__PURE__ */ import_react24.default.createElement("tr", { key: getRowKey(participant, index), style: typeof getRowStyle === "function" ? getRowStyle(participant, index) : void 0 }, /* @__PURE__ */ import_react24.default.createElement("td", { style: { whiteSpace: "nowrap" } }, /* @__PURE__ */ import_react24.default.createElement(
+    return /* @__PURE__ */ import_react25.default.createElement("tr", { key: getRowKey(participant, index), style: typeof getRowStyle === "function" ? getRowStyle(participant, index) : void 0 }, /* @__PURE__ */ import_react25.default.createElement("td", { style: { whiteSpace: "nowrap" } }, /* @__PURE__ */ import_react25.default.createElement(
       "span",
       {
         className: "green-dot",
@@ -1943,7 +1967,7 @@ function GroupsAccordion({
           marginRight: "0.5rem"
         }
       }
-    ), displayName), extraColumns.map((column, columnIndex) => /* @__PURE__ */ import_react24.default.createElement(
+    ), displayName), extraColumns.map((column, columnIndex) => /* @__PURE__ */ import_react25.default.createElement(
       "td",
       {
         key: column.key || column.label || columnIndex,
@@ -1956,17 +1980,17 @@ function GroupsAccordion({
 }
 
 // client/src/shared/components/primitives/BlueNumberBox.jsx
-var import_react25 = __toESM(require_react(), 1);
-
-// client/src/shared/components/primitives/GridButton.jsx
 var import_react26 = __toESM(require_react(), 1);
 
+// client/src/shared/components/primitives/GridButton.jsx
+var import_react27 = __toESM(require_react(), 1);
+
 // client/src/shared/components/resources/AlgebraTiles.jsx
-var import_react28 = __toESM(require_react(), 1);
+var import_react29 = __toESM(require_react(), 1);
 var import_react_dom = __toESM(require_react_dom(), 1);
 
 // client/src/shared/components/primitives/MathJaxText.jsx
-var import_react27 = __toESM(require_react(), 1);
+var import_react28 = __toESM(require_react(), 1);
 
 // client/src/shared/components/resources/AlgebraTiles.jsx
 function getResponsiveGridUnit() {
@@ -1980,42 +2004,42 @@ var T_CHART_HORIZONTAL_ROW_Y = GRID_UNIT * 2;
 var T_CHART_VERTICAL_COLUMN_X = GRID_UNIT * 4;
 
 // client/src/shared/components/resources/NumberLine.jsx
-var import_react29 = __toESM(require_react(), 1);
-
-// client/src/shared/components/resources/CartesianPlane.jsx
 var import_react30 = __toESM(require_react(), 1);
 
-// client/src/shared/components/resources/EntryGrid.jsx
-var import_react32 = __toESM(require_react(), 1);
-
-// client/src/shared/components/primitives/SharedInputBox.jsx
+// client/src/shared/components/resources/CartesianPlane.jsx
 var import_react31 = __toESM(require_react(), 1);
 
-// client/src/shared/components/activities/ActivitySettingsAccordion.jsx
-var import_react41 = __toESM(require_react(), 1);
-
-// client/src/shared/components/widgets/WidgetRenderer.jsx
-var import_react37 = __toESM(require_react(), 1);
-
-// client/src/shared/components/widgets/IconWidget.jsx
+// client/src/shared/components/resources/EntryGrid.jsx
 var import_react33 = __toESM(require_react(), 1);
 
-// client/src/shared/components/widgets/EquationWidget.jsx
+// client/src/shared/components/primitives/SharedInputBox.jsx
+var import_react32 = __toESM(require_react(), 1);
+
+// client/src/shared/components/activities/ActivitySettingsAccordion.jsx
+var import_react42 = __toESM(require_react(), 1);
+
+// client/src/shared/components/widgets/WidgetRenderer.jsx
+var import_react38 = __toESM(require_react(), 1);
+
+// client/src/shared/components/widgets/IconWidget.jsx
 var import_react34 = __toESM(require_react(), 1);
 
-// client/src/shared/components/widgets/PlotWidget.jsx
+// client/src/shared/components/widgets/EquationWidget.jsx
 var import_react35 = __toESM(require_react(), 1);
 
-// client/src/shared/components/widgets/MathPreviewWidget.jsx
+// client/src/shared/components/widgets/PlotWidget.jsx
 var import_react36 = __toESM(require_react(), 1);
 
+// client/src/shared/components/widgets/MathPreviewWidget.jsx
+var import_react37 = __toESM(require_react(), 1);
+
 // client/src/shared/components/primitives/FullScreenButton.jsx
-var import_react38 = __toESM(require_react(), 1);
+var import_react39 = __toESM(require_react(), 1);
 function FullScreenButton() {
   const { t: t3 } = useTranslation("common");
-  const buttonRef = (0, import_react38.useRef)(null);
-  const [isFullscreen, setIsFullscreen] = (0, import_react38.useState)(false);
-  (0, import_react38.useEffect)(() => {
+  const buttonRef = (0, import_react39.useRef)(null);
+  const [isFullscreen, setIsFullscreen] = (0, import_react39.useState)(false);
+  (0, import_react39.useEffect)(() => {
     const syncState = () => {
       const zone = buttonRef.current?.closest(".common-zone");
       setIsFullscreen(Boolean(zone && document.fullscreenElement === zone));
@@ -2034,7 +2058,7 @@ function FullScreenButton() {
     }
   }
   const label = isFullscreen ? t3("exitFullscreen") : t3("enterFullscreen");
-  return /* @__PURE__ */ import_react38.default.createElement(
+  return /* @__PURE__ */ import_react39.default.createElement(
     "button",
     {
       ref: buttonRef,
@@ -2045,33 +2069,13 @@ function FullScreenButton() {
       title: label,
       onClick: toggleFullscreen
     },
-    /* @__PURE__ */ import_react38.default.createElement("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" }, isFullscreen ? /* @__PURE__ */ import_react38.default.createElement("path", { d: "M8 3v5H3M3 8l6-6m7 1v5h5m0 0-6-6M8 21v-5H3m0 0 6 6m7-1v-5h5m0 0-6 6" }) : /* @__PURE__ */ import_react38.default.createElement("path", { d: "M3 9V3h6M3 3l7 7m5-7h6v6m0-6-7 7M3 15v6h6m-6 0 7-7m11 1v6h-6m6 0-7-7" }))
+    /* @__PURE__ */ import_react39.default.createElement("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" }, isFullscreen ? /* @__PURE__ */ import_react39.default.createElement("path", { d: "M8 3v5H3M3 8l6-6m7 1v5h5m0 0-6-6M8 21v-5H3m0 0 6 6m7-1v-5h5m0 0-6 6" }) : /* @__PURE__ */ import_react39.default.createElement("path", { d: "M3 9V3h6M3 3l7 7m5-7h6v6m0-6-7 7M3 15v6h6m-6 0 7-7m11 1v6h-6m6 0-7-7" }))
   );
 }
 
 // client/src/shared/components/primitives/TheoryButton.jsx
-var import_react39 = __toESM(require_react(), 1);
+var import_react40 = __toESM(require_react(), 1);
 var import_react_dom2 = __toESM(require_react_dom(), 1);
-function parseInlineMarkdown(text) {
-  return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g).map((part, index) => {
-    if (part.startsWith("**") && part.endsWith("**")) return /* @__PURE__ */ import_react39.default.createElement("strong", { key: index }, part.slice(2, -2));
-    if (part.startsWith("*") && part.endsWith("*")) return /* @__PURE__ */ import_react39.default.createElement("em", { key: index }, part.slice(1, -1));
-    if (part.startsWith("`") && part.endsWith("`")) return /* @__PURE__ */ import_react39.default.createElement("code", { key: index }, part.slice(1, -1));
-    return part;
-  });
-}
-function renderMarkdown(markdown) {
-  const blocks = String(markdown || "").trim().split(/\n\s*\n/).filter(Boolean);
-  return blocks.map((block, index) => {
-    const heading = block.match(/^(#{2,6})\s+(.+)$/);
-    if (heading) return /* @__PURE__ */ import_react39.default.createElement("h3", { key: index }, parseInlineMarkdown(heading[2]));
-    const lines = block.split("\n");
-    if (lines.every((line) => /^\s*[-*]\s+/.test(line))) {
-      return /* @__PURE__ */ import_react39.default.createElement("ul", { key: index }, lines.map((line, itemIndex) => /* @__PURE__ */ import_react39.default.createElement("li", { key: itemIndex }, parseInlineMarkdown(line.replace(/^\s*[-*]\s+/, "")))));
-    }
-    return /* @__PURE__ */ import_react39.default.createElement("p", { key: index }, parseInlineMarkdown(lines.join(" ")));
-  });
-}
 function parseMarkdownDocument(markdown) {
   const match = String(markdown || "").match(/^#\s+(.+?)\s*\r?\n/);
   return {
@@ -2079,20 +2083,20 @@ function parseMarkdownDocument(markdown) {
     content: match ? markdown.slice(match[0].length) : markdown
   };
 }
-function TheoryButton({ theory }) {
-  const [isOpen, setIsOpen] = (0, import_react39.useState)(false);
-  const [portalTarget, setPortalTarget] = (0, import_react39.useState)(null);
-  const [loadedTheory, setLoadedTheory] = (0, import_react39.useState)(null);
+function TheoryButton({ theory, instructions }) {
+  const [isOpen, setIsOpen] = (0, import_react40.useState)(false);
+  const [portalTarget, setPortalTarget] = (0, import_react40.useState)(null);
+  const [loadedTheory, setLoadedTheory] = (0, import_react40.useState)(null);
   const activeTheory = typeof theory === "string" ? loadedTheory : theory;
   const content = activeTheory?.content;
   const title = activeTheory?.title || "\u0398\u03B5\u03C9\u03C1\u03AF\u03B1";
-  (0, import_react39.useEffect)(() => {
+  (0, import_react40.useEffect)(() => {
     const syncPortalTarget = () => setPortalTarget(document.fullscreenElement || document.body);
     syncPortalTarget();
     document.addEventListener("fullscreenchange", syncPortalTarget);
     return () => document.removeEventListener("fullscreenchange", syncPortalTarget);
   }, []);
-  (0, import_react39.useEffect)(() => {
+  (0, import_react40.useEffect)(() => {
     if (typeof theory !== "string") {
       setLoadedTheory(null);
       return void 0;
@@ -2108,7 +2112,7 @@ function TheoryButton({ theory }) {
       cancelled = true;
     };
   }, [theory]);
-  return /* @__PURE__ */ import_react39.default.createElement(import_react39.default.Fragment, null, /* @__PURE__ */ import_react39.default.createElement(
+  return /* @__PURE__ */ import_react40.default.createElement(import_react40.default.Fragment, null, /* @__PURE__ */ import_react40.default.createElement(
     "button",
     {
       type: "button",
@@ -2119,37 +2123,31 @@ function TheoryButton({ theory }) {
       "aria-expanded": isOpen,
       onClick: () => setIsOpen(true)
     },
-    /* @__PURE__ */ import_react39.default.createElement("span", { "aria-hidden": "true" }, "i")
-  ), isOpen && portalTarget ? (0, import_react_dom2.createPortal)(/* @__PURE__ */ import_react39.default.createElement("div", { className: "common-zone-theory-backdrop", onMouseDown: (event) => {
+    /* @__PURE__ */ import_react40.default.createElement("span", { "aria-hidden": "true" }, "i")
+  ), isOpen && portalTarget ? (0, import_react_dom2.createPortal)(/* @__PURE__ */ import_react40.default.createElement("div", { className: "common-zone-theory-backdrop", onMouseDown: (event) => {
     if (event.target === event.currentTarget) setIsOpen(false);
-  } }, /* @__PURE__ */ import_react39.default.createElement("section", { className: "common-zone-theory-dialog", role: "dialog", "aria-modal": "true", "aria-labelledby": "common-zone-theory-title" }, /* @__PURE__ */ import_react39.default.createElement("button", { type: "button", className: "common-zone-theory-close", "aria-label": "\u039A\u03BB\u03B5\u03AF\u03C3\u03B9\u03BC\u03BF \u03B8\u03B5\u03C9\u03C1\u03AF\u03B1\u03C2", onClick: () => setIsOpen(false) }, "\xD7"), /* @__PURE__ */ import_react39.default.createElement("h2", { id: "common-zone-theory-title" }, title), /* @__PURE__ */ import_react39.default.createElement("div", { className: "common-zone-theory-content" }, content ? renderMarkdown(content) : "\u0394\u03B5\u03BD \u03AD\u03C7\u03B5\u03B9 \u03C0\u03C1\u03BF\u03C3\u03C4\u03B5\u03B8\u03B5\u03AF \u03B8\u03B5\u03C9\u03C1\u03AF\u03B1 \u03B3\u03B9\u03B1 \u03B1\u03C5\u03C4\u03AE \u03C4\u03B7 \u03B4\u03C1\u03B1\u03C3\u03C4\u03B7\u03C1\u03B9\u03CC\u03C4\u03B7\u03C4\u03B1."))), portalTarget) : null);
-}
-
-// client/src/shared/components/primitives/workshopTheory.js
-function getTheoryPath(theoryId) {
-  if (!theoryId) return void 0;
-  return `/theory/${encodeURIComponent(theoryId)}.md`;
+  } }, /* @__PURE__ */ import_react40.default.createElement("section", { className: "common-zone-theory-dialog", role: "dialog", "aria-modal": "true", "aria-labelledby": "common-zone-theory-title" }, /* @__PURE__ */ import_react40.default.createElement("button", { type: "button", className: "common-zone-theory-close", "aria-label": "\u039A\u03BB\u03B5\u03AF\u03C3\u03B9\u03BC\u03BF \u03B8\u03B5\u03C9\u03C1\u03AF\u03B1\u03C2", onClick: () => setIsOpen(false) }, "\xD7"), /* @__PURE__ */ import_react40.default.createElement("h2", { id: "common-zone-theory-title" }, title), /* @__PURE__ */ import_react40.default.createElement("div", { className: "common-zone-theory-content" }, content ? /* @__PURE__ */ import_react40.default.createElement(MarkdownContent, { markdown: content }) : "\u0394\u03B5\u03BD \u03AD\u03C7\u03B5\u03B9 \u03C0\u03C1\u03BF\u03C3\u03C4\u03B5\u03B8\u03B5\u03AF \u03B8\u03B5\u03C9\u03C1\u03AF\u03B1 \u03B3\u03B9\u03B1 \u03B1\u03C5\u03C4\u03AE \u03C4\u03B7 \u03B4\u03C1\u03B1\u03C3\u03C4\u03B7\u03C1\u03B9\u03CC\u03C4\u03B7\u03C4\u03B1.", instructions ? /* @__PURE__ */ import_react40.default.createElement(import_react40.default.Fragment, null, /* @__PURE__ */ import_react40.default.createElement("h3", null, "\u039F\u03B4\u03B7\u03B3\u03AF\u03B5\u03C2"), /* @__PURE__ */ import_react40.default.createElement(MarkdownContent, { markdown: instructions })) : null))), portalTarget) : null);
 }
 
 // client/src/shared/components/activities/ActivityResourcePreview.jsx
-var import_react40 = __toESM(require_react(), 1);
+var import_react41 = __toESM(require_react(), 1);
 
 // client/src/shared/components/primitives/SharedInputRow.jsx
-var import_react42 = __toESM(require_react(), 1);
+var import_react43 = __toESM(require_react(), 1);
 
 // client/src/shared/components/resources/GeoGebra.jsx
-var import_react43 = __toESM(require_react(), 1);
+var import_react44 = __toESM(require_react(), 1);
 var EMPTY_COMMANDS = Object.freeze([]);
 var EMPTY_FIXED_OBJECT_NAMES = Object.freeze([]);
 
 // client/src/shared/components/resources/VisionCollaborationBoard.jsx
-var import_react44 = __toESM(require_react(), 1);
-
-// client/src/shared/components/menu/ConnectionNameControl.jsx
 var import_react45 = __toESM(require_react(), 1);
 
-// client/src/shared/components/menu/LanguageSwitcher.jsx
+// client/src/shared/components/menu/ConnectionNameControl.jsx
 var import_react46 = __toESM(require_react(), 1);
+
+// client/src/shared/components/menu/LanguageSwitcher.jsx
+var import_react47 = __toESM(require_react(), 1);
 
 // client/node_modules/i18next/dist/esm/i18next.js
 var isString2 = (obj) => typeof obj === "string";
@@ -7085,17 +7083,20 @@ instance.on("languageChanged", (language) => {
 });
 
 // client/src/shared/components/menu/StudentIdentityControl.jsx
-var import_react47 = __toESM(require_react(), 1);
-
-// client/src/shared/components/menu/RoleAccessControl.jsx
 var import_react48 = __toESM(require_react(), 1);
 
-// client/src/shared/components/services/ChatAccordion.jsx
+// client/src/shared/components/menu/RoleAccessControl.jsx
 var import_react49 = __toESM(require_react(), 1);
+
+// client/src/shared/components/services/ChatAccordion.jsx
+var import_react50 = __toESM(require_react(), 1);
 
 // client/src/workshops/buffon-needle/data/theory-references.json
 var theory_references_default = {
-  activity: { theoryId: "buffon-needle" }
+  activity: {
+    theory: { title: "\u03A4\u03BF \u03C0\u03B5\u03AF\u03C1\u03B1\u03BC\u03B1 \u03C4\u03B7\u03C2 \u03B2\u03B5\u03BB\u03CC\u03BD\u03B1\u03C2 \u03C4\u03BF\u03C5 Buffon", content: "\u03A1\u03AF\u03C7\u03BD\u03BF\u03C5\u03BC\u03B5 \u03B5\u03C0\u03B1\u03BD\u03B5\u03B9\u03BB\u03B7\u03BC\u03BC\u03AD\u03BD\u03B1 \u03BC\u03B9\u03B1 \u03B2\u03B5\u03BB\u03CC\u03BD\u03B1 \u03C3\u03B5 \u03B5\u03C0\u03AF\u03C0\u03B5\u03B4\u03BF \u03BC\u03B5 \u03C0\u03B1\u03C1\u03AC\u03BB\u03BB\u03B7\u03BB\u03B5\u03C2 \u03B9\u03C3\u03B1\u03C0\u03AD\u03C7\u03BF\u03C5\u03C3\u03B5\u03C2 \u03B3\u03C1\u03B1\u03BC\u03BC\u03AD\u03C2 \u03BA\u03B1\u03B9 \u03BA\u03B1\u03C4\u03B1\u03B3\u03C1\u03AC\u03C6\u03BF\u03C5\u03BC\u03B5 \u03C0\u03CC\u03C3\u03B5\u03C2 \u03C6\u03BF\u03C1\u03AD\u03C2 \u03B7 \u03B2\u03B5\u03BB\u03CC\u03BD\u03B1 \u03C4\u03AD\u03BC\u03BD\u03B5\u03B9 \u03BC\u03B9\u03B1 \u03B3\u03C1\u03B1\u03BC\u03BC\u03AE.\n\n\u038C\u03C4\u03B1\u03BD \u03C4\u03BF \u03BC\u03AE\u03BA\u03BF\u03C2 \u03C4\u03B7\u03C2 \u03B2\u03B5\u03BB\u03CC\u03BD\u03B1\u03C2 \u03B4\u03B5\u03BD \u03C5\u03C0\u03B5\u03C1\u03B2\u03B1\u03AF\u03BD\u03B5\u03B9 \u03C4\u03B7\u03BD \u03B1\u03C0\u03CC\u03C3\u03C4\u03B1\u03C3\u03B7 \u03C4\u03C9\u03BD \u03B3\u03C1\u03B1\u03BC\u03BC\u03CE\u03BD, \u03B7 \u03C0\u03B9\u03B8\u03B1\u03BD\u03CC\u03C4\u03B7\u03C4\u03B1 \u03C4\u03BF\u03BC\u03AE\u03C2 \u03C3\u03C5\u03BD\u03B4\u03AD\u03B5\u03C4\u03B1\u03B9 \u03BC\u03B5 \u03C4\u03BF\u03BD \u03B1\u03C1\u03B9\u03B8\u03BC\u03CC \u03C0. \u0393\u03B9\u03B1 \u03C0\u03BF\u03BB\u03BB\u03AD\u03C2 \u03C1\u03AF\u03C8\u03B5\u03B9\u03C2, \u03BC\u03B9\u03B1 \u03B5\u03BA\u03C4\u03AF\u03BC\u03B7\u03C3\u03B7 \u03B5\u03AF\u03BD\u03B1\u03B9 \u03C0 \u2248 2L\xB7N/(d\xB7K), \u03CC\u03C0\u03BF\u03C5 L \u03B5\u03AF\u03BD\u03B1\u03B9 \u03C4\u03BF \u03BC\u03AE\u03BA\u03BF\u03C2 \u03C4\u03B7\u03C2 \u03B2\u03B5\u03BB\u03CC\u03BD\u03B1\u03C2, d \u03B7 \u03B1\u03C0\u03CC\u03C3\u03C4\u03B1\u03C3\u03B7 \u03C4\u03C9\u03BD \u03B3\u03C1\u03B1\u03BC\u03BC\u03CE\u03BD, N \u03BF\u03B9 \u03C1\u03AF\u03C8\u03B5\u03B9\u03C2 \u03BA\u03B1\u03B9 K \u03BF\u03B9 \u03C4\u03BF\u03BC\u03AD\u03C2. \u0397 \u03B5\u03BA\u03C4\u03AF\u03BC\u03B7\u03C3\u03B7 \u03B2\u03B5\u03BB\u03C4\u03B9\u03CE\u03BD\u03B5\u03C4\u03B1\u03B9 \u03C3\u03C5\u03BD\u03AE\u03B8\u03C9\u03C2 \u03CC\u03C3\u03BF \u03B1\u03C5\u03BE\u03AC\u03BD\u03B5\u03C4\u03B1\u03B9 \u03BF \u03B1\u03C1\u03B9\u03B8\u03BC\u03CC\u03C2 \u03C4\u03C9\u03BD \u03C1\u03AF\u03C8\u03B5\u03C9\u03BD." },
+    instructions: "\u03A1\u03AF\u03BE\u03B5 \u03C4\u03B7 \u03B2\u03B5\u03BB\u03CC\u03BD\u03B1 \u03B5\u03C0\u03B1\u03BD\u03B5\u03B9\u03BB\u03B7\u03BC\u03BC\u03AD\u03BD\u03B1 \u03BA\u03B1\u03B9 \u03C7\u03C1\u03B7\u03C3\u03B9\u03BC\u03BF\u03C0\u03BF\u03AF\u03B7\u03C3\u03B5 \u03C4\u03BF \u03C0\u03BB\u03AE\u03B8\u03BF\u03C2 \u03C1\u03AF\u03C8\u03B5\u03C9\u03BD \u03BA\u03B1\u03B9 \u03C4\u03BF\u03BC\u03CE\u03BD \u03B3\u03B9\u03B1 \u03BD\u03B1 \u03B5\u03BA\u03C4\u03B9\u03BC\u03AE\u03C3\u03B5\u03B9\u03C2 \u03C4\u03BF \u03C0."
+  }
 };
 
 // client/src/workshops/buffon-needle/data/student-template.js
@@ -8386,13 +8387,13 @@ function mountBuffonTeacher(t3, onStandingsChange = () => {
 
 // client/src/workshops/buffon-needle/App.jsx
 function App({ role = "teacher" }) {
-  const rootRef = (0, import_react50.useRef)(null);
-  const settingsHostRef = (0, import_react50.useRef)(null);
+  const rootRef = (0, import_react51.useRef)(null);
+  const settingsHostRef = (0, import_react51.useRef)(null);
   const { t: tInterface } = useTranslation("interface");
   const { t: tNav } = useTranslation("navigation");
   const tBuffon = (key, options) => tInterface(`workshops.buffon.${key}`, options);
-  const [standings, setStandings] = import_react50.default.useState([]);
-  (0, import_react50.useEffect)(() => {
+  const [standings, setStandings] = import_react51.default.useState([]);
+  (0, import_react51.useEffect)(() => {
     const rootElement = rootRef.current;
     if (!rootElement) return void 0;
     if (role === "student") {
@@ -8422,7 +8423,7 @@ function App({ role = "teacher" }) {
       if (settingsHostRef.current) settingsHostRef.current.innerHTML = "";
     };
   }, [role]);
-  (0, import_react50.useEffect)(() => {
+  (0, import_react51.useEffect)(() => {
     if (rootRef.current) {
       applyTemplateTranslations(rootRef.current, role === "teacher" ? "student" : role, tBuffon, false, settingsHostRef.current);
       if (role === "teacher") {
@@ -8430,12 +8431,12 @@ function App({ role = "teacher" }) {
       }
     }
   }, [role, tBuffon]);
-  return /* @__PURE__ */ import_react50.default.createElement(import_react50.default.Fragment, null, /* @__PURE__ */ import_react50.default.createElement(
+  return /* @__PURE__ */ import_react51.default.createElement(import_react51.default.Fragment, null, /* @__PURE__ */ import_react51.default.createElement(
     HeroTitle,
     {
       title: `${tNav("items.buffon")} - ${role === "student" ? tBuffon("studentTitle") : tBuffon("teacherTitle")}`
     }
-  ), /* @__PURE__ */ import_react50.default.createElement("section", { className: "common-zone lab-zone" }, /* @__PURE__ */ import_react50.default.createElement(FullScreenButton, null), /* @__PURE__ */ import_react50.default.createElement(TheoryButton, { theory: getTheoryPath(theory_references_default.activity.theoryId) }), /* @__PURE__ */ import_react50.default.createElement("div", { ref: rootRef, className: `buffon-content ${role === "teacher" ? "student teacher-preview" : "student"}` })), role === "teacher" ? /* @__PURE__ */ import_react50.default.createElement(import_react50.default.Fragment, null, /* @__PURE__ */ import_react50.default.createElement("div", { ref: settingsHostRef, className: "buffon-settings-host buffon-content teacher" }), /* @__PURE__ */ import_react50.default.createElement(
+  ), /* @__PURE__ */ import_react51.default.createElement("section", { className: "common-zone lab-zone" }, /* @__PURE__ */ import_react51.default.createElement(FullScreenButton, null), /* @__PURE__ */ import_react51.default.createElement(TheoryButton, { theory: theory_references_default.activity.theory, instructions: theory_references_default.activity.instructions }), /* @__PURE__ */ import_react51.default.createElement("div", { ref: rootRef, className: `buffon-content ${role === "teacher" ? "student teacher-preview" : "student"}` })), role === "teacher" ? /* @__PURE__ */ import_react51.default.createElement(import_react51.default.Fragment, null, /* @__PURE__ */ import_react51.default.createElement("div", { ref: settingsHostRef, className: "buffon-settings-host buffon-content teacher" }), /* @__PURE__ */ import_react51.default.createElement(
     GroupsAccordion,
     {
       participants: standings,
@@ -8452,7 +8453,7 @@ function App({ role = "teacher" }) {
       ],
       emptyMessage: tBuffon("noTeams")
     }
-  ), /* @__PURE__ */ import_react50.default.createElement(
+  ), /* @__PURE__ */ import_react51.default.createElement(
     Accordion,
     {
       title: tBuffon("student.chart"),
@@ -8461,7 +8462,7 @@ function App({ role = "teacher" }) {
         if (isOpen) window.requestAnimationFrame(() => window.drawBuffonTeacherChart?.());
       }
     },
-    /* @__PURE__ */ import_react50.default.createElement("div", { id: "teacher-chart-body", className: "chart-body open" }, /* @__PURE__ */ import_react50.default.createElement("canvas", { id: "teacher-chart-cv" }))
+    /* @__PURE__ */ import_react51.default.createElement("div", { id: "teacher-chart-body", className: "chart-body open" }, /* @__PURE__ */ import_react51.default.createElement("canvas", { id: "teacher-chart-cv" }))
   )) : null);
 }
 function applyTemplateTranslations(rootElement, role, t3, initialize = false, settingsRoot = null) {
@@ -8514,7 +8515,7 @@ var App_default = App;
 
 // client/src/workshops/buffon-needle/TeacherView.jsx
 function TeacherView() {
-  return /* @__PURE__ */ import_react51.default.createElement(App_default, { role: "teacher" });
+  return /* @__PURE__ */ import_react52.default.createElement(App_default, { role: "teacher" });
 }
 var TeacherView_default = TeacherView;
 export {

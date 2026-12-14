@@ -597,6 +597,10 @@ body.session-not-started-student .common-zone > .common-zone-theory-toggle {
   font-size: 0.92rem;
 }
 
+.hero-subtitle p { margin: 0.35rem 0; }
+.hero-subtitle ul { display: inline-block; margin: 0.25rem 0 0.45rem; padding-left: 1.25rem; text-align: left; }
+.hero-subtitle li { margin: 0.12rem 0; }
+
 .client-content.workshop-content > .hero {
   margin-bottom: 1.25rem;
 }

@@ -60,6 +60,31 @@ const formatMonomialFromParts = (coefficient, degreeX, degreeY) => {
   return `${coefficientPart}${variablePart}` || String(absCoefficient);
 };
 
+const getOrderingScore = (rows, orderings) => (rows || []).reduce((score, row) => {
+  const order = orderings?.[row.id];
+  if (!Array.isArray(order) || order.length === 0) return score;
+  const correctOrder = [...(row.items || [])]
+    .sort((left, right) => Number(left.correctOrder) - Number(right.correctOrder))
+    .map((item) => String(item.id));
+  const isCorrect = order.length === correctOrder.length
+    && correctOrder.every((itemId, index) => String(order[index]) === itemId);
+  return score + (isCorrect ? SCORE_CORRECT : SCORE_INCORRECT);
+}, 0);
+
+const getOrderingScoreFromAnswers = (rows, answers) => {
+  const orderings = {};
+  (rows || []).forEach((row) => {
+    try {
+      const value = answers?.[`ordering:${row.id}`];
+      if (typeof value === 'string' && value) orderings[row.id] = JSON.parse(value);
+      else if (Array.isArray(value)) orderings[row.id] = value;
+    } catch {
+      // Ignore malformed saved row orders.
+    }
+  });
+  return getOrderingScore(rows, orderings);
+};
+
 const getGroupingValidationState = (expressionItem, placements) => {
   const expressionItems = Array.isArray(expressionItem?.items) ? expressionItem.items : [];
 
@@ -424,6 +449,7 @@ export default function App({ role = 'teacher' }) {
   const isPolynomialTypeGroupingActivity = activeActivity?.mode === 'placement-board';
   const isResourceBoardActivity = isOrderingBoardActivity || isPolynomialTypeGroupingActivity;
   const isLikeTermReductionActivity = selectedActivityId === '2.3';
+  const isActivityAnswerBoard = isResourceBoardActivity || isLikeTermReductionActivity;
   const isPolynomialGroupingActivity = selectedActivityId === '2.5';
   const isPolynomialDegreeGroupingActivity = selectedActivityId === '2.7';
   const isGeogebraAreaActivity = selectedActivityId === '2.8';
@@ -440,6 +466,11 @@ export default function App({ role = 'teacher' }) {
   const polynomialTypeItems = Array.isArray(polynomialTypeBoardSettings.items) ? polynomialTypeBoardSettings.items : [];
   const polynomialTypeGroups = Array.isArray(polynomialTypeBoardSettings.groups) ? polynomialTypeBoardSettings.groups : [];
   const polynomialTypeGroupTitles = new Map(polynomialTypeGroups.map((group) => [group.id, group.title || group.id]));
+  const polynomialTypeCurrentScore = polynomialTypeItems.reduce((total, item) => {
+    const placement = polynomialTypePlacements[item.id];
+    if (!placement) return total;
+    return total + (placement === item.correctGroupId ? SCORE_CORRECT : SCORE_INCORRECT);
+  }, 0);
   const invalidPolynomialTypeItemIds = feedbackEnabled
     ? polynomialTypeItems.filter((item) => polynomialTypePlacements[item.id]
       && polynomialTypePlacements[item.id] !== item.correctGroupId).map((item) => item.id)
@@ -475,6 +506,14 @@ export default function App({ role = 'teacher' }) {
     key: `polynomial-type-${item.id}`,
     label: item.content || item.label || item.id,
     render: (student) => polynomialTypeGroupTitles.get(student.answers?.[selectedActivityId]?.[item.id]) || '-'
+  }));
+  const likeTermReductionGroupTitles = new Map((activeExpression?.groups || []).map((group) => [group.id, group.title || group.hint || group.id]));
+  const likeTermReductionAnswerColumns = (activeExpression?.items || []).map((item) => ({
+    key: `like-term-${item.id}`,
+    label: item.label || item.id,
+    render: (student) => likeTermReductionGroupTitles.get(
+      student.answers?.[selectedActivityId]?.[item.id] ?? student.answers?.[item.id]
+    ) || '-'
   }));
   const expressionGeogebraRoomId = String(activeExpression?.geogebraRoomId || '').trim();
   const geogebraRoomId = isGeogebraAreaActivity
@@ -674,7 +713,7 @@ export default function App({ role = 'teacher' }) {
   );
 
   const orderingBoardParticipants = useMemo(() => {
-    if (!isResourceBoardActivity) return sortedParticipants;
+    if (!isActivityAnswerBoard) return sortedParticipants;
     const sessionStudentsByName = new Map(activityStudents.map((student) => [
       String(student.name || '').trim().toLocaleLowerCase(), student
     ]));
@@ -689,10 +728,10 @@ export default function App({ role = 'teacher' }) {
     return [...participantsByName.values()].sort((left, right) => (
       String(left.name || left.username || '').localeCompare(String(right.name || right.username || ''))
     ));
-  }, [activityStudents, isResourceBoardActivity, sortedParticipants]);
+  }, [activityStudents, isActivityAnswerBoard, sortedParticipants]);
 
   useEffect(() => {
-    if (!isTeacher || !isResourceBoardActivity) {
+    if (!isTeacher || !isActivityAnswerBoard) {
       setActivityStudents([]);
       return undefined;
     }
@@ -709,7 +748,7 @@ export default function App({ role = 'teacher' }) {
       cancelled = true;
       window.clearInterval(timer);
     };
-  }, [isTeacher, isResourceBoardActivity, selectedActivityId, sessionLogging?.activeSessionId]);
+  }, [isTeacher, isActivityAnswerBoard, selectedActivityId, sessionLogging?.activeSessionId]);
 
   useEffect(() => {
     if (!isTeacher || !sessionLogging?.scoreVisible) {
@@ -1057,20 +1096,34 @@ export default function App({ role = 'teacher' }) {
   const algebraTileMode = algebraTilesWidget?.mode || algebraTilesWidget?.layout || 'simplified';
   const currentStudentScore = activeExpression?.resultMode === 'algebraTiles'
     ? getAlgebraTileRegionScore(studentScoreTiles, algebraTileMode, activeExpression.tileScoring).score
-    : hasCurrentStudentAnswer
-      ? computeStudentScore({ answers: currentStudentAnswers }, activeExpression, {
-        scoreCorrect: activeExpression?.scoreCorrect ?? SCORE_CORRECT,
-        scoreIncorrect: activeExpression?.scoreIncorrect ?? SCORE_INCORRECT
-      })
-      : 0;
+    : isOrderingBoardActivity
+      ? getOrderingScore(orderingRows, orderingBoardOrderings)
+      : isLikeTermReductionActivity
+        ? (activeExpression?.items || []).reduce((total, item) => {
+          const placement = activeGroupingPlacements[item.id];
+          if (!placement) return total;
+          return total + (placement === item.correctGroupId ? SCORE_CORRECT : SCORE_INCORRECT);
+        }, 0)
+        : isPolynomialTypeGroupingActivity
+          ? polynomialTypeCurrentScore
+          : hasCurrentStudentAnswer
+            ? computeStudentScore({ answers: currentStudentAnswers }, activeExpression, {
+              scoreCorrect: activeExpression?.scoreCorrect ?? SCORE_CORRECT,
+              scoreIncorrect: activeExpression?.scoreIncorrect ?? SCORE_INCORRECT
+            })
+            : 0;
+  const activityScoreKey = isPolynomialTypeGroupingActivity
+    ? `polynomial:${selectedActivityId}:classification`
+    : `polynomial:${selectedActivityId}:${selectedExpressionId}`;
+  const showScoreColumn = Boolean(sessionLogging?.scoreVisible);
 
   return (
     <>
-      <HeroTitle>{`${activityData.workshop.title} - ${activityTitle}`}</HeroTitle>
+      <HeroTitle title={`${activityData.workshop.title} - ${activityTitle}`} />
 
       <section className="common-zone lab-zone">
         <FullScreenButton />
-        <TheoryButton theory={activeActivity?.theory} />
+        <TheoryButton theory={activeActivity?.theory} instructions={activeActivity?.objective} />
         <SharedCommonZoneLayout
           className={isGeogebraAreaActivity ? 'poly-neural-zone--geogebra' : ''}
           isGroupingMode={isGroupingActivity || isPolynomialTypeGroupingActivity}
@@ -1188,7 +1241,7 @@ export default function App({ role = 'teacher' }) {
                   sessionApp="polynomial-lab"
                   className="poly-geogebra-board"
                   showStatus={false}
-                  editable={Boolean(sessionLogging?.activeSessionId)}
+                  editable={isTeacher || Boolean(sessionLogging?.activeSessionId)}
                   showPermissionControls={isTeacher}
                   showToolBar={false}
                   showAlgebraView={false}
@@ -1311,17 +1364,43 @@ export default function App({ role = 'teacher' }) {
             columns={[
               ...(isPolynomialTypeGroupingActivity
                 ? polynomialTypeAnswerColumns
+                : isLikeTermReductionActivity
+                  ? likeTermReductionAnswerColumns
                 : isOrderingBoardActivity
                   ? orderingAnswerColumns
                 : getAnswerColumnsForExpression(activeExpression, t, labels, selectedActivityId, algebraTilesWidget?.mode || algebraTilesWidget?.layout || 'simplified')),
-              ...(!isResourceBoardActivity && sessionLogging?.scoreVisible ? [
+              ...(showScoreColumn ? [
                 {
                   key: 'activityScore',
                   label: t('score'),
                   render: (student) => {
+                    if (isPolynomialTypeGroupingActivity) {
+                      const answers = student.answers?.[selectedActivityId] || {};
+                      const score = polynomialTypeItems.reduce((total, item) => {
+                        const groupId = answers[item.id];
+                        if (!polynomialTypeGroupTitles.has(groupId)) return total;
+                        return total + (groupId === item.correctGroupId ? SCORE_CORRECT : SCORE_INCORRECT);
+                      }, 0);
+                      return Number(score.toFixed(2));
+                    }
+                    if (isLikeTermReductionActivity) {
+                      const answers = student.answers?.[selectedActivityId] || {};
+                      const score = (activeExpression?.items || []).reduce((total, item) => {
+                        const groupId = answers[item.id] ?? student.answers?.[item.id];
+                        if (!(activeExpression?.groups || []).some((group) => group.id === groupId)) return total;
+                        return total + (groupId === item.correctGroupId ? SCORE_CORRECT : SCORE_INCORRECT);
+                      }, 0);
+                      return Number(score.toFixed(2));
+                    }
+                    if (isOrderingBoardActivity) {
+                      return Number(getOrderingScoreFromAnswers(
+                        orderingRows,
+                        student.answers?.[selectedActivityId] || {}
+                      ).toFixed(2));
+                    }
                     const participantName = String(student.username || student.name || student.displayName || '').trim().toLocaleLowerCase();
                     const record = scoreRecords.find((entry) => String(entry.name || '').trim().toLocaleLowerCase() === participantName);
-                    const value = record?.activities?.[`polynomial:${selectedActivityId}:${selectedExpressionId}`];
+                    const value = record?.activities?.[activityScoreKey];
                     return Number.isFinite(Number(value)) ? Number(Number(value).toFixed(2)) : '-';
                   }
                 }
@@ -1329,6 +1408,7 @@ export default function App({ role = 'teacher' }) {
             ]}
             headerGroups={isResourceBoardActivity ? [] : getAnswerHeaderGroupsForExpression(activeExpression, labels)}
             emptyMessage={t('noStudents')}
+            tableClassName={isPolynomialTypeGroupingActivity ? 'students-accordion__table--wide' : ''}
           />
 
         </>
@@ -1337,7 +1417,11 @@ export default function App({ role = 'teacher' }) {
       <GroupsAccordion
         role={role}
         studentName={studentName}
-        activity={isResourceBoardActivity ? '' : `polynomial:${selectedActivityId}:${selectedExpressionId}`}
+        activity={isPolynomialTypeGroupingActivity
+          ? `polynomial:${selectedActivityId}:classification`
+          : (!isResourceBoardActivity || isOrderingBoardActivity)
+            ? `polynomial:${selectedActivityId}:${selectedExpressionId}`
+            : ''}
         currentScore={currentStudentScore}
         hidePanel
       />

@@ -4,74 +4,62 @@
     "language":  "el",
     "resources":  [
                       {
-                          "id":  "dataset-triangleAngleVenn",
+                          "id":  "dataset-triangleSides",
                           "type":  "activity-data",
                           "config":  {
                                          "settings":  {
 
                                                       },
                                          "data":  {
-                                                      "bankLabel":  "Περιγραφές προς τοποθέτηση",
+                                                      "bankLabel":  "Τρίγωνα προς ταξινόμηση",
                                                       "scoreCorrect":  1,
                                                       "scoreIncorrect":  0,
-                                                      "items":  [
-                                                                    {
-                                                                        "id":  "contained-ab-ag",
-                                                                        "content":  "Περιεχόμενη των πλευρών ΑΒ και ΑΓ",
-                                                                        "correctGroupId":  "angle-a-only"
-                                                                    },
-                                                                    {
-                                                                        "id":  "contained-ab-bg",
-                                                                        "content":  "Περιεχόμενη των πλευρών ΑΒ και ΒΓ",
-                                                                        "correctGroupId":  "angle-b-only"
-                                                                    },
-                                                                    {
-                                                                        "id":  "contained-ag-bg",
-                                                                        "content":  "Περιεχόμενη των πλευρών ΑΓ και ΒΓ",
-                                                                        "correctGroupId":  "angle-g-only"
-                                                                    },
-                                                                    {
-                                                                        "id":  "adjacent-bg",
-                                                                        "content":  "Προσκείμενη της πλευράς ΒΓ",
-                                                                        "correctGroupId":  "angle-b-g"
-                                                                    },
-                                                                    {
-                                                                        "id":  "adjacent-ag",
-                                                                        "content":  "Προσκείμενη της πλευράς ΑΓ",
-                                                                        "correctGroupId":  "angle-a-g"
-                                                                    },
-                                                                    {
-                                                                        "id":  "adjacent-ab",
-                                                                        "content":  "Προσκείμενη της πλευράς ΑΒ",
-                                                                        "correctGroupId":  "angle-a-b"
-                                                                    }
-                                                                ],
                                                       "groups":  [
                                                                      {
-                                                                         "id":  "angle-a-only",
-                                                                         "title":  "∠Α"
+                                                                         "id":  "scalene",
+                                                                         "title":  "Σκαληνό"
                                                                      },
                                                                      {
-                                                                         "id":  "angle-b-only",
-                                                                         "title":  "∠Β"
+                                                                         "id":  "isosceles",
+                                                                         "title":  "Ισοσκελές"
                                                                      },
                                                                      {
-                                                                         "id":  "angle-g-only",
-                                                                         "title":  "∠Γ"
-                                                                     },
-                                                                     {
-                                                                         "id":  "angle-a-b",
-                                                                         "title":  "∠Α ∩ ∠Β"
-                                                                     },
-                                                                     {
-                                                                         "id":  "angle-a-g",
-                                                                         "title":  "∠Α ∩ ∠Γ"
-                                                                     },
-                                                                     {
-                                                                         "id":  "angle-b-g",
-                                                                         "title":  "∠Β ∩ ∠Γ"
+                                                                         "id":  "equilateral",
+                                                                         "title":  "Ισόπλευρο"
                                                                      }
-                                                                 ]
+                                                                 ],
+                                                      "items":  [
+                                                                    {
+                                                                        "id":  "scalene-1",
+                                                                        "content":  "Πλευρές: 4 cm, 5 cm, 6 cm",
+                                                                        "correctGroupId":  "scalene"
+                                                                    },
+                                                                    {
+                                                                        "id":  "isosceles-1",
+                                                                        "content":  "Πλευρές: 5 cm, 5 cm, 6 cm",
+                                                                        "correctGroupId":  "isosceles"
+                                                                    },
+                                                                    {
+                                                                        "id":  "equilateral-1",
+                                                                        "content":  "Πλευρές: 4 cm, 4 cm, 4 cm",
+                                                                        "correctGroupId":  "equilateral"
+                                                                    },
+                                                                    {
+                                                                        "id":  "scalene-2",
+                                                                        "content":  "Πλευρές: 5 cm, 6 cm, 7 cm",
+                                                                        "correctGroupId":  "scalene"
+                                                                    },
+                                                                    {
+                                                                        "id":  "isosceles-2",
+                                                                        "content":  "Πλευρές: 7 cm, 7 cm, 10 cm",
+                                                                        "correctGroupId":  "isosceles"
+                                                                    },
+                                                                    {
+                                                                        "id":  "equilateral-2",
+                                                                        "content":  "Πλευρές: 6 cm, 6 cm, 6 cm",
+                                                                        "correctGroupId":  "equilateral"
+                                                                    }
+                                                                ]
                                                   }
                                      }
                       },
@@ -84,7 +72,7 @@
 
                                                       },
                                          "data":  {
-                                                      "bankLabel":  "Περιγραφές προς τοποθέτηση"
+                                                      "bankLabel":  "Τρίγωνα προς ταξινόμηση"
                                                   }
                                      }
                       },
@@ -166,13 +154,13 @@
     "activity":  {
                      "id":  "1.5",
                      "code":  "1.5",
-                     "title":  "Γωνίες τριγώνου ΑΒΓ (🧩)",
-                     "objective":  "Τοποθέτησε κάθε περιγραφή στη γωνία ή στο ζεύγος γωνιών στο οποίο αναφέρεται.",
+                     "title":  "Είδη τριγώνων ανάλογα με τη σχέση πλευρών (🧩)",
+                     "objective":  "Ταξινόμησε κάθε τρίγωνο με βάση τα μήκη των πλευρών του.",
 
-                     "theory": {"title":"Γωνίες τριγώνου","content":"Το άθροισμα των εσωτερικών γωνιών τριγώνου είναι 180°. Εξωτερική γωνία ισούται με το άθροισμα των δύο απέναντι εσωτερικών. Οι γωνίες στα άκρα πλευράς είναι οι προσκείμενες γωνίες της."},
+                     "theory": {"title":"Είδη τριγώνων ως προς τις πλευρές","content":"Τα τρίγωνα ταξινομούνται ανάλογα με το πλήθος των ίσων πλευρών τους.\n\n- **Ισόπλευρο:** έχει τρεις ίσες πλευρές.\n- **Ισοσκελές:** έχει δύο ίσες πλευρές.\n- **Σκαληνό:** έχει τρεις άνισες πλευρές.\n\nΣε ισοσκελές τρίγωνο, οι γωνίες απέναντι από τις ίσες πλευρές είναι ίσες."},
                      "mode":  "placement-board",
                      "usesResources":  [
-                                           "dataset-triangleAngleVenn",
+                                           "dataset-triangleSides",
                                            "activity-content-1.5",
                                            "geometry-triangle-plot-1.5"
                                        ]

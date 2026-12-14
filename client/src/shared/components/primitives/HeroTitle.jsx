@@ -11,7 +11,7 @@ export default function HeroTitle({
   return (
     <div className={`hero ${className}`.trim()}>
       <div className="hero-title">{resolvedTitle}</div>
-      {subtitle ? <p className="hero-subtitle">{subtitle}</p> : null}
+      {subtitle ? <div className="hero-subtitle">{subtitle}</div> : null}
     </div>
   );
 }

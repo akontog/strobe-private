@@ -1,0 +1,21 @@
+{
+  "sessionId": "session-2026-11-20-20-34-19",
+  "app": "polynomial-lab",
+  "startedAt": "2026-11-20T18:34:19.199Z",
+  "endedAt": "2026-11-20T18:34:32.987Z",
+  "teacherId": "antonis",
+  "students": [
+    "pp"
+  ],
+  "studentScores": [
+    {
+      "student": "pp",
+      "score": 0
+    }
+  ],
+  "activity": "1.1 Κατασκευή γωνίας με ημιευθείες (📐)",
+  "activityId": "1.1",
+  "chatEnabled": true,
+  "scoreVisible": true,
+  "feedbackEnabled": true
+}

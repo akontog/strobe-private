@@ -1,0 +1,21 @@
+{
+  "sessionId": "session-2026-11-21-13-39-23",
+  "app": "geometry-lab",
+  "startedAt": "2026-11-21T11:39:23.441Z",
+  "endedAt": "2026-11-21T11:40:29.055Z",
+  "teacherId": "antonis",
+  "students": [
+    "pp"
+  ],
+  "studentScores": [
+    {
+      "student": "pp",
+      "score": 0
+    }
+  ],
+  "activity": "1.2 Είδη γωνιών στον αριθμητικό άξονα (↔)",
+  "activityId": "1.2",
+  "chatEnabled": false,
+  "scoreVisible": true,
+  "feedbackEnabled": false
+}

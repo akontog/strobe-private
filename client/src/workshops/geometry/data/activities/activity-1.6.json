@@ -1,31 +1,179 @@
-﻿{
+{
     "schemaVersion":  "1.0",
     "documentType":  "activity",
     "language":  "el",
     "resources":  [
                       {
-                          "id":  "geometry-triangle-centers-1.6",
-                          "type":  "geogebra",
+                          "id":  "dataset-triangleAngleVenn",
+                          "type":  "activity-data",
+                          "config":  {
+                                         "settings":  {
+
+                                                      },
+                                         "data":  {
+                                                      "bankLabel":  "Περιγραφές προς τοποθέτηση",
+                                                      "scoreCorrect":  1,
+                                                      "scoreIncorrect":  0,
+                                                      "items":  [
+                                                                    {
+                                                                        "id":  "contained-ab-ag",
+                                                                        "content":  "Περιεχόμενη των πλευρών ΑΒ και ΑΓ",
+                                                                        "correctGroupId":  "angle-a-only"
+                                                                    },
+                                                                    {
+                                                                        "id":  "contained-ab-bg",
+                                                                        "content":  "Περιεχόμενη των πλευρών ΑΒ και ΒΓ",
+                                                                        "correctGroupId":  "angle-b-only"
+                                                                    },
+                                                                    {
+                                                                        "id":  "contained-ag-bg",
+                                                                        "content":  "Περιεχόμενη των πλευρών ΑΓ και ΒΓ",
+                                                                        "correctGroupId":  "angle-g-only"
+                                                                    },
+                                                                    {
+                                                                        "id":  "adjacent-bg",
+                                                                        "content":  "Προσκείμενες στην πλευρά ΒΓ",
+                                                                        "correctGroupId":  "angle-b-g"
+                                                                    },
+                                                                    {
+                                                                        "id":  "adjacent-ag",
+                                                                        "content":  "Προσκείμενες στην πλευρά ΑΓ",
+                                                                        "correctGroupId":  "angle-a-g"
+                                                                    },
+                                                                    {
+                                                                        "id":  "adjacent-ab",
+                                                                        "content":  "Προσκείμενες στην πλευρά ΑΒ",
+                                                                        "correctGroupId":  "angle-a-b"
+                                                                    },
+                                                                    {
+                                                                        "id":  "opposite-ab",
+                                                                        "content":  "Απέναντι από την πλευρά ΑΒ",
+                                                                        "correctGroupId":  "angle-g-only"
+                                                                    },
+                                                                    {
+                                                                        "id":  "opposite-ag",
+                                                                        "content":  "Απέναντι από την πλευρά ΑΓ",
+                                                                        "correctGroupId":  "angle-b-only"
+                                                                    },
+                                                                    {
+                                                                        "id":  "opposite-bg",
+                                                                        "content":  "Απέναντι από την πλευρά ΒΓ",
+                                                                        "correctGroupId":  "angle-a-only"
+                                                                    }
+                                                                ],
+                                                      "groups":  [
+                                                                     {
+                                                                         "id":  "angle-a-only",
+                                                                         "title":  "Γωνία Α"
+                                                                     },
+                                                                     {
+                                                                         "id":  "angle-b-only",
+                                                                         "title":  "Γωνία Β"
+                                                                     },
+                                                                     {
+                                                                         "id":  "angle-g-only",
+                                                                         "title":  "Γωνία Γ"
+                                                                     },
+                                                                     {
+                                                                         "id":  "angle-a-b",
+                                                                         "title":  "Γωνίες Α και Β"
+                                                                     },
+                                                                     {
+                                                                         "id":  "angle-a-g",
+                                                                         "title":  "Γωνίες Α και Γ"
+                                                                     },
+                                                                     {
+                                                                         "id":  "angle-b-g",
+                                                                         "title":  "Γωνίες Β και Γ"
+                                                                     }
+                                                                 ]
+                                                  }
+                                     }
+                      },
+                      {
+                          "id":  "activity-content-1.6",
+                          "type":  "activity-content",
                           "region":  "center",
                           "config":  {
                                          "settings":  {
-                                                          "roomId":  "geometry-lab-1-6-triangle-centers",
-                                                          "initialCommands":  [
-                                                                                  "A = (0, 0)",
-                                                                                  "B = (8, 0)",
-                                                                                  "C = (2, 5)",
-                                                                                  "sideAB = Segment(A, B)",
-                                                                                  "sideBC = Segment(B, C)",
-                                                                                  "sideCA = Segment(C, A)"
-                                                                              ],
-                                                          "fixedObjectNames":  [
-                                                                                   "A",
-                                                                                   "B",
-                                                                                   "C",
-                                                                                   "sideAB",
-                                                                                   "sideBC",
-                                                                                   "sideCA"
-                                                                               ]
+
+                                                      },
+                                         "data":  {
+                                                      "bankLabel":  "Περιγραφές προς τοποθέτηση"
+                                                  }
+                                     }
+                      },
+                      {
+                          "id":  "geometry-triangle-plot-1.6",
+                          "type":  "plot-widget",
+                          "region":  "left",
+                          "config":  {
+                                         "settings":  {
+                                                          "width":  280,
+                                                          "height":  260,
+                                                          "xMin":  -6,
+                                                          "xMax":  6,
+                                                          "yMin":  -4,
+                                                          "yMax":  6,
+                                                          "showGrid":  true,
+                                                          "showLegend":  false,
+                                                          "title":  "",
+                                                          "accessibleLabel":  "Σκαληνό τρίγωνο ΑΒΓ σε σύστημα αξόνων",
+                                                          "axisLabels":  {
+                                                                             "x":  "x",
+                                                                             "y":  "y"
+                                                                         },
+                                                          "graphItems":  [
+                                                                             {
+                                                                                 "id":  "vertex-a",
+                                                                                 "label":  "Α",
+                                                                                 "showCoordinates":  true,
+                                                                                 "y":  -2,
+                                                                                 "type":  "point",
+                                                                                 "x":  -4
+                                                                             },
+                                                                             {
+                                                                                 "id":  "vertex-b",
+                                                                                 "label":  "Β",
+                                                                                 "showCoordinates":  true,
+                                                                                 "y":  -1,
+                                                                                 "type":  "point",
+                                                                                 "x":  4
+                                                                             },
+                                                                             {
+                                                                                 "id":  "vertex-g",
+                                                                                 "label":  "Γ",
+                                                                                 "showCoordinates":  true,
+                                                                                 "y":  4,
+                                                                                 "type":  "point",
+                                                                                 "x":  1
+                                                                             },
+                                                                             {
+                                                                                 "id":  "side-ab",
+                                                                                 "y2":  -1,
+                                                                                 "type":  "segment",
+                                                                                 "y1":  -2,
+                                                                                 "x1":  -4,
+                                                                                 "x2":  4
+                                                                             },
+                                                                             {
+                                                                                 "id":  "side-bg",
+                                                                                 "y2":  4,
+                                                                                 "type":  "segment",
+                                                                                 "y1":  -1,
+                                                                                 "x1":  4,
+                                                                                 "x2":  1
+                                                                             },
+                                                                             {
+                                                                                 "id":  "side-ga",
+                                                                                 "y2":  -2,
+                                                                                 "type":  "segment",
+                                                                                 "y1":  4,
+                                                                                 "x1":  1,
+                                                                                 "x2":  -4
+                                                                             }
+                                                                         ],
+                                                          "showTicks":  false
                                                       }
                                      }
                       }
@@ -33,13 +181,14 @@
     "activity":  {
                      "id":  "1.6",
                      "code":  "1.6",
-                     "title":  "Μέσο και ύψος σε σκαληνό τρίγωνο (🧮)",
-                     "objective":  "Στο συνεργατικό GeoGebra, βρες το μέσο της απέναντι πλευράς ΒΓ ή φέρε κάθετη από το Α στη ΒΓ.",
-
-                     "theory": {"title":"Διάμεσος και ύψος τριγώνου","content":"Διάμεσος ενώνει κορυφή με το μέσο της απέναντι πλευράς. Ύψος είναι κάθετο τμήμα από κορυφή προς την ευθεία της απέναντι πλευράς. Η διάμεσος χωρίζει το τρίγωνο σε δύο ίσου εμβαδού τρίγωνα."},
-                     "mode":  "geogebra",
+                     "title":  "Γωνίες τριγώνου ΑΒΓ (🧩)",
+                     "objective":  "Τοποθέτησε κάθε περιγραφή στη γωνία ή στο ζεύγος γωνιών στο οποίο αναφέρεται. Απέναντι από μία πλευρά βρίσκεται η γωνία στην απέναντι κορυφή (π.χ. απέναντι από την ΑΒ είναι η Γ). Προσκείμενες σε μία πλευρά είναι οι γωνίες στις δύο κορυφές της (π.χ. στην ΑΒ είναι οι Α και Β). Περιεχόμενη δύο πλευρών είναι η γωνία ανάμεσα στις πλευρές, στην κοινή κορυφή τους (π.χ. των ΑΒ και ΑΓ είναι η Α).",
+                     "theory": {"title":"Γωνίες τριγώνου","content":"\n- **Απέναντι από μια πλευρά** βρίσκεται η γωνία στην κορυφή που δεν ανήκει στην πλευρά. Για παράδειγμα, απέναντι από την ΑΒ είναι η Γ.\n- **Προσκείμενες σε μια πλευρά** είναι οι γωνίες στις δύο κορυφές της. Για την ΑΒ είναι οι Α και Β.\n- **Περιεχόμενη γωνία δύο πλευρών** είναι η γωνία στην κοινή κορυφή τους. Για τις ΑΒ και ΑΓ είναι η Α."},
+                     "mode":  "placement-board",
                      "usesResources":  [
-                                           "geometry-triangle-centers-1.6"
+                                           "dataset-triangleAngleVenn",
+                                           "activity-content-1.6",
+                                           "geometry-triangle-plot-1.6"
                                        ]
                  }
 }

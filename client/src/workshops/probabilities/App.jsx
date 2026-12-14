@@ -8,7 +8,6 @@ import {
 import storedActivityData from './data/activities.json';
 const standaloneActivityDocuments = Object.values(import.meta.glob('./data/activities/*.json', { eager: true, import: 'default' }));
 import { resolveWorkshopDocument } from '../../shared/components/activities/activityDocument';
-import { getTheoryPath } from '../../shared/components/primitives/workshopTheory';
 
 const activityData = resolveWorkshopDocument(storedActivityData, standaloneActivityDocuments);
 
@@ -102,7 +101,7 @@ export default function App({ role = 'student' }) {
       />
       <section className="common-zone lab-zone">
         <FullScreenButton />
-        <TheoryButton theory={getTheoryPath(activity.theoryId)} />
+        <TheoryButton theory={activity.theory} instructions={activity.instructions || activity.objective} />
         <SharedCommonZoneLayout isGroupingMode centerPanel={(
           <div className="lab-card lab-card--panel probabilities-workspace" aria-label={activity.objective}>
             <VennBoard

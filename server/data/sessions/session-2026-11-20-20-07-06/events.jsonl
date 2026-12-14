@@ -1,0 +1,5 @@
+{"seq":1,"t":1795198026688,"activity":"3x^2y + 5xy^2 - 2x^2y + 4xy^2 - xy^2","event":"student.joined","student":"pp","data":{}}
+{"seq":2,"t":1795198031528,"activity":"polynomial:2.3:reduce-1","event":"grouping.item.moved","student":"pp","data":{"itemId":"r1-b","from":"__bank__","to":"x2y"}}
+{"seq":3,"t":1795198045762,"activity":"polynomial:2.3:reduce-1","event":"grouping.item.moved","student":"pp","data":{"itemId":"r1-b","from":"x2y","to":"xy2"}}
+{"seq":4,"t":1795198051409,"activity":"polynomial:2.3:reduce-1","event":"grouping.item.moved","student":"pp","data":{"itemId":"r1-d","from":"__bank__","to":"xy2"}}
+{"seq":5,"t":1795198054320,"activity":"polynomial:2.3:reduce-1","event":"grouping.item.moved","student":"pp","data":{"itemId":"r1-e","from":"__bank__","to":"xy2"}}

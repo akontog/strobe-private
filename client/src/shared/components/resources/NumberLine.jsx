@@ -33,8 +33,11 @@ export default function NumberLine({
   linePosition = 0.72, // Vertical position of the number line as a fraction of the canvas height.
   snapThreshold = 0.16, // Distance from an integer at which a point snaps to that integer.
   stackTolerance = 0.08, // Distance at which identical points or interval bounds share a vertical stack.
+  snapToTicks = true, // Snaps point marks and interval endpoints to the displayed tick marks.
   integerOnly = false, // Snaps every point mark to an integer.
   pointOnly = false, // Disables interval drawing and keeps one point per participant.
+  openIntervals = false, // Draws intervals with open endpoints and locks their endpoint state.
+  toggleIntervalEndpoints = true, // Lets the owner switch interval endpoints between open and closed.
   canEdit: canEditOverride,
   onMarksChange
 }) {
@@ -122,11 +125,18 @@ export default function NumberLine({
     const svg = svgRef.current;
     if (!svg) return min;
     const bounds = svg.getBoundingClientRect();
-    const rawValue = min + ((event.clientX - bounds.left) / bounds.width) * range;
+    const svgX = ((event.clientX - bounds.left) / bounds.width) * width;
+    const rawValue = min + ((svgX - padding) / (width - padding * 2)) * range;
     const bounded = Math.max(min, Math.min(max, rawValue));
+    if (snapToTicks) return snapIntervalEndpoint(bounded);
     return integerOnly
       ? Math.max(min, Math.min(max, Math.round(bounded)))
       : Math.abs(bounded - Math.round(bounded)) <= snapThreshold ? Math.round(bounded) : bounded;
+  }
+
+  function snapIntervalEndpoint(value) {
+    const step = range / partitionCount;
+    return Math.max(min, Math.min(max, min + Math.round((value - min) / step) * step));
   }
 
   function stackIndex(mark) {
@@ -148,19 +158,15 @@ export default function NumberLine({
     }
     const end = valueFromEvent(event);
     if (activePointer.moved && !pointOnly) {
-      const start = Math.min(activePointer.start, end);
-      const finish = Math.max(activePointer.start, end);
-      if (finish - start < 0.01) emitMark({ kind: 'point', value: start });
-      else emitMark({ kind: 'interval', start, end: finish, leftClosed: true, rightClosed: true });
+      const snappedStart = snapIntervalEndpoint(activePointer.start);
+      const snappedEnd = snapIntervalEndpoint(end);
+      const start = Math.min(snappedStart, snappedEnd);
+      const finish = Math.max(snappedStart, snappedEnd);
+      if (finish - start < 0.01) emitMark({ kind: 'point', value: snapIntervalEndpoint(start) });
+      else emitMark({ kind: 'interval', start, end: finish, leftClosed: !openIntervals, rightClosed: !openIntervals });
       setDraftInterval(null);
     } else {
-      const ownPoint = marks.find((mark) => mark.own && mark.kind === 'point');
-      const clickTolerance = (range * 22) / (width - padding * 2);
-      if (ownPoint && Math.abs(ownPoint.value - end) <= clickTolerance) {
-        socketRef.current?.emit('number-line:clear', { roomId, sessionApp });
-      } else {
-        emitMark({ kind: 'point', value: end });
-      }
+      emitMark({ kind: 'point', value: snapIntervalEndpoint(end) });
     }
     pointerRef.current = null;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
@@ -180,7 +186,7 @@ export default function NumberLine({
           const targetMark = event.target.closest?.('[data-mark-id]');
           if (targetMark?.dataset.markId === socketRef.current?.id) {
             const ownMark = marks.find((mark) => mark.id === targetMark.dataset.markId);
-            if (ownMark?.kind === 'interval' && targetMark.dataset.endpoint) {
+            if (ownMark?.kind === 'interval' && targetMark.dataset.endpoint && toggleIntervalEndpoints) {
               const endpoint = targetMark.dataset.endpoint;
               emitMark({
                 ...ownMark,

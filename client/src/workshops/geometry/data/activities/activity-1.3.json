@@ -4,48 +4,149 @@
     "language":  "el",
     "resources":  [
                       {
-                          "id":  "geometry-triangle-plane-1.3",
-                          "type":  "cartesian-plane",
+                          "id":  "dataset-triangleAngles",
+                          "type":  "activity-data",
+                          "config":  {
+                                         "settings":  {
+
+                                                      },
+                                         "data":  {
+                                                      "bankLabel":  "Τρίγωνα προς ταξινόμηση",
+                                                      "scoreCorrect":  1,
+                                                      "scoreIncorrect":  0,
+                                                      "groups":  [
+                                                                     {
+                                                                         "id":  "acute",
+                                                                         "title":  "Οξυγώνιο"
+                                                                     },
+                                                                     {
+                                                                         "id":  "obtuse",
+                                                                         "title":  "Αμβλυγώνιο"
+                                                                     },
+                                                                     {
+                                                                         "id":  "right",
+                                                                         "title":  "Ορθογώνιο"
+                                                                     }
+                                                                 ],
+                                                      "items":  [
+                                                                    {
+                                                                        "id":  "acute-1",
+                                                                        "content":  "Γωνία Α = 60°, Γωνία Β = 60°, Γωνία Γ = 60°",
+                                                                        "correctGroupId":  "acute"
+                                                                    },
+                                                                    {
+                                                                        "id":  "obtuse-1",
+                                                                        "content":  "Γωνία Α = 30°, Γωνία Β = 40°, Γωνία Γ = 110°",
+                                                                        "correctGroupId":  "obtuse"
+                                                                    },
+                                                                    {
+                                                                        "id":  "right-1",
+                                                                        "content":  "Γωνία Α = 30°, Γωνία Β = 60°, Γωνία Γ = 90°",
+                                                                        "correctGroupId":  "right"
+                                                                    },
+                                                                    {
+                                                                        "id":  "acute-2",
+                                                                        "content":  "Γωνία Α = 50°, Γωνία Β = 60°, Γωνία Γ = 70°",
+                                                                        "correctGroupId":  "acute"
+                                                                    },
+                                                                    {
+                                                                        "id":  "obtuse-2",
+                                                                        "content":  "Γωνία Α = 35°, Γωνία Β = 35°, Γωνία Γ = 110°",
+                                                                        "correctGroupId":  "obtuse"
+                                                                    },
+                                                                    {
+                                                                        "id":  "right-2",
+                                                                        "content":  "Γωνία Α = 45°, Γωνία Β = 45°, Γωνία Γ = 90°",
+                                                                        "correctGroupId":  "right"
+                                                                    }
+                                                                ]
+                                                  }
+                                     }
+                      },
+                      {
+                          "id":  "activity-content-1.3",
+                          "type":  "activity-content",
                           "region":  "center",
                           "config":  {
                                          "settings":  {
-                                                          "minX":  -6,
-                                                          "maxX":  6,
-                                                          "minY":  -4,
-                                                          "maxY":  6,
-                                                          "mode":  "points",
-                                                          "maxPoints":  1,
-                                                          "replacePointsOnClick":  true,
-                                                          "placedPointLabel":  "Γ",
-                                                          "fixedPoints":  [
-                                                                              {
-                                                                                  "id":  "vertex-a",
-                                                                                  "x":  -4,
-                                                                                  "y":  -1,
-                                                                                  "label":  "Α"
-                                                                              },
-                                                                              {
-                                                                                  "id":  "vertex-b",
-                                                                                  "x":  4,
-                                                                                  "y":  -1,
-                                                                                  "label":  "Β"
-                                                                              }
-                                                                          ],
-                                                          "fixedSegments":  [
-                                                                                {
-                                                                                    "id":  "base-ab",
-                                                                                    "start":  {
-                                                                                                  "x":  -4,
-                                                                                                  "y":  -1
-                                                                                              },
-                                                                                    "end":  {
-                                                                                                "x":  4,
-                                                                                                "y":  -1
-                                                                                            },
-                                                                                    "color":  "#2563eb"
-                                                                                }
-                                                                            ],
-                                                          "connectPlacedPointsToFixedSegments":  true
+
+                                                      },
+                                         "data":  {
+                                                      "bankLabel":  "Τρίγωνα προς ταξινόμηση"
+                                                  }
+                                     }
+                      },
+                      {
+                          "id":  "geometry-triangle-plot-1.3",
+                          "type":  "plot-widget",
+                          "region":  "left",
+                          "config":  {
+                                         "settings":  {
+                                                          "width":  280,
+                                                          "height":  260,
+                                                          "xMin":  -6,
+                                                          "xMax":  6,
+                                                          "yMin":  -4,
+                                                          "yMax":  6,
+                                                          "showGrid":  true,
+                                                          "showLegend":  false,
+                                                          "title":  "",
+                                                          "accessibleLabel":  "Σκαληνό τρίγωνο ΑΒΓ σε σύστημα αξόνων",
+                                                          "axisLabels":  {
+                                                                             "x":  "x",
+                                                                             "y":  "y"
+                                                                         },
+                                                          "graphItems":  [
+                                                                             {
+                                                                                 "id":  "vertex-a",
+                                                                                 "label":  "Α",
+                                                                                 "showCoordinates":  true,
+                                                                                 "y":  -2,
+                                                                                 "type":  "point",
+                                                                                 "x":  -4
+                                                                             },
+                                                                             {
+                                                                                 "id":  "vertex-b",
+                                                                                 "label":  "Β",
+                                                                                 "showCoordinates":  true,
+                                                                                 "y":  -1,
+                                                                                 "type":  "point",
+                                                                                 "x":  4
+                                                                             },
+                                                                             {
+                                                                                 "id":  "vertex-g",
+                                                                                 "label":  "Γ",
+                                                                                 "showCoordinates":  true,
+                                                                                 "y":  4,
+                                                                                 "type":  "point",
+                                                                                 "x":  1
+                                                                             },
+                                                                             {
+                                                                                 "id":  "side-ab",
+                                                                                 "y2":  -1,
+                                                                                 "type":  "segment",
+                                                                                 "y1":  -2,
+                                                                                 "x1":  -4,
+                                                                                 "x2":  4
+                                                                             },
+                                                                             {
+                                                                                 "id":  "side-bg",
+                                                                                 "y2":  4,
+                                                                                 "type":  "segment",
+                                                                                 "y1":  -1,
+                                                                                 "x1":  4,
+                                                                                 "x2":  1
+                                                                             },
+                                                                             {
+                                                                                 "id":  "side-ga",
+                                                                                 "y2":  -2,
+                                                                                 "type":  "segment",
+                                                                                 "y1":  4,
+                                                                                 "x1":  1,
+                                                                                 "x2":  -4
+                                                                             }
+                                                                         ],
+                                                          "showTicks":  false
                                                       }
                                      }
                       }
@@ -53,13 +154,15 @@
     "activity":  {
                      "id":  "1.3",
                      "code":  "1.3",
-                     "title":  "Κατασκευή τριγώνων ανάλογα με τις γωνίες (📐)",
-                     "objective":  "Με βάση το σταθερό τμήμα ΑΒ, κάνε κλικ για να τοποθετήσεις το Γ και να σχηματίσεις το τρίγωνο που αντιστοιχεί στην ανάθεσή σου.",
+                     "title":  "Είδη τριγώνων ανάλογα τις γωνίες (🧩)",
+                     "objective":  "Ταξινόμησε κάθε τρίγωνο με βάση τις γωνίες του.",
 
-                     "theory": {"title":"Κατασκευή τριγώνου με δεδομένο τύπο γωνιών","content":"Οι γωνίες τριγώνου έχουν άθροισμα 180°. Με δεδομένη βάση ΑΒ, τοποθέτησε το Γ ώστε όλες οι γωνίες να είναι οξείες, μία ορθή ή μία αμβλεία, ανάλογα με τον τύπο τριγώνου."},
-                     "mode":  "cartesian-triangle",
+                     "theory": {"title":"Είδη τριγώνων ως προς τις γωνίες","content":"Το άθροισμα των γωνιών κάθε τριγώνου είναι 180°.\n\nΕίδη τριγώνων ως προς τις γωνίες:\n\n- **Οξυγώνιο:** όλες οι γωνίες είναι οξείες.\n- **Ορθογώνιο:** μία γωνία είναι ορθή.\n- **Αμβλυγώνιο:** μία γωνία είναι αμβλεία."},
+                     "mode":  "placement-board",
                      "usesResources":  [
-                                           "geometry-triangle-plane-1.3"
+                                           "dataset-triangleAngles",
+                                           "activity-content-1.3",
+                                           "geometry-triangle-plot-1.3"
                                        ]
                  }
 }

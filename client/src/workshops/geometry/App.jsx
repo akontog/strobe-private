@@ -8,6 +8,7 @@ import {
   FullScreenButton,
   GroupsAccordion,
   HeroTitle,
+  NumberLine,
   PlacementBoard,
   SharedCommonZoneLayout,
   TheoryButton,
@@ -26,10 +27,15 @@ const standaloneActivityDocuments = Object.values(import.meta.glob('./data/activ
 const activityData = resolveWorkshopDocument(storedActivityData, standaloneActivityDocuments);
 const { activities: ACTIVITY_LIBRARY, datasets } = activityData;
 const ANGLE_ASSIGNMENTS = [
+  { id: 'zero', label: 'Μηδενική γωνία', expression: '\\text{Μηδενική γωνία}' },
   { id: 'acute', label: 'Οξεία γωνία', expression: '\\text{Οξεία γωνία}', triangleLabel: 'Οξυγώνιο τρίγωνο', triangleExpression: '\\text{Οξυγώνιο τρίγωνο}' },
+  { id: 'right', label: 'Ορθή γωνία', expression: '\\text{Ορθή γωνία}', triangleLabel: 'Ορθογώνιο τρίγωνο', triangleExpression: '\\text{Ορθογώνιο τρίγωνο}' },
   { id: 'obtuse', label: 'Αμβλεία γωνία', expression: '\\text{Αμβλεία γωνία}', triangleLabel: 'Αμβλυγώνιο τρίγωνο', triangleExpression: '\\text{Αμβλυγώνιο τρίγωνο}' },
-  { id: 'right', label: 'Ορθή γωνία', expression: '\\text{Ορθή γωνία}', triangleLabel: 'Ορθογώνιο τρίγωνο', triangleExpression: '\\text{Ορθογώνιο τρίγωνο}' }
+  { id: 'straight', label: 'Ευθεία γωνία', expression: '\\text{Ευθεία γωνία}' },
+  { id: 'reflex', label: 'Μη κυρτή γωνία', expression: '\\text{Μη κυρτή γωνία}' }
 ];
+
+const TRIANGLE_ANGLE_IDS = new Set(['acute', 'right', 'obtuse']);
 
 function getAngleAssignment(sessionId, studentName, activityId = '1.1') {
   const source = `${sessionId}:${activityId}:${String(studentName || '').trim().toLocaleLowerCase('el-GR')}`;
@@ -37,8 +43,9 @@ function getAngleAssignment(sessionId, studentName, activityId = '1.1') {
   for (let index = 0; index < source.length; index += 1) {
     hash = Math.imul(hash ^ source.charCodeAt(index), 16777619);
   }
-  const assignment = ANGLE_ASSIGNMENTS[(hash >>> 0) % ANGLE_ASSIGNMENTS.length];
-  return activityId === '1.3'
+  const choices = activityId === '1.4' ? ANGLE_ASSIGNMENTS.filter((entry) => TRIANGLE_ANGLE_IDS.has(entry.id)) : ANGLE_ASSIGNMENTS;
+  const assignment = choices[(hash >>> 0) % choices.length];
+  return activityId === '1.4'
     ? { ...assignment, label: assignment.triangleLabel, expression: assignment.triangleExpression }
     : assignment;
 }
@@ -64,9 +71,28 @@ function classifyAngle(ray) {
   const y = Number(ray?.end?.y) - Number(ray?.start?.y);
   const length = Math.hypot(x, y);
   if (!Number.isFinite(length) || length < 0.05) return '';
-  const angle = Math.acos(Math.max(-1, Math.min(1, x / length))) * (180 / Math.PI);
+  const angle = (Math.atan2(y, x) * (180 / Math.PI) + 360) % 360;
+  if (angle <= 5 || angle >= 355) return 'zero';
+  if (Math.abs(angle - 180) <= 5) return 'straight';
   if (Math.abs(angle - 90) <= 5) return 'right';
-  return angle < 90 ? 'acute' : 'obtuse';
+  if (angle < 90) return 'acute';
+  if (angle < 180) return 'obtuse';
+  return 'reflex';
+}
+
+function classifyNumberLineMark(mark) {
+  if (!mark) return '';
+  if (mark.kind === 'point') {
+    if (Math.abs(mark.value) <= 2) return 'zero';
+    if (Math.abs(mark.value - 90) <= 2) return 'right';
+    if (Math.abs(mark.value - 180) <= 2) return 'straight';
+    return '';
+  }
+  if (mark.kind !== 'interval' || mark.leftClosed || mark.rightClosed) return '';
+  if (Math.abs(mark.start) <= 2 && Math.abs(mark.end - 90) <= 2) return 'acute';
+  if (Math.abs(mark.start - 90) <= 2 && Math.abs(mark.end - 180) <= 2) return 'obtuse';
+  if (Math.abs(mark.start - 180) <= 2 && Math.abs(mark.end - 360) <= 2) return 'reflex';
+  return '';
 }
 
 function readRayAnswer(participant) {
@@ -80,7 +106,7 @@ function readRayAnswer(participant) {
 }
 
 function readTrianglePoint(participant) {
-  const raw = participant.answers?.['1.3']?.cartesianPoint;
+  const raw = participant.answers?.['1.4']?.cartesianPoint;
   if (!raw) return null;
   try {
     return JSON.parse(raw);
@@ -97,6 +123,7 @@ export default function App({ role = 'student' }) {
   const [placementsByActivity, setPlacementsByActivity] = useState({});
   const [cartesianRays, setCartesianRays] = useState([]);
   const [cartesianPoints, setCartesianPoints] = useState([]);
+  const [numberLineMarks, setNumberLineMarks] = useState([]);
   const [participants, setParticipants] = useState([]);
   const [studentName, setStudentName] = useState(() => readIdentityName('Student'));
   const session = useSessionInputLogger();
@@ -105,26 +132,30 @@ export default function App({ role = 'student' }) {
   const dataset = datasets[activity.datasetId] || { groups: [], items: [] };
   const isVennActivity = Array.isArray(dataset.diagram?.sets) && dataset.diagram.sets.length > 0;
   const isCartesianPlaneActivity = ['cartesian-plane', 'cartesian-triangle'].includes(activity.mode);
+  const isNumberLineActivity = activity.mode === 'number-line';
   const isGeoGebraActivity = activity.mode === 'geogebra';
   const isRayAngleActivity = activity.mode === 'cartesian-plane';
   const isTriangleConstructionActivity = activity.mode === 'cartesian-triangle';
   const activityGroups = isVennActivity ? dataset.diagram.regions || [] : dataset.groups || [];
   const placements = placementsByActivity[activity.id] || {};
   const sessionActivity = `geometry:${activity.id}`;
-  const assignedAngle = !isTeacher && isCartesianPlaneActivity && session?.activeSessionId
+  const assignedAngle = !isTeacher && (isCartesianPlaneActivity || isNumberLineActivity) && session?.activeSessionId
     ? getAngleAssignment(session.activeSessionId, studentName, activity.id)
     : null;
   const cartesianRay = cartesianRays[cartesianRays.length - 1] || null;
   const cartesianPoint = cartesianPoints[cartesianPoints.length - 1] || null;
+  const ownNumberLineMark = numberLineMarks.find((mark) => mark.own) || null;
   const cartesianAnswerIsCorrect = Boolean(assignedAngle && (isRayAngleActivity
     ? cartesianRay && classifyAngle(cartesianRay) === assignedAngle.id
     : isTriangleConstructionActivity && cartesianPoint && classifyTriangle(cartesianPoint) === assignedAngle.id));
+  const numberLineAnswerIsCorrect = Boolean(assignedAngle && classifyNumberLineMark(ownNumberLineMark) === assignedAngle.id);
   const activityOptions = ACTIVITY_LIBRARY.map((entry) => ({
     value: entry.id,
     label: `${entry.code} ${entry.title}`
   }));
   const currentScore = useMemo(() => {
     if (isCartesianPlaneActivity) return cartesianAnswerIsCorrect ? 1 : 0;
+    if (isNumberLineActivity) return numberLineAnswerIsCorrect ? 1 : 0;
     return dataset.items.reduce((score, item) => {
     const placedZone = typeof placements[item.id] === 'object' ? placements[item.id]?.region : placements[item.id];
     if (!placedZone) return score;
@@ -133,7 +164,7 @@ export default function App({ role = 'student' }) {
       ? dataset.scoreCorrect ?? 1
       : dataset.scoreIncorrect ?? 0);
     }, 0);
-  }, [cartesianAnswerIsCorrect, dataset, isCartesianPlaneActivity, placements]);
+  }, [cartesianAnswerIsCorrect, dataset, isCartesianPlaneActivity, isNumberLineActivity, numberLineAnswerIsCorrect, placements]);
 
   useEffect(() => {
     if (previousRequestedActivityId.current === requestedActivityId) return;
@@ -155,6 +186,7 @@ export default function App({ role = 'student' }) {
   useEffect(() => {
     setCartesianRays([]);
     setCartesianPoints([]);
+    setNumberLineMarks([]);
   }, [activity.id, session?.activeSessionId]);
 
   useEffect(() => {
@@ -198,6 +230,10 @@ export default function App({ role = 'student' }) {
     participant.answers?.[sessionActivity] || participant.answers?.[activity.id] || {}
   );
   const getParticipantScore = (participant) => {
+    if (isNumberLineActivity) {
+      const mark = numberLineMarks.find((entry) => entry.name === participant.name);
+      return classifyNumberLineMark(mark) === getAngleAssignment(session?.activeSessionId || participant.sessionId, participant.name, activity.id).id ? 1 : 0;
+    }
     if (isCartesianPlaneActivity) {
       const answer = isRayAngleActivity ? classifyAngle(readRayAnswer(participant)) : classifyTriangle(readTrianglePoint(participant));
       return answer === getAngleAssignment(session?.activeSessionId || participant.sessionId, participant.name, activity.id).id ? 1 : 0;
@@ -217,11 +253,20 @@ export default function App({ role = 'student' }) {
     <>
       <HeroTitle
         title={`${activityData.workshop.title} - ${activity.code} ${activity.title}`}
-        subtitle={activity.objective}
+        subtitle={['1.1', '1.2', '1.3', '1.4', '1.5', '1.6'].includes(activity.code) ? '' : activity.objective}
       />
       <section className="common-zone lab-zone">
         <FullScreenButton />
-        <TheoryButton theory={activity.theory} />
+        <TheoryButton
+          theory={activity.theory}
+          instructions={activity.code === '1.1'
+            ? activity.objective
+            : ['1.3', '1.4', '1.5'].includes(activity.code)
+              ? activity.code === '1.3'
+                ? 'Με βάση το σταθερό τμήμα ΑΒ, κάνε κλικ για να τοποθετήσεις το Γ και να σχηματίσεις το τρίγωνο που αντιστοιχεί στην ανάθεσή σου.'
+                : activity.objective
+              : undefined}
+        />
         <SharedCommonZoneLayout leftPanel={isGeoGebraActivity ? null : (
           <aside className="lab-card lab-card--panel" style={{ flex: '0 1 320px', maxWidth: 320, width: '100%' }}>
             {assignedAngle ? (
@@ -247,7 +292,14 @@ export default function App({ role = 'student' }) {
                 initialCommands={activity.resourceSettings.initialCommands}
                 fixedObjectNames={activity.resourceSettings.fixedObjectNames}
               />
-            ) : isCartesianPlaneActivity ? (
+            ) : isNumberLineActivity ? (
+              <NumberLine
+                {...activity.resourceSettings}
+                sessionApp="geometry-lab"
+                canEdit={isTeacher || Boolean(session?.activeSessionId)}
+                onMarksChange={setNumberLineMarks}
+              />
+          ) : isCartesianPlaneActivity ? (
               <CartesianPlane
                 roomId={`${sessionActivity}:${session?.activeSessionId || 'preview'}`}
                 sessionApp="geometry-lab"
@@ -297,7 +349,7 @@ export default function App({ role = 'student' }) {
         <GroupsAccordion
           participants={participants}
           emptyMessage="Δεν υπάρχουν ακόμη μαθητές στη συνεδρία."
-          columns={(isCartesianPlaneActivity ? [
+          columns={((isCartesianPlaneActivity || isNumberLineActivity) ? [
             {
               key: 'assigned-angle',
               label: 'Ανάθεση',
@@ -307,9 +359,11 @@ export default function App({ role = 'student' }) {
               key: 'drawn-angle',
               label: 'Γωνία που σχεδιάστηκε',
               render: (participant) => {
-                const kind = isRayAngleActivity
-                  ? classifyAngle(readRayAnswer(participant))
-                  : classifyTriangle(readTrianglePoint(participant));
+                const kind = isNumberLineActivity
+                  ? classifyNumberLineMark(numberLineMarks.find((entry) => entry.name === participant.name))
+                  : isRayAngleActivity
+                    ? classifyAngle(readRayAnswer(participant))
+                    : classifyTriangle(readTrianglePoint(participant));
                 const result = ANGLE_ASSIGNMENTS.find((entry) => entry.id === kind);
                 return (isTriangleConstructionActivity ? result?.triangleLabel : result?.label) || '—';
               }

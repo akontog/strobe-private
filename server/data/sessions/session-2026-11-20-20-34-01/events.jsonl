@@ -1,0 +1,2 @@
+{"seq":1,"t":1795199641755,"activity":"Αντιστοίχιση γινομένων στον βαθμό τους","event":"student.joined","student":"pp","data":{}}
+{"seq":2,"t":1795199646124,"activity":"polynomial:2.7:polynomial-product-degrees-1","event":"grouping.item.moved","student":"pp","data":{"itemId":"cubic-1","from":"__bank__","to":"degree-3"}}

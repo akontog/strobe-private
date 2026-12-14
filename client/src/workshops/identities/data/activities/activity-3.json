@@ -9,114 +9,50 @@
       "config": {
         "settings": {},
         "data": {
-          "expression": "(\\alpha+\\beta)(\\alpha-\\beta)",
-          "scoreCorrect": 1,
-          "scoreIncorrect": -0.5,
-          "terms": [
-            {
-              "variables": [
-                {
-                  "key": "a",
-                  "symbol": "\\alpha",
-                  "label": "α"
-                }
-              ],
-              "correctAnswers": {
-                "coefficient": 1,
-                "degreeA": 2
-              }
-            },
-            {
-              "variables": [
-                {
-                  "key": "b",
-                  "symbol": "\\beta",
-                  "label": "β"
-                }
-              ],
-              "correctAnswers": {
-                "coefficient": -1,
-                "degreeB": 2
-              }
+          "resultMode": "algebraTiles",
+          "tileScoring": {
+            "pointsPerRegion": 1,
+            "allOrNothing": true,
+            "unorderedGroups": [["top", "left"]],
+            "distinctGroups": [["top", "left"]],
+            "regions": {
+              "top": { "x": 1, "y": 1 },
+              "left": { "x": 1, "y": 1 },
+              "center": { "x2": 1, "xy": 2, "y2": 1 }
             }
-          ]
+          }
         }
       }
     },
     {
-      "id": "activity-3-resource-1",
-      "type": "identity-expression",
-      "region": "left",
-      "config": {
-        "settings": {
-          "card": true
-        }
-      }
-    },
-    {
-      "id": "activity-3-resource-2",
-      "type": "identity-polynomial",
+      "id": "activity-2-resource-1",
+      "type": "algebra-tiles",
       "region": "center",
       "config": {
         "settings": {
-          "card": true
+          "mode": "area",
+          "variables": ["a", "b"]
         }
       }
     }
   ],
   "activity": {
     "id": "3",
-    "theoryId": "algebraic-identities",
-    "code": "3.",
-    "title": "Διαφορά τετραγώνων",
-    "objective": "Συμπλήρωσε τα μέλη της ταυτότητας (a+b)(a-b) = a² - b².",
-    "resultMode": "identityPolynomial",
-    "mode": "identityPolynomial",
-    "usesResources": [
-      "activity-data-3",
-      "activity-3-resource-1",
-      "activity-3-resource-2"
+    "theory": {
+      "title": "Το τετράγωνο αθροίσματος με εμβαδά",
+      "content": "Το τετράγωνο με πλευρά a + b έχει εμβαδόν (a + b)². Αν χωρίσουμε κάθε πλευρά σε τμήματα μήκους a και b, το τετράγωνο αποτελείται από ένα τετράγωνο εμβαδού a², δύο ορθογώνια εμβαδού ab και ένα τετράγωνο εμβαδού b². Άρα (a + b)² = a² + ab + ab + b² = a² + 2ab + b²."
+    },
+    "instructions": "Τοποθέτησε πλακίδια a και b στις δύο πλευρές και συμπλήρωσε το τετράγωνο πλευράς a + b. Σύγκρινε το συνολικό εμβαδόν με τα εμβαδά των τεσσάρων τμημάτων, ώστε να καταλήξεις στην ταυτότητα (a + b)² = a² + 2ab + b².",
+    "code": "2.",
+    "identityOptions": [
+      { "id": "sum-square", "label": "(a + b)² = a² + 2ab + b²", "expression": "(a + b)^2 = a^2 + 2ab + b^2" },
+      { "id": "difference-square", "label": "(a − b)² = a² − 2ab + b²", "expression": "(a - b)^2 = a^2 - 2ab + b^2" },
+      { "id": "sum-difference", "label": "(a + b)(a − b) = a² − b²", "expression": "(a + b)(a - b) = a^2 - b^2" }
     ],
-    "labels": {
-      "identityLabel": "Ταυτότητα",
-      "identityVariantTitle": "Επιλογή ταυτότητας",
-      "chooseIdentityVariant": "Επιλέξτε ταυτότητα",
-      "coefficientOfTerm": "Συντελεστής όρου",
-      "exponentOf": "Εκθέτης του",
-      "inTerm": "στον όρο",
-      "identityAriaLabel": "Αλγεβρική ταυτότητα",
-      "term1": "1ος όρος",
-      "term2": "2ος όρος",
-      "term3": "3ος όρος",
-      "termCoefficient": "Συντελεστής όρου {{term}}",
-      "termDegreeA": "Εκθέτης του a (όρος {{term}})",
-      "termDegreeB": "Εκθέτης του b (όρος {{term}})",
-      "enterIdentityTerms": "Συμπλήρωσε όλους τους συντελεστές και εκθέτες για να εμφανιστεί η ανάπτυξη.",
-      "answer": "Απάντηση",
-      "check": "Έλεγχος",
-      "correctFeedback": "Σωστά! Η ταυτότητα είναι πλήρης.",
-      "incorrectFeedback": "Έλεγξε ξανά τους όρους της ανάπτυξης.",
-      "completeRightSide": "Συμπλήρωσε το δεξί μέλος της ταυτότητας.",
-      "studentMode": "Λειτουργία μαθητή",
-      "teacherMode": "Λειτουργία καθηγητή",
-      "activities": "Δραστηριότητα",
-      "chooseActivity": "Επιλογή δραστηριότητας",
-      "matchingInstruction": "Σύρε κάθε ανάπτυξη στην ταυτότητα που επαληθεύει.",
-      "studentTableTitle": "Πίνακας μαθητών",
-      "noStudents": "Δεν υπάρχουν ακόμη μαθητές.",
-      "resourceTable": {
-        "tilesColumn": "Πλακίδια",
-        "leftRegion": "Αριστερά",
-        "rightRegion": "Δεξιά",
-        "topRegion": "Πάνω",
-        "centerRegion": "Κέντρο",
-        "regionSeparator": " · ",
-        "emptyValue": "—",
-        "negativeSign": "−",
-        "positiveSign": "+",
-        "variableA": "a",
-        "variableB": "b"
-      }
-    }
+    "title": "(a + b)² = a² + 2ab + b² με εμβαδά",
+    "objective": "Τοποθέτησε πλακίδια a και b στις δύο πλευρές και συμπλήρωσε το τετράγωνο πλευράς a + b. Σύγκρινε το συνολικό εμβαδόν με τα εμβαδά των τεσσάρων τμημάτων, ώστε να καταλήξεις στην ταυτότητα (a + b)² = a² + 2ab + b².",
+    "mode": "algebraTiles",
+    "resultMode": "algebraTiles",
+    "usesResources": ["activity-data-3", "activity-2-resource-1"]
   }
 }

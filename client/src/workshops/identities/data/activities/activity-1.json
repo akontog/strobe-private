@@ -10,203 +10,44 @@
         "settings": {},
         "data": {
           "scoreCorrect": 1,
-          "scoreIncorrect": -0.5,
-          "variants": [
-            {
-              "id": "sum-square",
-              "label": "(α+β)^2",
-              "expression": "(\\alpha+\\beta)^2",
-              "objective": "Συμπλήρωσε τους συντελεστές και τους εκθέτες για την ανάπτυξη του τετραγώνου αθροίσματος ή διαφοράς.",
-              "terms": [
-                {
-                  "variables": [
-                    {
-                      "key": "a",
-                      "symbol": "\\alpha",
-                      "label": "α"
-                    }
-                  ],
-                  "correctAnswers": {
-                    "coefficient": 1,
-                    "degreeA": 2
-                  }
-                },
-                {
-                  "variables": [
-                    {
-                      "key": "a",
-                      "symbol": "\\alpha",
-                      "label": "α"
-                    },
-                    {
-                      "key": "b",
-                      "symbol": "\\beta",
-                      "label": "β"
-                    }
-                  ],
-                  "correctAnswers": {
-                    "coefficient": 2,
-                    "degreeA": 1,
-                    "degreeB": 1
-                  }
-                },
-                {
-                  "variables": [
-                    {
-                      "key": "b",
-                      "symbol": "\\beta",
-                      "label": "β"
-                    }
-                  ],
-                  "correctAnswers": {
-                    "coefficient": 1,
-                    "degreeB": 2
-                  }
-                }
-              ]
-            },
-            {
-              "id": "difference-square",
-              "label": "(α-β)^2",
-              "expression": "(\\alpha-\\beta)^2",
-              "objective": "Συμπλήρωσε τους συντελεστές και τους εκθέτες για την ανάπτυξη του κύβου αθροίσματος ή διαφοράς.",
-              "terms": [
-                {
-                  "variables": [
-                    {
-                      "key": "a",
-                      "symbol": "\\alpha",
-                      "label": "α"
-                    }
-                  ],
-                  "correctAnswers": {
-                    "coefficient": 1,
-                    "degreeA": 2
-                  }
-                },
-                {
-                  "variables": [
-                    {
-                      "key": "a",
-                      "symbol": "\\alpha",
-                      "label": "α"
-                    },
-                    {
-                      "key": "b",
-                      "symbol": "\\beta",
-                      "label": "β"
-                    }
-                  ],
-                  "correctAnswers": {
-                    "coefficient": -2,
-                    "degreeA": 1,
-                    "degreeB": 1
-                  }
-                },
-                {
-                  "variables": [
-                    {
-                      "key": "b",
-                      "symbol": "\\beta",
-                      "label": "β"
-                    }
-                  ],
-                  "correctAnswers": {
-                    "coefficient": 1,
-                    "degreeB": 2
-                  }
-                }
-              ]
-            }
+          "scoreIncorrect": 0,
+          "bankLabel": "Ισότητες προς ταξινόμηση",
+          "groups": [
+            { "id": "identity", "title": "Είναι ταυτότητα" },
+            { "id": "not-identity", "title": "Δεν είναι ταυτότητα" }
+          ],
+          "items": [
+            { "id": "eq-1", "content": "x + 3 = 3 + x", "correctGroupId": "identity" },
+            { "id": "eq-2", "content": "2(x + 4) = 2x + 8", "correctGroupId": "identity" },
+            { "id": "eq-3", "content": "x² + 1 = (x + 1)²", "correctGroupId": "not-identity" },
+            { "id": "eq-4", "content": "3x = 12", "correctGroupId": "not-identity" },
+            { "id": "eq-5", "content": "x(x − 2) = x² − 2x", "correctGroupId": "identity" },
+            { "id": "eq-6", "content": "2(a + b) = 2a + b", "correctGroupId": "not-identity" },
+            { "id": "eq-7", "content": "(y − 5)² = y² − 10y + 25", "correctGroupId": "identity" },
+            { "id": "eq-8", "content": "a + b = 10", "correctGroupId": "not-identity" }
           ]
         }
       }
     },
     {
       "id": "activity-1-resource-1",
-      "type": "identity-expression",
-      "region": "left",
-      "config": {
-        "settings": {
-          "card": true
-        }
-      }
-    },
-    {
-      "id": "activity-1-resource-2",
-      "type": "identity-polynomial",
+      "type": "placement-board",
       "region": "center",
-      "config": {
-        "settings": {
-          "card": true
-        }
-      }
-    },
-    {
-      "id": "activity-1-math-preview",
-      "type": "math-preview",
-      "region": "bottom",
-      "config": {
-        "settings": {
-          "label": "Απάντηση"
-        }
-      }
+      "config": { "settings": {} }
     }
   ],
   "activity": {
     "id": "1",
-    "theoryId": "algebraic-identities",
+    "theory": {
+      "title": "Ταυτότητα",
+      "content": "Ταυτότητα λέγεται κάθε ισότητα που περιέχει μεταβλητές και αληθεύει για όλες τις τιμές των μεταβλητών της. Μια ισότητα που αληθεύει μόνο για ορισμένες τιμές των μεταβλητών δεν είναι ταυτότητα."
+    },
+    "instructions": "Ταξινόμησε τις ισότητες με βάση το αν αληθεύουν για όλες τις τιμές των μεταβλητών τους.",
     "code": "1.",
-    "title": "Τετράγωνο αθροίσματος και διαφοράς",
-    "objective": "Συμπλήρωσε τους συντελεστές και τους εκθέτες για την ανάπτυξη του τετραγώνου αθροίσματος ή διαφοράς.",
-    "resultMode": "identityPolynomial",
-    "mode": "identityPolynomial",
-    "usesResources": [
-      "activity-data-1",
-      "activity-1-resource-1",
-      "activity-1-resource-2",
-      "activity-1-math-preview"
-    ],
-    "labels": {
-      "identityLabel": "Ταυτότητα",
-      "identityVariantTitle": "Επιλογή ταυτότητας",
-      "chooseIdentityVariant": "Επιλέξτε ταυτότητα",
-      "coefficientOfTerm": "Συντελεστής όρου",
-      "exponentOf": "Εκθέτης του",
-      "inTerm": "στον όρο",
-      "identityAriaLabel": "Αλγεβρική ταυτότητα",
-      "term1": "1ος όρος",
-      "term2": "2ος όρος",
-      "term3": "3ος όρος",
-      "termCoefficient": "Συντελεστής όρου {{term}}",
-      "termDegreeA": "Εκθέτης του a (όρος {{term}})",
-      "termDegreeB": "Εκθέτης του b (όρος {{term}})",
-      "enterIdentityTerms": "Συμπλήρωσε όλους τους συντελεστές και εκθέτες για να εμφανιστεί η ανάπτυξη.",
-      "answer": "Απάντηση",
-      "check": "Έλεγχος",
-      "correctFeedback": "Σωστά! Η ταυτότητα είναι πλήρης.",
-      "incorrectFeedback": "Έλεγξε ξανά τους όρους της ανάπτυξης.",
-      "completeRightSide": "Συμπλήρωσε το δεξί μέλος της ταυτότητας.",
-      "studentMode": "Λειτουργία μαθητή",
-      "teacherMode": "Λειτουργία καθηγητή",
-      "activities": "Δραστηριότητα",
-      "chooseActivity": "Επιλογή δραστηριότητας",
-      "matchingInstruction": "Σύρε κάθε ανάπτυξη στην ταυτότητα που επαληθεύει.",
-      "studentTableTitle": "Πίνακας μαθητών",
-      "noStudents": "Δεν υπάρχουν ακόμη μαθητές.",
-      "resourceTable": {
-        "tilesColumn": "Πλακίδια",
-        "leftRegion": "Αριστερά",
-        "rightRegion": "Δεξιά",
-        "topRegion": "Πάνω",
-        "centerRegion": "Κέντρο",
-        "regionSeparator": " · ",
-        "emptyValue": "—",
-        "negativeSign": "−",
-        "positiveSign": "+",
-        "variableA": "a",
-        "variableB": "b"
-      }
-    }
+    "title": "Είναι ή δεν είναι ταυτότητα;",
+    "objective": "Ταξινόμησε τις ισότητες με βάση το αν αληθεύουν για όλες τις τιμές των μεταβλητών τους.",
+    "mode": "placement-board",
+    "resultMode": "identityClassification",
+    "usesResources": ["activity-data-1", "activity-1-resource-1"]
   }
 }

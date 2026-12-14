@@ -727,6 +727,10 @@
   font-size: 0.85rem;
   text-align: center;
 }
+.students-accordion__table--wide {
+  width: max-content;
+  min-width: 100%;
+}
 .students-accordion__table th,
 .students-accordion__table td {
   color: #0f172a;

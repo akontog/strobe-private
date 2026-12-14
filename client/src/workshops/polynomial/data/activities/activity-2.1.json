@@ -12,8 +12,12 @@
           "bankLabel": "Πολυώνυμα προς ταξινόμηση",
           "groups": [
             {
+              "id": "zero",
+              "title": "Μηδενικό"
+            },
+            {
               "id": "constant",
-              "title": "Σταθερά"
+              "title": "Σταθερό"
             },
             {
               "id": "monomial",
@@ -41,12 +45,17 @@
             },
             {
               "id": "poly-constant-3",
-              "content": "0",
+              "content": "8 - 3 + 2 - 4",
               "correctGroupId": "constant"
             },
             {
+              "id": "poly-zero-1",
+              "content": "0",
+              "correctGroupId": "zero"
+            },
+            {
               "id": "poly-monomial-1",
-              "content": "3x²",
+              "content": "3x² + 5x² - 2x²",
               "correctGroupId": "monomial"
             },
             {
@@ -56,7 +65,7 @@
             },
             {
               "id": "poly-monomial-3",
-              "content": "x³",
+              "content": "4x³ - 2x³ - x³",
               "correctGroupId": "monomial"
             },
             {
@@ -66,17 +75,17 @@
             },
             {
               "id": "poly-binomial-2",
-              "content": "2a - b",
+              "content": "3a + 2b - a - b + 5 - 5",
               "correctGroupId": "binomial"
             },
             {
               "id": "poly-binomial-3",
-              "content": "4xy + y",
+              "content": "3xy + 2y - xy - y",
               "correctGroupId": "binomial"
             },
             {
               "id": "poly-trinomial-1",
-              "content": "x² + 3x + 2",
+              "content": "2x² + 3x + 4 - x² + 2 - 4",
               "correctGroupId": "trinomial"
             },
             {
@@ -86,7 +95,7 @@
             },
             {
               "id": "poly-trinomial-3",
-              "content": "a² + ab + b²",
+              "content": "a² + ab + b² + 3ab - 2ab + 5 - 5",
               "correctGroupId": "trinomial"
             }
           ]
@@ -98,8 +107,11 @@
     "id": "2.1",
     "code": "2.1",
     "title": "2.1 Αριθμός Όρων (🧩)",
-    "objective": "Αντιστοίχισε κάθε πολυώνυμο με το είδος του.",
-    "theory": {"title":"Πλήθος όρων πολυωνύμου","content":"Ένας όρος είναι μονώνυμο, δύο διώνυμο και τρεις τριώνυμο. Πριν μετρήσεις, ανάγαγε όμοιους όρους και παράλειψε μηδενικούς συντελεστές."},
+    "objective": "**Ταξινόμησε** κάθε πολυώνυμο με βάση το πλήθος των όρων του, αφού πρώτα κάνεις αναγωγή όμοιων όρων.",
+    "theory": {
+      "title": "Πλήθος όρων πολυωνύμου",
+      "content": "Αν δύο τουλάχιστον μονώνυμα δεν είναι όμοια, τότε το άθροισμά τους είναι πολυώνυμο.\nΚάθε μονώνυμο που περιέχεται σε ένα πολυώνυμο λέγεται **όρος** του.\n\nΕιδικότερα:\n\n- **Μονώνυμο:** 1 όρος.\n- **Διώνυμο:** 2 όροι.\n- **Τριώνυμο:** 3 όροι.\n- **Σταθερό πολυώνυμο:** αριθμός.\n- **Μηδενικό πολυώνυμο:** το 0."
+    },
     "mode": "placement-board",
     "usesResources": [
       "polynomial-types-board"

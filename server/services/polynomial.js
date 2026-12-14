@@ -241,7 +241,7 @@ function initPolynomial({
 
       if (type === 'algebra_tiles_update') {
         const student = studentsBySocket.get(ws);
-        if (!student || lessonState.activityId !== '2.7') {
+        if (!student || !['2.6', '2.7'].includes(lessonState.activityId)) {
           return;
         }
 
