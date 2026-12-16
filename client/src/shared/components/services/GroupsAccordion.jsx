@@ -311,15 +311,25 @@ export default function GroupsAccordion({
                   </td>
                   {extraColumns.map((column, columnIndex) => {
                     const cellValue = typeof column.render === 'function'
-                      ? column.render(participant, index)
+                      ? column.render(participant, index, {
+                        feedbackEnabled: Boolean(sessionLogging?.feedbackEnabled),
+                        answersVisible: sessionLogging?.answersVisible !== false
+                      })
                       : participant?.[column.field] ?? '-';
                     const isScoreColumn = /score|grade/i.test(String(column.key || ''));
-                    const hideAnswer = sessionLogging?.answersVisible === false
-                      && column.isAnswer !== false
-                      && !isScoreColumn;
                     const answered = typeof column.hasResponse === 'function'
                       ? Boolean(column.hasResponse(participant, index, cellValue))
                       : isResponsePresent(cellValue);
+                    const feedbackEnabled = Boolean(sessionLogging?.feedbackEnabled);
+                    const answersVisible = sessionLogging?.answersVisible !== false;
+                    const isCorrect = typeof column.isCorrect === 'function'
+                      ? Boolean(column.isCorrect(participant, index, cellValue))
+                      : null;
+                    const feedbackMark = isCorrect === null ? null : (
+                      <strong aria-label={isCorrect ? 'Correct' : 'Incorrect'} style={{ color: isCorrect ? '#15803d' : '#b91c1c', marginLeft: '0.35rem' }}>
+                        {isCorrect ? '\u2713' : '\u2717'}
+                      </strong>
+                    );
 
                     return (
                       <td
@@ -327,15 +337,17 @@ export default function GroupsAccordion({
                         className={column.className || ''}
                         style={column.style}
                       >
-                        {hideAnswer ? (
+                        {isScoreColumn || column.isAnswer === false ? cellValue : feedbackEnabled ? (
+                          answersVisible ? <>{cellValue}{answered ? feedbackMark : null}</> : (answered ? feedbackMark : '\u2013')
+                        ) : answersVisible ? cellValue : (
                           <span
                             className={answered ? 'groups-accordion__answered' : 'groups-accordion__unanswered'}
                             title={answered ? t('answered', { ns: 'common' }) : ''}
                             aria-label={answered ? t('answered', { ns: 'common' }) : t('notAnswered', { ns: 'common' })}
                           >
-                            {answered ? '✓' : '—'}
+                            {answered ? '\u25CF' : '\u2013'}
                           </span>
-                        ) : cellValue}
+                        )}
                       </td>
                     );
                   })}
@@ -349,23 +361,27 @@ export default function GroupsAccordion({
   );
 }
 
-export const createPlacementGroupColumns = (groups = [], items = [], getPlacement, showCorrectness = true) => (
+export const createPlacementGroupColumns = (groups = [], items = [], getPlacement) => (
   (Array.isArray(groups) ? groups : []).map((group) => ({
     key: `placement-group-${group.id}`,
     label: group.title || group.id,
-    render: (student) => {
+    isAnswer: false,
+    render: (student, _index, { feedbackEnabled = false, answersVisible = true } = {}) => {
       const placedItems = (Array.isArray(items) ? items : [])
         .filter((item) => typeof getPlacement === 'function' && getPlacement(student, item) === group.id);
-      if (placedItems.length === 0) return '—';
+      if (!answersVisible && !feedbackEnabled) {
+        return items.some((item) => Boolean(getPlacement?.(student, item))) ? '\u25CF' : '\u2013';
+      }
+      if (placedItems.length === 0) return '\u2013';
 
       return (
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.3rem 0.7rem', whiteSpace: 'normal' }}>
           {placedItems.map((item) => (
             <span key={item.id} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-              {typeof item.content === 'string' ? item.content : item.label || item.content?.label || item.id}
-              {showCorrectness && item.correctGroupId ? (
+              {answersVisible ? (typeof item.content === 'string' ? item.content : item.label || item.content?.label || item.id) : null}
+              {feedbackEnabled && item.correctGroupId ? (
                 <strong style={{ color: item.correctGroupId === group.id ? '#15803d' : '#b91c1c' }}>
-                  {item.correctGroupId === group.id ? '✓' : '✗'}
+                  {item.correctGroupId === group.id ? '\u2713' : '\u2717'}
                 </strong>
               ) : null}
             </span>

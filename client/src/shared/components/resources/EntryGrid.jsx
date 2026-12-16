@@ -24,6 +24,7 @@ function renderField(field, index, labelClassName, activity, keyPrefix = '') {
     return (
       <div key={key} className={fieldClassName}>
         {field.label ? <span className={labelClassName}>{field.label}</span> : null}
+        {field.feedback ? <strong className={`activity-input-grid__feedback is-${field.feedback}`} aria-label={field.feedback === 'correct' ? 'Correct' : 'Incorrect'}>{field.feedback === 'correct' ? '\u2713' : '\u2717'}</strong> : null}
         <div className="activity-choice-grid" role="group" aria-label={field.ariaLabel || field.label || key}
           style={{ gridTemplateColumns: `repeat(${Math.max(1, Number(field.columns) || 1)}, minmax(0, 1fr))` }}>
           {choices.map((choice, optionIndex) => {
@@ -44,7 +45,9 @@ function renderField(field, index, labelClassName, activity, keyPrefix = '') {
     return (
       <div key={key} className={fieldClassName} style={cellStyle}>
         {field.label ? <span className={labelClassName}>{field.label}</span> : null}
-        <div className={field.displayClassName || 'activity-input-grid__output'}>{field.value ?? field.fallback ?? '-'}</div>
+        <div className={field.displayClassName || 'activity-input-grid__output'}>{field.value ?? field.fallback ?? '-'}
+          {field.feedback ? <strong className={`activity-input-grid__feedback is-${field.feedback}`} aria-label={field.feedback === 'correct' ? 'Correct' : 'Incorrect'}>{field.feedback === 'correct' ? '\u2713' : '\u2717'}</strong> : null}
+        </div>
       </div>
     );
   }
@@ -56,7 +59,7 @@ function renderField(field, index, labelClassName, activity, keyPrefix = '') {
       showLabel={Boolean(field.label)} type={field.type || 'text'} className={fieldClassName}
       inputClassName={field.inputClassName || 'activity-input-grid__input'} labelClassName={labelClassName}
       disabled={Boolean(field.disabled)} activity={activity} step={field.step} min={field.min} max={field.max}
-      allowIntegers={field.allowIntegers ?? true} allowDecimals={field.allowDecimals ?? true} />
+      allowIntegers={field.allowIntegers ?? true} allowDecimals={field.allowDecimals ?? true} feedback={field.feedback} />
   );
 }
 

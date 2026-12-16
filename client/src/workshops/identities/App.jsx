@@ -41,6 +41,19 @@ function getActivityAnswers(student) {
     || {};
 }
 
+function getStudentOrdering(student, rowId) {
+  const answers = getActivityAnswers(student);
+  const savedOrder = answers[`ordering:${rowId}`] ?? answers.orderings?.[rowId];
+  if (Array.isArray(savedOrder)) return savedOrder.map(String);
+  if (typeof savedOrder !== 'string') return null;
+  try {
+    const parsedOrder = JSON.parse(savedOrder);
+    return Array.isArray(parsedOrder) ? parsedOrder.map(String) : null;
+  } catch {
+    return null;
+  }
+}
+
 function getIdentityPromptLabel(variant) {
   const label = String(variant?.label || '');
   const equalsIndex = label.indexOf('=');
@@ -172,13 +185,16 @@ function computeActivityScore(activity, answers, identityVariantId) {
   if (activity?.resultMode === 'identityOrdering') {
     const pointsForCorrect = activity.scoreCorrect ?? 1;
     return (activity.rows || []).reduce((score, row) => {
-      const currentOrder = answers?.orderings?.[row.id];
+      const currentOrder = getStudentOrdering({ answers: { [activity.id]: answers }, activityId: activity.id }, row.id);
       if (!Array.isArray(currentOrder)) return score;
       const correctOrder = [...row.items]
         .sort((left, right) => Number(left.correctOrder) - Number(right.correctOrder))
         .map((item) => String(item.id));
-      return score + (correctOrder.length === currentOrder.length
-        && correctOrder.every((itemId, index) => String(currentOrder[index]) === itemId) ? pointsForCorrect : 0);
+      const pointsForIncorrect = activity.scoreIncorrect ?? 0;
+      const rowScore = correctOrder.reduce((total, itemId, index) => (
+        total + (String(currentOrder[index]) === itemId ? pointsForCorrect : pointsForIncorrect)
+      ), 0);
+      return score + rowScore;
     }, 0);
   }
 
@@ -532,6 +548,16 @@ export default function App({ role = 'student' }) {
     if (index === 0) return term.coefficient < 0 ? `-${term.body}` : term.body;
     return `${result} ${term.coefficient < 0 ? '-' : '+'} ${term.body}`;
   }, '');
+  const normalizeInputAnswer = (value) => String(value ?? '').replace(/\s+/g, '').toLowerCase();
+  const getInputFeedback = (fieldId, value) => {
+    if (!sessionLogging?.feedbackEnabled || String(value ?? '').trim() === '') return null;
+    const match = String(fieldId).match(/^part-(\d+)-(.+)$/);
+    const expected = match
+      ? identityCorrectTerms[Number(match[1])]?.correctAnswers?.[match[2]]
+      : activeExercise?.correctAnswers?.[fieldId];
+    if (expected === undefined) return null;
+    return normalizeInputAnswer(value) === normalizeInputAnswer(expected) ? 'correct' : 'incorrect';
+  };
 
   const centerContent = (
     <>
@@ -552,6 +578,7 @@ export default function App({ role = 'student' }) {
                   label: <>{activityData.labels.coefficientOfTerm} <MathFormula formula={`\\(${termPattern}\\)`} /></>,
                   ariaLabel: `${activityData.labels.coefficientOfTerm} ${term.variables.map((variable) => variable.label).join('')}`,
                   value: activeAnswers[`part-${index}-coefficient`] || '',
+                  feedback: getInputFeedback(`part-${index}-coefficient`, activeAnswers[`part-${index}-coefficient`]),
                   onChange: (value) => updateAnswer(`part-${index}-coefficient`, value)
                 };
               })(),
@@ -563,6 +590,7 @@ export default function App({ role = 'student' }) {
                   label: <>{activityData.labels.exponentOf} <MathFormula formula={`\\(${variable.symbol}\\)`} /> {activityData.labels.inTerm} <MathFormula formula={`\\(${termPattern}\\)`} /></>,
                   ariaLabel: `${activityData.labels.exponentOf} ${variable.label} ${activityData.labels.inTerm} ${term.variables.map((symbol) => symbol.label).join('')}`,
                   value: activeAnswers[key] || '',
+                  feedback: getInputFeedback(key, activeAnswers[key]),
                   onChange: (value) => updateAnswer(key, value)
                 };
               })
@@ -586,6 +614,7 @@ export default function App({ role = 'student' }) {
               label: field.label,
               ariaLabel: field.ariaLabel || field.label,
               value: activeAnswers[field.id] ?? '',
+              feedback: getInputFeedback(field.id, activeAnswers[field.id]),
               onChange: (value) => updateAnswer(field.id, value)
             }))}
           />
@@ -603,6 +632,12 @@ export default function App({ role = 'student' }) {
             activity={`identities:${answerActivityKey}`}
             mode={centerWidget.mode || centerWidget.layout}
             variables={centerWidget.variables}
+            tileScoring={activeActivity.tileScoring}
+            regionFeedback={getIdentityAreaTileResults(
+              activeAnswers.tiles || [],
+              activeIdentityVariant?.id,
+              activeActivity.tileScoring
+            ).correct}
             tiles={activeAnswers.tiles || []}
             onTilesChange={(tiles) => updateAnswer('tiles', tiles)}
             showSelectionHint={false}
@@ -635,6 +670,7 @@ export default function App({ role = 'student' }) {
           separator={centerWidget.separator || ''}
           onChange={(orderings) => updateAnswer('orderings', orderings)}
           activity={`identities:${selectedActivityId}`}
+          feedbackEnabled={sessionLogging?.feedbackEnabled}
         />
       ) : isPlacementActivity ? (
         <div className={`identities-matching-panel${activeActivity.resultMode === 'identityClassification' ? ' identities-classification-panel' : ''}`}>
@@ -680,6 +716,45 @@ export default function App({ role = 'student' }) {
     : isGroupingActivity || isOrderingBoardActivity
       ? activeActivity
       : activeExercise;
+  const orderingTableRows = isOrderingBoardActivity ? activeActivity.rows || [] : [];
+  const orderingTableColumns = [
+    ...orderingTableRows.map((row) => ({
+    key: `ordering-row-${row.id}`,
+    label: '',
+    isAnswer: false,
+    hasResponse: (student) => Boolean(getStudentOrdering(student, row.id)),
+    render: (student, _index, { feedbackEnabled = false, answersVisible = true } = {}) => {
+      const savedOrder = getStudentOrdering(student, row.id);
+      if (!savedOrder) return '—';
+      const itemsById = new Map((row.items || []).map((item) => [String(item.id), item]));
+      const placedItems = savedOrder.map(String).map((id) => itemsById.get(id)).filter(Boolean);
+      if (!answersVisible && !feedbackEnabled) return '●';
+      return (
+        <div className="identities-ordering-table-items">
+          {placedItems.map((item, position) => {
+            const isCorrect = Number(item.correctOrder) === position + 1;
+            return (
+              <span className="identities-ordering-table-item" key={item.id}>
+                {answersVisible ? <span>{item.content ?? item.label ?? item.id}</span> : null}
+                {answersVisible ? <small>{position + 1}</small> : null}
+                {feedbackEnabled ? (
+                  <strong className={isCorrect ? 'is-correct' : 'is-incorrect'} aria-label={isCorrect ? 'Correct position' : 'Incorrect position'}>
+                    {isCorrect ? '\u2713' : '\u2717'}
+                  </strong>
+                ) : null}
+              </span>
+            );
+          })}
+        </div>
+      );
+    }
+    })),
+    ...(isOrderingBoardActivity && sessionLogging?.scoreVisible ? [{
+      key: 'score',
+      label: tUi('score'),
+      render: (student) => computeActivityScore(activeActivity, getActivityAnswers(student))
+    }] : [])
+  ];
 
   return (
     <>
@@ -720,11 +795,26 @@ export default function App({ role = 'student' }) {
 
           <GroupsAccordion
             participants={sortedStudents}
-            columns={activeActivity.resultMode === 'identityClassification'
+            headerGroups={isOrderingBoardActivity ? orderingTableRows.map((row) => ({ label: row.title || row.id, colSpan: 1 })) : []}
+            columns={isOrderingBoardActivity
+              ? orderingTableColumns
+              : activeActivity.resultMode === 'identityClassification'
               ? [
                 ...activeClassificationItems.map((item) => ({
                   key: item.id,
                   label: <MathFormula formula={`\\(${item.content}\\)`} />,
+                  hasResponse: (student) => {
+                    const activityAnswers = student.answers?.[student.activityId]
+                      || student.answers?.[String(student.activityId || '').split(':').pop()]
+                      || {};
+                    return Boolean(activityAnswers[item.id]);
+                  },
+                  isCorrect: (student) => {
+                    const activityAnswers = student.answers?.[student.activityId]
+                      || student.answers?.[String(student.activityId || '').split(':').pop()]
+                      || {};
+                    return activityAnswers[item.id] === item.correctGroupId;
+                  },
                   render: (student) => {
                     const activityAnswers = student.answers?.[student.activityId]
                       || student.answers?.[String(student.activityId || '').split(':').pop()]
@@ -752,6 +842,9 @@ export default function App({ role = 'student' }) {
                   ...(activeExerciseOption?.inputFields || []).map((field) => ({
                     key: field.id,
                     label: field.label,
+                    hasResponse: (student) => String(getActivityAnswers(student)[field.id] ?? '').trim() !== '',
+                    isCorrect: (student) => normalizeInputAnswer(getActivityAnswers(student)[field.id])
+                      === normalizeInputAnswer(activeExerciseOption?.correctAnswers?.[field.id]),
                     render: (student) => getActivityAnswers(student)[field.id] || '—'
                   })),
                   ...(sessionLogging?.scoreVisible ? [{
@@ -773,15 +866,15 @@ export default function App({ role = 'student' }) {
                     key: region,
                     label,
                     hasResponse: (student) => hasAreaTileInRegion(getActivityAnswers(student).tiles, region),
+                    isCorrect: (student) => {
+                      const tiles = getActivityAnswers(student).tiles;
+                      return getIdentityAreaTileResults(tiles, activeIdentityVariant?.id, activeActivity.tileScoring).correct[region];
+                    },
                     render: (student) => {
                       const tiles = getActivityAnswers(student).tiles;
-                      const result = getIdentityAreaTileResults(tiles, activeIdentityVariant?.id, activeActivity.tileScoring);
                       return (
                         <div className="identities-area-result-cell">
                           <MathFormula formula={`\\(${getAreaTileExpression(tiles, region)}\\)`} />
-                          <strong aria-label={result.correct[region] ? 'Σωστό' : 'Λάθος'}>
-                            {result.correct[region] ? '✓' : '✗'}
-                          </strong>
                         </div>
                       );
                     }

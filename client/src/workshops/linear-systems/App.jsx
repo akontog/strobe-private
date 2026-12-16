@@ -1604,6 +1604,7 @@ export default function App({ role = 'student' }) {
               activity={`linear-systems:${selectedActivityId}:${selectedItemId}:substitution`}
               mode={centerWidgetSettings.mode || (activeSystemEquationSides.length === 2 ? 'systems' : 'equation')}
               variables={centerWidgetSettings.variables || ['x', 'y']}
+              tileScoring={algebraTileScoring}
               equationSides={Array.isArray(centerWidgetSettings.initialEquations)
                 ? centerWidgetSettings.initialEquations.map(toEquationSides).filter(Boolean)
                 : activeSystemEquationSides.length ? activeSystemEquationSides : undefined}

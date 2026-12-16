@@ -165,6 +165,8 @@ export default function AlgebraTiles({
   showSelectionHint = true, // Shows the drag-selection hint when enabled.
   preserveTilesOnSessionStart = false, // Keeps supplied tiles when a teacher starts a session.
   equationsFromTiles = false, // Builds displayed equations from the placed tiles when enabled.
+  tileScoring = {}, // Expected tile regions used to show correctness feedback.
+  regionFeedback = null, // Optional region results calculated by the hosting activity.
   settingsPortalTarget = null, // Optional DOM target for teacher settings outside the board zone.
   settingsInPortal = false // Places teacher settings in the supplied portal target when true.
 }) {
@@ -207,6 +209,7 @@ export default function AlgebraTiles({
   const selectionStartRef = useRef(null);
   const copiedTilesRef = useRef([]);
   const tiles = shared ? roomTiles : Array.isArray(sharedTiles) ? sharedTiles : localTiles;
+  const feedbackEnabled = Boolean(sessionLogging?.feedbackEnabled);
   const nonSharedMode = activeMode === 'equation' && Array.isArray(suppliedEquationSides) && suppliedEquationSides.length >= 2
     ? 'systems'
     : activeMode;
@@ -353,6 +356,27 @@ export default function AlgebraTiles({
   const equationDisplaySides = expressionEquationSides
     || (equationsFromTiles ? tileEquationSides : suppliedEquationSides)
     || tileEquationSides;
+  const getRegionCorrectness = (regionTiles, regionId) => {
+    if (!feedbackEnabled || !regionTiles?.length) return null;
+    if (typeof regionFeedback?.[regionId] === 'boolean') return regionFeedback[regionId];
+    const expected = tileScoring?.regions?.[regionId];
+    const alternatives = (Array.isArray(expected) ? expected : [expected])
+      .filter((entry) => entry && typeof entry === 'object');
+    if (!alternatives.length) return null;
+    const actualCounts = Object.fromEntries(TILE_TYPES.map((type) => [type, 0]));
+    regionTiles.forEach((tile) => {
+      if (Object.hasOwn(actualCounts, tile.type)) actualCounts[tile.type] += tile.sign < 0 ? -1 : 1;
+    });
+    return alternatives.some((alternative) => TILE_TYPES.every((type) => (
+      actualCounts[type] === Number(alternative[type] || 0)
+    )));
+  };
+  const renderFeedbackMark = (correctness) => correctness === null ? null : (
+    <strong className={`algebra-tiles__feedback-mark${correctness ? ' is-correct' : ' is-incorrect'}`}
+      aria-label={correctness ? 'Correct' : 'Incorrect'}>
+      {correctness ? '\u2713' : '\u2717'}
+    </strong>
+  );
   const horizontalBounds = areaTiles?.horizontal.reduce((bounds, tile) => {
     const orientation = tile.orientation || (tile.type === 'y' ? 'vertical' : 'horizontal');
     const { width, height } = getTileDimensions(tile.type, orientation);
@@ -1117,10 +1141,14 @@ export default function AlgebraTiles({
           <div className="algebra-tiles__equation-header" aria-live="polite">
             <div className="algebra-tiles__equation-side">{typeof equationDisplaySides.left === 'string'
               ? <MathJaxText text={equationDisplaySides.left} />
-              : formatPolynomial(Array.isArray(equationDisplaySides.left) ? equationDisplaySides.left : [], variables)}</div>
+              : formatPolynomial(Array.isArray(equationDisplaySides.left) ? equationDisplaySides.left : [], variables)}
+              {renderFeedbackMark(getRegionCorrectness(tileEquationSides?.left, 'left'))}
+            </div>
             <div className="algebra-tiles__equation-side">{typeof equationDisplaySides.right === 'string'
               ? <MathJaxText text={equationDisplaySides.right} />
-              : formatPolynomial(Array.isArray(equationDisplaySides.right) ? equationDisplaySides.right : [], variables)}</div>
+              : formatPolynomial(Array.isArray(equationDisplaySides.right) ? equationDisplaySides.right : [], variables)}
+              {renderFeedbackMark(getRegionCorrectness(tileEquationSides?.right, 'right'))}
+            </div>
             <span aria-hidden="true">=</span>
           </div>
         ) : null}
@@ -1139,10 +1167,14 @@ export default function AlgebraTiles({
                 aria-live="polite" key={`equation-row-${equationIndex}`}>
                 <div className="algebra-tiles__equation-side">{typeof equation?.left === 'string'
                   ? <MathJaxText text={equation.left} />
-                  : formatPolynomial(Array.isArray(equation?.left) ? equation.left : [], variables)}</div>
+                  : formatPolynomial(Array.isArray(equation?.left) ? equation.left : [], variables)}
+                  {renderFeedbackMark(getRegionCorrectness(tileEquationSides?.[equationIndex]?.left, `equation-${equationIndex}-left`))}
+                </div>
                 <div className="algebra-tiles__equation-side">{typeof equation?.right === 'string'
                   ? <MathJaxText text={equation.right} />
-                  : formatPolynomial(Array.isArray(equation?.right) ? equation.right : [], variables)}</div>
+                  : formatPolynomial(Array.isArray(equation?.right) ? equation.right : [], variables)}
+                  {renderFeedbackMark(getRegionCorrectness(tileEquationSides?.[equationIndex]?.right, `equation-${equationIndex}-right`))}
+                </div>
                 <span aria-hidden="true">=</span>
               </div>
             ))
@@ -1153,6 +1185,7 @@ export default function AlgebraTiles({
               top: `${Math.max(0, horizontalBounds.top - 34)}px`
             }}>
               ({formatPolynomial(areaTiles.horizontal, variables)})
+              {renderFeedbackMark(getRegionCorrectness(areaTiles.horizontal, 'top'))}
             </output>
           ) : null}
           {areaTiles?.vertical.length ? (
@@ -1161,16 +1194,23 @@ export default function AlgebraTiles({
               top: `${(verticalBounds.top + verticalBounds.bottom) / 2}px`
             }}>
               ({formatPolynomial(areaTiles.vertical, variables)})
+              {renderFeedbackMark(getRegionCorrectness(areaTiles.vertical, 'left'))}
             </output>
           ) : null}
           {areaTiles ? (
             <output className="algebra-tiles__product" aria-live="polite">
               {formatPolynomial(areaTiles.product, variables)}
+              {renderFeedbackMark(getRegionCorrectness(areaTiles.product, 'center'))}
             </output>
           ) : null}
           {tiles.map((tile) => {
             const definition = getTileDefinition(tile.type, variables);
             if (!definition) return null;
+            const isHorizontalFactorTile = boardMode === 'area'
+              && areaTiles?.horizontal.some((horizontalTile) => horizontalTile.id === tile.id);
+            const horizontalFactorFeedback = isHorizontalFactorTile
+              ? getRegionCorrectness(areaTiles.horizontal, 'top')
+              : null;
             const orientation = tile.orientation || (tile.type === 'y' ? 'vertical' : 'horizontal');
             const [spanX, spanY] = getTileSpans(tile.type, orientation);
             return (
@@ -1200,7 +1240,7 @@ export default function AlgebraTiles({
                   removeTile(tile.id);
                 }}
                 onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') removeTile(tile.id); }}
-                className={`algebra-tile algebra-tile--${definition.className} is-${orientation} ${tile.sign < 0 ? 'is-negative' : ''}${selectedTileIds.has(tile.id) ? ' is-selected' : ''}${mergeAnimation?.[tile.id] ? ' is-merging' : ''}`}
+                className={`algebra-tile algebra-tile--${definition.className} is-${orientation} ${tile.sign < 0 ? 'is-negative' : ''}${horizontalFactorFeedback === true ? ' is-feedback-correct' : ''}${horizontalFactorFeedback === false ? ' is-feedback-incorrect' : ''}${selectedTileIds.has(tile.id) ? ' is-selected' : ''}${mergeAnimation?.[tile.id] ? ' is-merging' : ''}`}
                 style={{
                   left: isEquationLikeMode(boardMode)
                     ? `calc(${tile.side === 'right' ? '50% + ' : ''}8px + ${(tile.x || 0) * GRID_UNIT}px)`

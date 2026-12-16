@@ -38,9 +38,25 @@
 }
 
 .ordering-board__start-drop span {
-  display: block;
+  display: grid;
   min-width: 100%;
   min-height: 100%;
+  place-items: center;
+}
+
+.ordering-board__feedback {
+  flex: 0 0 1.25rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.ordering-board__feedback.is-correct {
+  color: #16a34a;
+}
+
+.ordering-board__feedback.is-incorrect {
+  color: #dc2626;
 }
 
 .ordering-board__start-drop.is-hovering {
@@ -59,6 +75,14 @@
   padding: 0.4rem 0.6rem;
   cursor: grab;
   touch-action: none;
+}
+
+.ordering-board__item.is-feedback-correct {
+  border-color: #16a34a;
+}
+
+.ordering-board__item.is-feedback-incorrect {
+  border-color: #dc2626;
 }
 
 .ordering-board__item.is-dragging {

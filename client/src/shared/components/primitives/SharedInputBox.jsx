@@ -25,7 +25,8 @@ export default function SharedInputBox({
   max,
   step,
   allowIntegers = true,
-  allowDecimals = true
+  allowDecimals = true,
+  feedback = null
 }) {
   const sessionLogging = useSessionInputLogger();
   const canEdit = sessionLogging?.canEdit ?? true;
@@ -57,7 +58,7 @@ export default function SharedInputBox({
     return () => document.removeEventListener('pointerdown', closeOnOutsidePointer);
   }, [isKeypadOpen]);
 
-  const wrapperClassName = ['shared-input-box', className].filter(Boolean).join(' ');
+  const wrapperClassName = ['shared-input-box', className, feedback ? 'has-feedback' : ''].filter(Boolean).join(' ');
   const finalInputClassName = ['shared-input-box__input', inputClassName].filter(Boolean).join(' ');
   const finalLabelClassName = ['shared-input-box__label', labelClassName].filter(Boolean).join(' ');
 
@@ -117,6 +118,11 @@ export default function SharedInputBox({
         aria-haspopup="dialog"
         aria-expanded={isKeypadOpen}
       />
+      {feedback ? (
+        <strong className={`shared-input-box__feedback is-${feedback}`} aria-label={feedback === 'correct' ? 'Correct' : 'Incorrect'}>
+          {feedback === 'correct' ? '\u2713' : '\u2717'}
+        </strong>
+      ) : null}
       {isKeypadOpen && !isDisabled ? (
         <div className="shared-input-box__keypad" role="group" aria-label={`${label || 'Input'} numeric keypad`}>
           {KEYS.filter((key) => (key !== MINUS_KEY || (min === undefined || Number(min) < 0)) && (key !== DELETE_KEY || String(value ?? '') !== '')).map((key) => (

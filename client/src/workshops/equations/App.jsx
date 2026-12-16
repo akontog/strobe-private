@@ -261,6 +261,7 @@ export default function App({ role = 'student' }) {
                 activity={`equations:${selectedQuestion.id}`}
                 mode={tileWidget.mode || tileWidget.layout}
                 variables={tileWidget.variables || tileWidget.settings?.variables || ['x', 'y']}
+                tileScoring={selectedQuestion.tileScoring}
                 preserveTilesOnSessionStart={Boolean(tileWidget.preserveTilesOnSessionStart)}
                 tiles={tiles}
                 onTilesChange={updateTiles}

@@ -7,6 +7,7 @@ const router = express.Router();
 const isSessionApp = (slug) => slug === 'geogebra-collab' || slug === 'vision-collab' || Boolean(getAppBySlug(slug));
 
 router.get('/api/session-logs/active/:app', (req, res) => {
+  res.set('Cache-Control', 'no-store');
   if (!isSessionApp(req.params.app)) return res.status(404).json({ error: 'Unknown app.' });
   const sessionId = getActiveSessionForApp(req.params.app);
   const session = sessionId ? getActiveSession(sessionId) : null;

@@ -55,13 +55,17 @@ export default function OrderingBoard({
   orderings = {},
   onChange,
   activity = '',
-  disabled = false
+  disabled = false,
+  feedbackEnabled: suppliedFeedbackEnabled
 }) {
   const session = useSessionInputLogger();
   const [draggedItem, setDraggedItem] = useState(null);
   const [dragPoint, setDragPoint] = useState({ x: 0, y: 0 });
   const [hoverItem, setHoverItem] = useState(null);
   const canEdit = (session?.canEdit ?? true) && !disabled;
+  const feedbackEnabled = suppliedFeedbackEnabled === undefined
+    ? Boolean(session?.feedbackEnabled)
+    : Boolean(suppliedFeedbackEnabled);
   const rowItems = useMemo(() => {
     const definitions = Array.isArray(rows)
       ? rows
@@ -153,20 +157,37 @@ export default function OrderingBoard({
     {rowItems.map((row, index) => {
       const order = getRowOrder(row, orderings);
       const itemsById = new Map(row.items.map((item) => [item.id, item]));
+      const getPositionFeedback = (itemId, position) => {
+        const item = itemsById.get(itemId);
+        if (!feedbackEnabled || !item || item.correctOrder === undefined || item.correctOrder === null
+          || item.correctOrder === '' || !Number.isFinite(Number(item.correctOrder))) return null;
+        const isCorrect = Number(item.correctOrder) === position + 1;
+        return (
+          <strong
+            className={`ordering-board__feedback${isCorrect ? ' is-correct' : ' is-incorrect'}`}
+            aria-label={isCorrect ? 'Correct position' : 'Incorrect position'}
+          >
+            {isCorrect ? '\u2713' : '\u2717'}
+          </strong>
+        );
+      };
       return <section className="ordering-board__row" key={row.id} aria-label={row.title || `Row ${index + 1}`} data-ordering-row-id={row.id}>
         {row.title ? <h2 className="ordering-board__row-title">{row.title}</h2> : null}
         <ol className="ordering-board__items">
           {order.length > 0 ? <li className={`ordering-board__start-drop${hoverItem?.rowId === row.id && hoverItem.itemId === order[0] && !hoverItem.isAfter ? ' is-hovering' : ''}`} role="presentation">
-            <span aria-hidden="true" data-ordering-before={order[0]} data-ordering-row-id={row.id} />
+            <span aria-hidden="true" data-ordering-before={order[0]} data-ordering-row-id={row.id}>{getPositionFeedback(order[0], 0)}</span>
           </li> : null}
           {order.map((itemId, itemIndex) => {
             const item = itemsById.get(itemId);
             if (!item) return null;
             const isDragging = draggedItem?.rowId === row.id && draggedItem.itemId === itemId;
             const isHovering = hoverItem?.rowId === row.id && hoverItem.itemId === itemId;
+            const hasCorrectPosition = item.correctOrder !== undefined && item.correctOrder !== null
+              && item.correctOrder !== '' && Number.isFinite(Number(item.correctOrder));
+            const isInCorrectPosition = hasCorrectPosition && Number(item.correctOrder) === itemIndex + 1;
             return <React.Fragment key={itemId}>
               <li
-                className={`ordering-board__item${isDragging ? ' is-dragging' : ''}${isHovering ? hoverItem.isAfter ? ' is-hovering-after' : ' is-hovering-before' : ''}`}
+                className={`ordering-board__item${feedbackEnabled && hasCorrectPosition ? isInCorrectPosition ? ' is-feedback-correct' : ' is-feedback-incorrect' : ''}${isDragging ? ' is-dragging' : ''}${isHovering ? hoverItem.isAfter ? ' is-hovering-after' : ' is-hovering-before' : ''}`}
                 data-ordering-item
                 data-ordering-row-id={row.id}
                 data-ordering-item-id={itemId}
@@ -176,6 +197,7 @@ export default function OrderingBoard({
                   setDraggedItem({ rowId: row.id, itemId });
                   setDragPoint({ x: event.clientX, y: event.clientY });
                 }}>
+                {getPositionFeedback(itemId, itemIndex)}
                 <span className="ordering-board__content">{getItemContent(item)}</span>
               </li>
               {separator && itemIndex < order.length - 1 ? <li className="ordering-board__separator" role="presentation">

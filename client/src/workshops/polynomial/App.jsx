@@ -1230,6 +1230,7 @@ export default function App({ role = 'teacher' }) {
               <AlgebraTiles
                 activity={`polynomial:${selectedActivityId}:${selectedExpressionId}`}
                 mode={algebraTilesWidget?.mode || algebraTilesWidget?.layout || 'simplified'}
+                tileScoring={activeExpression?.tileScoring}
                 key={selectedExpressionId}
                 tiles={isStudent ? currentStudentTiles : algebraTilesByExpression[selectedExpressionId]}
                 onTilesChange={updateAlgebraTiles}

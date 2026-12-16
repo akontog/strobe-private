@@ -1,6 +1,6 @@
 {
   "chatEnabled": false,
   "scoreVisible": true,
-  "feedbackEnabled": false,
+  "feedbackEnabled": true,
   "answersVisible": true
 }
