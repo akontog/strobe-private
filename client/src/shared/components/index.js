@@ -21,7 +21,6 @@ export {
   createBuffonColumns,
   createGeometryColumns
 } from './services/GroupsAccordion';
-export { default as StudentsAccordion } from './services/StudentsAccordion';
 export { default as BlueNumberBox } from './primitives/BlueNumberBox';
 export { default as GridButton } from './primitives/GridButton';
 export { default as AlgebraTiles } from './resources/AlgebraTiles';

@@ -115,7 +115,7 @@
       },
       "tables": {
         "groupTitle": "Πίνακας ομάδων / Groups",
-        "groupColumn": "Ομάδα / Group",
+        "groupColumn": "Όνομα ομάδας / Group name",
         "placementBank": "Σημεία προς ταξινόμηση",
         "exerciseColumn": "Άσκηση",
         "equationTemplate": "Εξίσωση {number}",

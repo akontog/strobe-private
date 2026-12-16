@@ -92,6 +92,14 @@
   box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15) !important;
 }
 
+.grouping-dd-item.is-correct,
+.grouping-dd-item.is-correct:disabled {
+  border-color: #16a34a !important;
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.15) !important;
+}
+
 .grouping-dd-item.is-locked {
   opacity: 0.55;
   cursor: not-allowed;

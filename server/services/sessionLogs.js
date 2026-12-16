@@ -73,7 +73,7 @@ function readActivitySettings(app, activityId) {
 
 function getActivitySettings(app, activityId) {
   const saved = readActivitySettings(app, activityId);
-  return { chatEnabled: Boolean(saved.chatEnabled), scoreVisible: saved.scoreVisible !== false, feedbackEnabled: Boolean(saved.feedbackEnabled) };
+  return { chatEnabled: Boolean(saved.chatEnabled), scoreVisible: saved.scoreVisible !== false, feedbackEnabled: Boolean(saved.feedbackEnabled), answersVisible: saved.answersVisible !== false };
 }
 
 function setAppSetting(app, key, value, requestedActivityId) {
@@ -121,7 +121,8 @@ function createSession({ app, activity, activityId, teacherId }) {
     activityId: resolvedActivityId,
     chatEnabled: appSettings.chatEnabled,
     scoreVisible: appSettings.scoreVisible,
-    feedbackEnabled: appSettings.feedbackEnabled
+    feedbackEnabled: appSettings.feedbackEnabled,
+    answersVisible: appSettings.answersVisible
   };
   fs.writeFileSync(path.join(directory, 'session.json'), `${JSON.stringify(metadata, null, 2)}\n`);
   fs.writeFileSync(path.join(directory, 'state.jsonl'), '');

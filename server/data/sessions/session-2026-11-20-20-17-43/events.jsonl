@@ -1,3 +1,0 @@
-{"seq":1,"t":1795198664160,"activity":"(x+1)(x+2)","event":"student.joined","student":"pp","data":{}}
-{"seq":2,"t":1795198666784,"activity":"polynomial:2.6:algebra-tiles-multiply-x-plus-1-x-plus-2","event":"activity.tiles.changed","student":"pp","data":{"tiles":[{"id":"1795198666782-0.9178856272788994","type":"x","sign":1,"x":11,"y":19}]}}
-{"seq":3,"t":1795198668178,"activity":"polynomial:2.6:algebra-tiles-multiply-x-plus-1-x-plus-2","event":"activity.tiles.changed","student":"pp","data":{"tiles":[{"id":"1795198668176-0.030662703731882957","type":"x2","sign":1,"x":9,"y":20}]}}

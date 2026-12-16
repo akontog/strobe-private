@@ -9,50 +9,54 @@
       "config": {
         "settings": {},
         "data": {
-          "resultMode": "algebraTiles",
-          "tileScoring": {
-            "pointsPerRegion": 1,
-            "allOrNothing": true,
-            "unorderedGroups": [["top", "left"]],
-            "distinctGroups": [["top", "left"]],
-            "regions": {
-              "top": { "x": 1, "y": 1 },
-              "left": { "x": 1, "y": 1 },
-              "center": { "x2": 1, "xy": 2, "y2": 1 }
+          "scoreCorrect": 1,
+          "scoreIncorrect": 0,
+          "rows": [
+            {
+              "id": "sum-cube-proof",
+              "title": "Κύβος αθροίσματος",
+              "items": [
+                { "id": "sum-1", "content": "(a + b)³", "initialOrder": 3, "correctOrder": 1 },
+                { "id": "sum-2", "content": "(a + b)(a + b)²", "initialOrder": 1, "correctOrder": 2 },
+                { "id": "sum-3", "content": "(a + b)(a² + 2ab + b²)", "initialOrder": 5, "correctOrder": 3 },
+                { "id": "sum-4", "content": "a³ + 2a²b + ab² + a²b + 2ab² + b³", "initialOrder": 2, "correctOrder": 4 },
+                { "id": "sum-5", "content": "a³ + 3a²b + 3ab² + b³", "initialOrder": 4, "correctOrder": 5 }
+              ]
+            },
+            {
+              "id": "difference-cube-proof",
+              "title": "Κύβος διαφοράς",
+              "items": [
+                { "id": "difference-1", "content": "(a − b)³", "initialOrder": 2, "correctOrder": 1 },
+                { "id": "difference-2", "content": "(a − b)(a − b)²", "initialOrder": 5, "correctOrder": 2 },
+                { "id": "difference-3", "content": "(a − b)(a² − 2ab + b²)", "initialOrder": 1, "correctOrder": 3 },
+                { "id": "difference-4", "content": "a³ − 2a²b + ab² − a²b + 2ab² − b³", "initialOrder": 4, "correctOrder": 4 },
+                { "id": "difference-5", "content": "a³ − 3a²b + 3ab² − b³", "initialOrder": 3, "correctOrder": 5 }
+              ]
             }
-          }
+          ]
         }
       }
     },
     {
-      "id": "activity-2-resource-1",
-      "type": "algebra-tiles",
+      "id": "activity-3-resource-1",
+      "type": "ordering-board",
       "region": "center",
-      "config": {
-        "settings": {
-          "mode": "area",
-          "variables": ["a", "b"]
-        }
-      }
+      "config": { "settings": { "separator": "=" } }
     }
   ],
   "activity": {
     "id": "3",
     "theory": {
-      "title": "Το τετράγωνο αθροίσματος με εμβαδά",
-      "content": "Το τετράγωνο με πλευρά a + b έχει εμβαδόν (a + b)². Αν χωρίσουμε κάθε πλευρά σε τμήματα μήκους a και b, το τετράγωνο αποτελείται από ένα τετράγωνο εμβαδού a², δύο ορθογώνια εμβαδού ab και ένα τετράγωνο εμβαδού b². Άρα (a + b)² = a² + ab + ab + b² = a² + 2ab + b²."
+      "title": "Κύβος αθροίσματος και διαφοράς",
+      "content": "Με την επιμεριστική ιδιότητα και τις ταυτότητες του τετραγώνου αθροίσματος και διαφοράς, προκύπτουν: (a + b)³ = a³ + 3a²b + 3ab² + b³ και (a − b)³ = a³ − 3a²b + 3ab² − b³."
     },
-    "instructions": "Τοποθέτησε πλακίδια a και b στις δύο πλευρές και συμπλήρωσε το τετράγωνο πλευράς a + b. Σύγκρινε το συνολικό εμβαδόν με τα εμβαδά των τεσσάρων τμημάτων, ώστε να καταλήξεις στην ταυτότητα (a + b)² = a² + 2ab + b².",
-    "code": "2.",
-    "identityOptions": [
-      { "id": "sum-square", "label": "(a + b)² = a² + 2ab + b²", "expression": "(a + b)^2 = a^2 + 2ab + b^2" },
-      { "id": "difference-square", "label": "(a − b)² = a² − 2ab + b²", "expression": "(a - b)^2 = a^2 - 2ab + b^2" },
-      { "id": "sum-difference", "label": "(a + b)(a − b) = a² − b²", "expression": "(a + b)(a - b) = a^2 - b^2" }
-    ],
-    "title": "(a + b)² = a² + 2ab + b² με εμβαδά",
-    "objective": "Τοποθέτησε πλακίδια a και b στις δύο πλευρές και συμπλήρωσε το τετράγωνο πλευράς a + b. Σύγκρινε το συνολικό εμβαδόν με τα εμβαδά των τεσσάρων τμημάτων, ώστε να καταλήξεις στην ταυτότητα (a + b)² = a² + 2ab + b².",
-    "mode": "algebraTiles",
-    "resultMode": "algebraTiles",
-    "usesResources": ["activity-data-3", "activity-2-resource-1"]
+    "instructions": "Βάλε στη σωστή σειρά τα βήματα που αποδεικνύουν τις ταυτότητες του κύβου αθροίσματος και του κύβου διαφοράς.",
+    "code": "3.",
+    "title": "Κύβος αθροίσματος - διαφοράς (⇅)",
+    "objective": "Βάλε στη σωστή σειρά τα βήματα που αποδεικνύουν τις ταυτότητες του κύβου αθροίσματος και του κύβου διαφοράς.",
+    "mode": "ordering-board",
+    "resultMode": "identityOrdering",
+    "usesResources": ["activity-data-3", "activity-3-resource-1"]
   }
 }

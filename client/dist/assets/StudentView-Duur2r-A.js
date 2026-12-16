@@ -1,1 +1,0 @@
-import{j as t}from"./index-BoFc2f3z.js";import{A as r}from"./App-Bjk2ZRFQ.js";import"./DataAccordion-EG39PoJR.js";import"./ActivitiesAccordion-CgtxJG9K.js";import"./SharedInputRow-BgE2Tj1r.js";import"./algebraTileScoring-DHSbPGSh.js";function n(){return t.jsx(r,{role:"student"})}export{n as StudentView,n as default};

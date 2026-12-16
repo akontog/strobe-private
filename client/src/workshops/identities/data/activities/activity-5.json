@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "activity",
+  "language": "el",
+  "resources": [
+    {
+      "id": "activity-data-5",
+      "type": "activity-data",
+      "config": {
+        "settings": {},
+    "data": {
+          "scoreCorrect": 1,
+          "scoreIncorrect": 0,
+          "rows": [
+            {
+              "id": "near-100-row-1",
+              "title": "Σειρά 1",
+              "items": [
+                { "id": "row1-square-99", "content": "99²", "initialOrder": 3, "correctOrder": 1 },
+                { "id": "row1-product-102-98", "content": "102 ⋅ 98", "initialOrder": 1, "correctOrder": 2 },
+                { "id": "row1-product-101-99", "content": "101 ⋅ 99", "initialOrder": 5, "correctOrder": 3 },
+                { "id": "row1-square-101-minus-200", "content": "101² − 200", "initialOrder": 2, "correctOrder": 4 },
+                { "id": "row1-square-98-plus-400", "content": "98² + 400", "initialOrder": 4, "correctOrder": 5 }
+              ]
+            },
+            {
+              "id": "near-100-row-2",
+              "title": "Σειρά 2",
+              "items": [
+                { "id": "row2-square-49", "content": "49²", "initialOrder": 4, "correctOrder": 1 },
+                { "id": "row2-product-52-48", "content": "52 ⋅ 48", "initialOrder": 1, "correctOrder": 2 },
+                { "id": "row2-square-50-minus-3", "content": "50² − 3", "initialOrder": 6, "correctOrder": 3 },
+                { "id": "row2-product-51-49", "content": "51 ⋅ 49", "initialOrder": 2, "correctOrder": 4 },
+                { "id": "row2-square-51-minus-100", "content": "51² − 100", "initialOrder": 7, "correctOrder": 5 },
+                { "id": "row2-square-48-plus-200", "content": "48² + 200", "initialOrder": 3, "correctOrder": 7 },
+                { "id": "row2-product-53-47-plus-11", "content": "53 ⋅ 47 + 11", "initialOrder": 5, "correctOrder": 6 }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "activity-5-ordering-board",
+      "type": "ordering-board",
+      "region": "center",
+      "config": { "settings": { "separator": "<" } }
+    }
+  ],
+  "activity": {
+    "id": "5",
+    "code": "5.",
+    "title": "Εφαρμογή ταυτοτήτων σε αριθμητικές παραστάσεις (⇅)",
+    "objective": "Χρησιμοποίησε τις ταυτότητες για να συγκρίνεις τις τιμές αριθμητικών παραστάσεων και να τις βάλεις σε αύξουσα σειρά.",
+    "instructions": "Βάλε τις παραστάσεις κάθε σειράς σε αύξουσα σειρά. Υποδείξεις: 1. Γράψε τους αριθμούς γύρω από το 100 ή το 50. 2. Χρησιμοποίησε τα τετράγωνα αθροίσματος και διαφοράς και το γινόμενο αθροίσματος επί διαφορά. 3. Σύγκρινε πόσο απέχει κάθε αποτέλεσμα από το 100² ή το 50².",
+    "mode": "ordering-board",
+    "resultMode": "identityOrdering",
+    "usesResources": ["activity-data-5", "activity-5-ordering-board"]
+  }
+}

@@ -26,6 +26,7 @@ export default function PlacementBoard({
 }) {
   const sessionLogging = useSessionInputLogger();
   const canEdit = sessionLogging?.canEdit ?? true;
+  const feedbackIsEnabled = sessionLogging ? Boolean(sessionLogging.feedbackEnabled) : true;
   const interactionDisabled = disabled || !canEdit;
   const [draggingItemId, setDraggingItemId] = useState(null);
   const [selectedItemId, setSelectedItemId] = useState(null);
@@ -173,14 +174,25 @@ export default function PlacementBoard({
   const renderItem = (item) => {
     const isDragging = draggingItemId === item.id;
     const isSelected = selectedItemId === item.id;
-    const isInvalid = invalidSet.has(item.id);
+    const assignedGroupId = getPlacement(placements, item.id, groupIds);
+    const hasAssignment = Boolean(assignedGroupId);
+    const isKnownIncorrect = invalidSet.has(item.id);
+    const hasCorrectGroup = Boolean(item.correctGroupId);
+    const hasFeedbackResult = feedbackIsEnabled
+      && hasAssignment
+      && (hasCorrectGroup || isKnownIncorrect);
+    const isCorrect = hasFeedbackResult
+      && (hasCorrectGroup
+        ? assignedGroupId === item.correctGroupId
+        : !isKnownIncorrect);
+    const isInvalid = hasFeedbackResult && !isCorrect;
     const isItemDisabled = disabledSet.has(item.id);
 
     return (
       <button
         key={item.id}
         type="button"
-        className={`grouping-dd-item${isSelected ? ' is-selected' : ''}${isDragging ? ' is-dragging' : ''}${isInvalid ? ' is-invalid' : ''}${isItemDisabled ? ' is-locked' : ''}`}
+        className={['grouping-dd-item', isSelected && 'is-selected', isDragging && 'is-dragging', isInvalid && 'is-invalid', isCorrect && 'is-correct', isItemDisabled && 'is-locked'].filter(Boolean).join(' ')}
         onPointerDown={(event) => handleItemPointerDown(event, item.id)}
         onClick={() => handleItemClick(item.id)}
         disabled={interactionDisabled || isItemDisabled}

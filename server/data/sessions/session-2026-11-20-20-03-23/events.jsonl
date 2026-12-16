@@ -1,5 +1,0 @@
-{"seq":1,"t":1795197804209,"activity":"2.1 Αριθμός Όρων (🧩)","event":"student.joined","student":"pp","data":{}}
-{"seq":2,"t":1795197818184,"activity":"polynomial:2.1:classification","event":"grouping.item.moved","student":"pp","data":{"itemId":"poly-trinomial-3","from":"__bank__","to":"binomial"}}
-{"seq":3,"t":1795197830652,"activity":"polynomial:2.1:classification","event":"grouping.item.moved","student":"pp","data":{"itemId":"poly-trinomial-3","from":"binomial","to":"trinomial"}}
-{"seq":4,"t":1795197842998,"activity":"polynomial:2.1:classification","event":"grouping.item.moved","student":"pp","data":{"itemId":"poly-monomial-1","from":"__bank__","to":"monomial"}}
-{"seq":5,"t":1795197986212,"activity":"2.1 Αριθμός Όρων (🧩)","event":"student.joined","student":"pp","data":{}}

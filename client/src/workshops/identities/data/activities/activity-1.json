@@ -16,15 +16,27 @@
             { "id": "identity", "title": "Είναι ταυτότητα" },
             { "id": "not-identity", "title": "Δεν είναι ταυτότητα" }
           ],
+          "equationSets": [
+            { "id": "set-1", "label": "Σειρά 1", "itemIds": ["eq-10", "eq-1", "eq-11", "eq-3", "eq-12", "eq-5", "eq-9", "eq-6"] },
+            { "id": "set-2", "label": "Σειρά 2", "itemIds": ["eq-13", "eq-8", "eq-4", "eq-15", "eq-14", "eq-2", "eq-7", "eq-16"] }
+          ],
           "items": [
+            { "id": "eq-10", "content": "x² − 9 = (x − 3)²", "correctGroupId": "not-identity" },
+            { "id": "eq-13", "content": "3p(p + 2) = 3p² + 6p", "correctGroupId": "identity" },
             { "id": "eq-1", "content": "x + 3 = 3 + x", "correctGroupId": "identity" },
-            { "id": "eq-2", "content": "2(x + 4) = 2x + 8", "correctGroupId": "identity" },
-            { "id": "eq-3", "content": "x² + 1 = (x + 1)²", "correctGroupId": "not-identity" },
+            { "id": "eq-8", "content": "a + b = 10", "correctGroupId": "not-identity" },
+            { "id": "eq-11", "content": "(m + 4)(m − 4) = m² − 16", "correctGroupId": "identity" },
             { "id": "eq-4", "content": "3x = 12", "correctGroupId": "not-identity" },
+            { "id": "eq-3", "content": "x² + 1 = (x + 1)²", "correctGroupId": "not-identity" },
+            { "id": "eq-15", "content": "(t − 1)² = t² − 2t + 1", "correctGroupId": "identity" },
+            { "id": "eq-12", "content": "2x + 6 = 2(x + 2)", "correctGroupId": "not-identity" },
+            { "id": "eq-14", "content": "(a + b)² = a² + b²", "correctGroupId": "not-identity" },
             { "id": "eq-5", "content": "x(x − 2) = x² − 2x", "correctGroupId": "identity" },
-            { "id": "eq-6", "content": "2(a + b) = 2a + b", "correctGroupId": "not-identity" },
+            { "id": "eq-2", "content": "2(x + 4) = 2x + 8", "correctGroupId": "identity" },
+            { "id": "eq-9", "content": "5(a − 2) = 5a − 10", "correctGroupId": "identity" },
             { "id": "eq-7", "content": "(y − 5)² = y² − 10y + 25", "correctGroupId": "identity" },
-            { "id": "eq-8", "content": "a + b = 10", "correctGroupId": "not-identity" }
+            { "id": "eq-6", "content": "2(a + b) = 2a + b", "correctGroupId": "not-identity" },
+            { "id": "eq-16", "content": "4(y − 3) = 4y − 3", "correctGroupId": "not-identity" }
           ]
         }
       }
@@ -44,7 +56,7 @@
     },
     "instructions": "Ταξινόμησε τις ισότητες με βάση το αν αληθεύουν για όλες τις τιμές των μεταβλητών τους.",
     "code": "1.",
-    "title": "Είναι ή δεν είναι ταυτότητα;",
+    "title": "Είναι ή δεν είναι ταυτότητα; (🧩)",
     "objective": "Ταξινόμησε τις ισότητες με βάση το αν αληθεύουν για όλες τις τιμές των μεταβλητών τους.",
     "mode": "placement-board",
     "resultMode": "identityClassification",

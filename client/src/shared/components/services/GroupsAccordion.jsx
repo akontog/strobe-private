@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Accordion } from '../layouts/Accordion';
 import { useSessionInputLogger } from '../activities/SessionLogContext';
-import './StudentsAccordion.css';
+import './GroupsAccordion.css';
 
 const defaultGetRowKey = (participant, index) => participant.id || participant.sessionId || participant.username || participant.name || index;
 const defaultGetDisplayName = (participant, fallbackName) => participant.username || participant.name || participant.displayName || fallbackName;
@@ -20,6 +20,23 @@ const hasTableConfiguration = ({ title, columns, headerGroups, emptyMessage, nam
   || Boolean(nameFallback)
   || participants !== undefined
 );
+
+const isResponsePresent = (value) => {
+  if (value === null || value === undefined || value === false) return false;
+  if (typeof value === 'string') {
+    const normalized = value.trim();
+    return !['', '-', '—', '–', '?'].includes(normalized);
+  }
+  if (typeof value === 'number') return true;
+  if (Array.isArray(value)) return value.some(isResponsePresent);
+  if (React.isValidElement(value)) {
+    if (typeof value.props.formula === 'string') {
+      return value.props.formula.replace(/\\[(),\s]/g, '').trim() !== '';
+    }
+    return isResponsePresent(value.props.children);
+  }
+  return Boolean(value);
+};
 
 export default function GroupsAccordion({
   title = '',
@@ -197,10 +214,36 @@ export default function GroupsAccordion({
     }
   }
 
+  async function updateAnswers(event) {
+    setSettingsSaving(true);
+    try {
+      await sessionLogging?.updateAnswersVisible?.(event.currentTarget.checked);
+    } finally {
+      setSettingsSaving(false);
+    }
+  }
+
   return (
     <Accordion title={resolvedTitle} icon={resolvedIcon} open={open}>
-      <div className="students-accordion__content">
-        <table className={`students-accordion__table ${tableClassName}`.trim()}>
+      <div className="groups-accordion__content">
+        {isTeacher ? (
+          <fieldset className="groups-accordion__visibility">
+            <legend>{t('visibility', { ns: 'common' })}</legend>
+            <label>
+              <input type="checkbox" checked={sessionLogging?.scoreVisible !== false} disabled={settingsSaving} onChange={updateScore} />
+              <span>{t('showScoreToStudents', { ns: 'common' })}</span>
+            </label>
+            <label>
+              <input type="checkbox" checked={Boolean(sessionLogging?.feedbackEnabled)} disabled={settingsSaving} onChange={updateFeedback} />
+              <span>{t('enableFeedback', { ns: 'common' })}</span>
+            </label>
+            <label>
+              <input type="checkbox" checked={sessionLogging?.answersVisible !== false} disabled={settingsSaving} onChange={updateAnswers} />
+              <span>{t('showAnswers', { ns: 'common' })}</span>
+            </label>
+          </fieldset>
+        ) : null}
+        <table className={`groups-accordion__table ${tableClassName}`.trim()}>
           <thead>
             {safeHeaderGroups.length > 0 && (
               <tr>
@@ -227,20 +270,8 @@ export default function GroupsAccordion({
             <tr>
               <th>
                 <div style={{ display: 'grid', justifyItems: 'start', gap: '0.35rem' }}>
-                  <span>{nameColumnLabel || t('student')}</span>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.35rem 0.7rem' }}>
-                    {isTeacher ? (
-                      <>
-                        <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.72rem', fontWeight: 600, whiteSpace: 'normal' }}>
-                          <input type="checkbox" checked={sessionLogging?.scoreVisible !== false} disabled={settingsSaving} onChange={updateScore} />
-                          <span>{t('showScoreToStudents', { ns: 'common' })}</span>
-                        </label>
-                        <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.72rem', fontWeight: 600, whiteSpace: 'normal' }}>
-                          <input type="checkbox" checked={Boolean(sessionLogging?.feedbackEnabled)} disabled={settingsSaving} onChange={updateFeedback} />
-                          <span>{t('enableFeedback', { ns: 'common' })}</span>
-                        </label>
-                      </>
-                    ) : null}
+                  <span>{nameColumnLabel || t('groupName', { ns: 'common' })}</span>
+                  <div className="groups-accordion__name-header-control">
                     {nameHeaderControl}
                   </div>
                 </div>
@@ -278,17 +309,36 @@ export default function GroupsAccordion({
                     ></span>
                     {displayName}
                   </td>
-                  {extraColumns.map((column, columnIndex) => (
-                    <td
-                      key={column.key || column.label || columnIndex}
-                      className={column.className || ''}
-                      style={column.style}
-                    >
-                      {typeof column.render === 'function'
-                        ? column.render(participant, index)
-                        : participant?.[column.field] ?? '-'}
-                    </td>
-                  ))}
+                  {extraColumns.map((column, columnIndex) => {
+                    const cellValue = typeof column.render === 'function'
+                      ? column.render(participant, index)
+                      : participant?.[column.field] ?? '-';
+                    const isScoreColumn = /score|grade/i.test(String(column.key || ''));
+                    const hideAnswer = sessionLogging?.answersVisible === false
+                      && column.isAnswer !== false
+                      && !isScoreColumn;
+                    const answered = typeof column.hasResponse === 'function'
+                      ? Boolean(column.hasResponse(participant, index, cellValue))
+                      : isResponsePresent(cellValue);
+
+                    return (
+                      <td
+                        key={column.key || column.label || columnIndex}
+                        className={column.className || ''}
+                        style={column.style}
+                      >
+                        {hideAnswer ? (
+                          <span
+                            className={answered ? 'groups-accordion__answered' : 'groups-accordion__unanswered'}
+                            title={answered ? t('answered', { ns: 'common' }) : ''}
+                            aria-label={answered ? t('answered', { ns: 'common' }) : t('notAnswered', { ns: 'common' })}
+                          >
+                            {answered ? '✓' : '—'}
+                          </span>
+                        ) : cellValue}
+                      </td>
+                    );
+                  })}
                 </tr>
               );
             })}

@@ -1,3 +1,0 @@
-{"seq":1,"t":1795198605458,"activity":"(3x^2 + 5xy - 2y^2) + (4x^2 - 3xy + y^2)","event":"student.joined","student":"pp","data":{}}
-{"seq":2,"t":1795198610989,"activity":"polynomial:2.5:poly-group-1","event":"grouping.item.moved","student":"pp","data":{"itemId":"l1","from":"__bank__","to":"g-x2"}}
-{"seq":3,"t":1795198614093,"activity":"polynomial:2.5:poly-group-1","event":"grouping.item.moved","student":"pp","data":{"itemId":"r1","from":"__bank__","to":"g-x2"}}

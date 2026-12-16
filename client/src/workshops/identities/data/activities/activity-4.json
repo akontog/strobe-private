@@ -9,54 +9,290 @@
       "config": {
         "settings": {},
         "data": {
-          "scoreCorrect": 1,
-          "scoreIncorrect": 0,
-          "rows": [
+          "exerciseOptions": [
             {
-              "id": "sum-cube-proof",
-              "title": "Κύβος αθροίσματος",
-              "items": [
-                { "id": "sum-1", "content": "(a + b)³", "initialOrder": 3, "correctOrder": 1 },
-                { "id": "sum-2", "content": "= (a + b)(a + b)²", "initialOrder": 1, "correctOrder": 2 },
-                { "id": "sum-3", "content": "= (a + b)(a² + 2ab + b²)", "initialOrder": 5, "correctOrder": 3 },
-                { "id": "sum-4", "content": "= a³ + 2a²b + ab² + a²b + 2ab² + b³", "initialOrder": 2, "correctOrder": 4 },
-                { "id": "sum-5", "content": "= a³ + 3a²b + 3ab² + b³", "initialOrder": 4, "correctOrder": 5 }
-              ]
+              "id": "sum-square-general",
+              "label": "(α + β)²",
+              "expression": "(\\alpha + \\beta)^2",
+              "scoreCorrect": 1,
+              "scoreIncorrect": 0,
+              "inputFields": [
+                { "id": "alpha2", "label": "Συντελεστής του α²", "ariaLabel": "Συντελεστής του άλφα στο τετράγωνο" },
+                { "id": "alphabeta", "label": "Συντελεστής του αβ", "ariaLabel": "Συντελεστής του άλφα βήτα" },
+                { "id": "beta2", "label": "Συντελεστής του β²", "ariaLabel": "Συντελεστής του βήτα στο τετράγωνο" }
+              ],
+              "previewTerms": [
+                { "fieldId": "alpha2", "variable": "\\alpha", "exponent": 2 },
+                { "fieldId": "alphabeta", "variable": "\\alpha\\beta" },
+                { "fieldId": "beta2", "variable": "\\beta", "exponent": 2 }
+              ],
+              "correctAnswers": { "alpha2": "1", "alphabeta": "2", "beta2": "1" }
             },
             {
-              "id": "difference-cube-proof",
-              "title": "Κύβος διαφοράς",
-              "items": [
-                { "id": "difference-1", "content": "(a − b)³", "initialOrder": 2, "correctOrder": 1 },
-                { "id": "difference-2", "content": "= (a − b)(a − b)²", "initialOrder": 5, "correctOrder": 2 },
-                { "id": "difference-3", "content": "= (a − b)(a² − 2ab + b²)", "initialOrder": 1, "correctOrder": 3 },
-                { "id": "difference-4", "content": "= a³ − 2a²b + ab² − a²b + 2ab² − b³", "initialOrder": 4, "correctOrder": 4 },
-                { "id": "difference-5", "content": "= a³ − 3a²b + 3ab² − b³", "initialOrder": 3, "correctOrder": 5 }
-              ]
+              "id": "x-plus-2-square",
+              "label": "(x + 2)²",
+              "expression": "(x + 2)^2",
+              "scoreCorrect": 1,
+              "scoreIncorrect": 0,
+              "inputFields": [
+                { "id": "square", "label": "Συντελεστής του x²", "ariaLabel": "Συντελεστής του x στο τετράγωνο" },
+                { "id": "linear", "label": "Συντελεστής του x", "ariaLabel": "Συντελεστής του x" },
+                { "id": "constant", "label": "Σταθερός όρος", "ariaLabel": "Σταθερός όρος" }
+              ],
+              "previewTerms": [
+                { "fieldId": "square", "variable": "x", "exponent": 2 },
+                { "fieldId": "linear", "variable": "x", "exponent": 1 },
+                { "fieldId": "constant" }
+              ],
+              "correctAnswers": { "square": "1", "linear": "4", "constant": "4" }
+            },
+            {
+              "id": "two-x-plus-3-square",
+              "label": "(2x + 3)²",
+              "expression": "(2x + 3)^2",
+              "scoreCorrect": 1,
+              "scoreIncorrect": 0,
+              "inputFields": [
+                { "id": "square", "label": "Συντελεστής του x²", "ariaLabel": "Συντελεστής του x στο τετράγωνο" },
+                { "id": "linear", "label": "Συντελεστής του x", "ariaLabel": "Συντελεστής του x" },
+                { "id": "constant", "label": "Σταθερός όρος", "ariaLabel": "Σταθερός όρος" }
+              ],
+              "previewTerms": [
+                { "fieldId": "square", "variable": "x", "exponent": 2 },
+                { "fieldId": "linear", "variable": "x", "exponent": 1 },
+                { "fieldId": "constant" }
+              ],
+              "correctAnswers": { "square": "4", "linear": "12", "constant": "9" }
+            },
+            {
+              "id": "difference-square-general",
+              "label": "(α − β)²",
+              "expression": "(\\alpha - \\beta)^2",
+              "scoreCorrect": 1,
+              "scoreIncorrect": 0,
+              "inputFields": [
+                { "id": "alpha2", "label": "Συντελεστής του α²", "ariaLabel": "Συντελεστής του άλφα στο τετράγωνο" },
+                { "id": "alphabeta", "label": "Συντελεστής του αβ", "ariaLabel": "Συντελεστής του άλφα βήτα" },
+                { "id": "beta2", "label": "Συντελεστής του β²", "ariaLabel": "Συντελεστής του βήτα στο τετράγωνο" }
+              ],
+              "previewTerms": [
+                { "fieldId": "alpha2", "variable": "\\alpha", "exponent": 2 },
+                { "fieldId": "alphabeta", "variable": "\\alpha\\beta" },
+                { "fieldId": "beta2", "variable": "\\beta", "exponent": 2 }
+              ],
+              "correctAnswers": { "alpha2": "1", "alphabeta": "-2", "beta2": "1" }
+            },
+            {
+              "id": "x-minus-5-square",
+              "label": "(x − 5)²",
+              "expression": "(x - 5)^2",
+              "scoreCorrect": 1,
+              "scoreIncorrect": 0,
+              "inputFields": [
+                { "id": "square", "label": "Συντελεστής του x²", "ariaLabel": "Συντελεστής του x στο τετράγωνο" },
+                { "id": "linear", "label": "Συντελεστής του x", "ariaLabel": "Συντελεστής του x" },
+                { "id": "constant", "label": "Σταθερός όρος", "ariaLabel": "Σταθερός όρος" }
+              ],
+              "previewTerms": [
+                { "fieldId": "square", "variable": "x", "exponent": 2 },
+                { "fieldId": "linear", "variable": "x", "exponent": 1 },
+                { "fieldId": "constant" }
+              ],
+              "correctAnswers": { "square": "1", "linear": "-10", "constant": "25" }
+            },
+            {
+              "id": "three-omega-minus-1-square",
+              "label": "(3ω − 1)²",
+              "expression": "(3\\omega - 1)^2",
+              "scoreCorrect": 1,
+              "scoreIncorrect": 0,
+              "inputFields": [
+                { "id": "square", "label": "Συντελεστής του ω²", "ariaLabel": "Συντελεστής του ω στο τετράγωνο" },
+                { "id": "linear", "label": "Συντελεστής του ω", "ariaLabel": "Συντελεστής του ω" },
+                { "id": "constant", "label": "Σταθερός όρος", "ariaLabel": "Σταθερός όρος" }
+              ],
+              "previewTerms": [
+                { "fieldId": "square", "variable": "\\omega", "exponent": 2 },
+                { "fieldId": "linear", "variable": "\\omega", "exponent": 1 },
+                { "fieldId": "constant" }
+              ],
+              "correctAnswers": { "square": "9", "linear": "-6", "constant": "1" }
+            },
+            {
+              "id": "sum-difference-product-general",
+              "label": "(α + β)(α − β)",
+              "expression": "(\\alpha + \\beta)(\\alpha - \\beta)",
+              "scoreCorrect": 1,
+              "scoreIncorrect": 0,
+              "inputFields": [
+                { "id": "alpha2", "label": "Συντελεστής του α²", "ariaLabel": "Συντελεστής του άλφα στο τετράγωνο" },
+                { "id": "beta2", "label": "Συντελεστής του β²", "ariaLabel": "Συντελεστής του βήτα στο τετράγωνο" }
+              ],
+              "previewTerms": [
+                { "fieldId": "alpha2", "variable": "\\alpha", "exponent": 2 },
+                { "fieldId": "beta2", "variable": "\\beta", "exponent": 2 }
+              ],
+              "correctAnswers": { "alpha2": "1", "beta2": "-1" }
+            },
+            {
+              "id": "x-plus-3-times-x-minus-3",
+              "label": "(x + 3)(x − 3)",
+              "expression": "(x + 3)(x - 3)",
+              "scoreCorrect": 1,
+              "scoreIncorrect": 0,
+              "inputFields": [
+                { "id": "square", "label": "Συντελεστής του x²", "ariaLabel": "Συντελεστής του x στο τετράγωνο" },
+                { "id": "constant", "label": "Σταθερός όρος", "ariaLabel": "Σταθερός όρος" }
+              ],
+              "previewTerms": [
+                { "fieldId": "square", "variable": "x", "exponent": 2 },
+                { "fieldId": "constant" }
+              ],
+              "correctAnswers": { "square": "1", "constant": "-9" }
+            },
+            {
+              "id": "two-x-plus-1-times-two-x-minus-1",
+              "label": "(2x + 1)(2x − 1)",
+              "expression": "(2x + 1)(2x - 1)",
+              "scoreCorrect": 1,
+              "scoreIncorrect": 0,
+              "inputFields": [
+                { "id": "square", "label": "Συντελεστής του x²", "ariaLabel": "Συντελεστής του x στο τετράγωνο" },
+                { "id": "constant", "label": "Σταθερός όρος", "ariaLabel": "Σταθερός όρος" }
+              ],
+              "previewTerms": [
+                { "fieldId": "square", "variable": "x", "exponent": 2 },
+                { "fieldId": "constant" }
+              ],
+              "correctAnswers": { "square": "4", "constant": "-1" }
+            },
+            {
+              "id": "sum-cube-general",
+              "label": "(α + β)³",
+              "expression": "(\\alpha + \\beta)^3",
+              "scoreCorrect": 1,
+              "scoreIncorrect": 0,
+              "inputFields": [
+                { "id": "a3", "label": "Συντελεστής του α³", "ariaLabel": "Συντελεστής του άλφα στον κύβο" },
+                { "id": "a2b", "label": "Συντελεστής του α²β", "ariaLabel": "Συντελεστής του άλφα στο τετράγωνο επί βήτα" },
+                { "id": "ab2", "label": "Συντελεστής του αβ²", "ariaLabel": "Συντελεστής του άλφα επί βήτα στο τετράγωνο" },
+                { "id": "b3", "label": "Συντελεστής του β³", "ariaLabel": "Συντελεστής του βήτα στον κύβο" }
+              ],
+              "previewTerms": [
+                { "fieldId": "a3", "variable": "\\alpha", "exponent": 3 },
+                { "fieldId": "a2b", "variable": "\\alpha^{2}\\beta" },
+                { "fieldId": "ab2", "variable": "\\alpha\\beta^{2}" },
+                { "fieldId": "b3", "variable": "\\beta", "exponent": 3 }
+              ],
+              "correctAnswers": { "a3": "1", "a2b": "3", "ab2": "3", "b3": "1" }
+            },
+            {
+              "id": "x-plus-2-cube",
+              "label": "(x + 2)³",
+              "expression": "(x + 2)^3",
+              "scoreCorrect": 1,
+              "scoreIncorrect": 0,
+              "inputFields": [
+                { "id": "x3", "label": "Συντελεστής του x³", "ariaLabel": "Συντελεστής του x στον κύβο" },
+                { "id": "x2", "label": "Συντελεστής του x²", "ariaLabel": "Συντελεστής του x στο τετράγωνο" },
+                { "id": "x", "label": "Συντελεστής του x", "ariaLabel": "Συντελεστής του x" },
+                { "id": "constant", "label": "Σταθερός όρος", "ariaLabel": "Σταθερός όρος" }
+              ],
+              "previewTerms": [
+                { "fieldId": "x3", "variable": "x", "exponent": 3 },
+                { "fieldId": "x2", "variable": "x", "exponent": 2 },
+                { "fieldId": "x", "variable": "x", "exponent": 1 },
+                { "fieldId": "constant" }
+              ],
+              "correctAnswers": { "x3": "1", "x2": "6", "x": "12", "constant": "8" }
+            },
+            {
+              "id": "difference-cube-general",
+              "label": "(α − β)³",
+              "expression": "(\\alpha - \\beta)^3",
+              "scoreCorrect": 1,
+              "scoreIncorrect": 0,
+              "inputFields": [
+                { "id": "a3", "label": "Συντελεστής του α³", "ariaLabel": "Συντελεστής του άλφα στον κύβο" },
+                { "id": "a2b", "label": "Συντελεστής του α²β", "ariaLabel": "Συντελεστής του άλφα στο τετράγωνο επί βήτα" },
+                { "id": "ab2", "label": "Συντελεστής του αβ²", "ariaLabel": "Συντελεστής του άλφα επί βήτα στο τετράγωνο" },
+                { "id": "b3", "label": "Συντελεστής του β³", "ariaLabel": "Συντελεστής του βήτα στον κύβο" }
+              ],
+              "previewTerms": [
+                { "fieldId": "a3", "variable": "\\alpha", "exponent": 3 },
+                { "fieldId": "a2b", "variable": "\\alpha^{2}\\beta" },
+                { "fieldId": "ab2", "variable": "\\alpha\\beta^{2}" },
+                { "fieldId": "b3", "variable": "\\beta", "exponent": 3 }
+              ],
+              "correctAnswers": { "a3": "1", "a2b": "-3", "ab2": "3", "b3": "-1" }
+            },
+            {
+              "id": "x-minus-2-cube",
+              "label": "(x − 2)³",
+              "expression": "(x - 2)^3",
+              "scoreCorrect": 1,
+              "scoreIncorrect": 0,
+              "inputFields": [
+                { "id": "x3", "label": "Συντελεστής του x³", "ariaLabel": "Συντελεστής του x στον κύβο" },
+                { "id": "x2", "label": "Συντελεστής του x²", "ariaLabel": "Συντελεστής του x στο τετράγωνο" },
+                { "id": "x", "label": "Συντελεστής του x", "ariaLabel": "Συντελεστής του x" },
+                { "id": "constant", "label": "Σταθερός όρος", "ariaLabel": "Σταθερός όρος" }
+              ],
+              "previewTerms": [
+                { "fieldId": "x3", "variable": "x", "exponent": 3 },
+                { "fieldId": "x2", "variable": "x", "exponent": 2 },
+                { "fieldId": "x", "variable": "x", "exponent": 1 },
+                { "fieldId": "constant" }
+              ],
+              "correctAnswers": { "x3": "1", "x2": "-6", "x": "12", "constant": "-8" }
             }
-          ]
+          ],
+          "scoreCorrect": 1,
+          "scoreIncorrect": 0,
+          "resultMode": "identityExpansion"
         }
       }
     },
     {
-      "id": "activity-3-resource-1",
-      "type": "ordering-board",
+      "id": "activity-4-entry-grid",
+      "type": "input-grid",
       "region": "center",
-      "config": { "settings": {} }
+      "config": {
+        "settings": {
+          "columns": 3,
+          "card": true
+        }
+      }
+    },
+    {
+      "id": "activity-4-equation",
+      "type": "equation",
+      "region": "left",
+      "config": {
+        "settings": {
+          "expression": "(x + 2)^2"
+        }
+      }
+    },
+    {
+      "id": "activity-4-preview",
+      "type": "math-preview",
+      "region": "bottom",
+      "config": {
+        "settings": {
+          "label": "Ανάπτυγμα",
+          "formula": "\\square x^2 + \\square x + \\square"
+        }
+      }
     }
   ],
   "activity": {
     "id": "4",
-    "theory": {
-      "title": "Κύβος αθροίσματος και διαφοράς",
-      "content": "Με την επιμεριστική ιδιότητα και τις ταυτότητες του τετραγώνου αθροίσματος και διαφοράς, προκύπτουν: (a + b)³ = a³ + 3a²b + 3ab² + b³ και (a − b)³ = a³ − 3a²b + 3ab² − b³."
-    },
-    "instructions": "Βάλε στη σωστή σειρά τα βήματα που αποδεικνύουν τις ταυτότητες του κύβου αθροίσματος και του κύβου διαφοράς.",
-    "code": "3.",
-    "title": "Κύβος αθροίσματος και διαφοράς",
-    "objective": "Βάλε στη σωστή σειρά τα βήματα που αποδεικνύουν τις ταυτότητες του κύβου αθροίσματος και του κύβου διαφοράς.",
-    "mode": "ordering-board",
-    "resultMode": "identityOrdering",
-    "usesResources": ["activity-data-4", "activity-3-resource-1"]
+    "code": "4.",
+    "title": "Βρείτε τα αναπτύγματα (▦)",
+    "objective": "Εφάρμοσε τις αξιοσημείωτες ταυτότητες για να αναπτύξεις τετράγωνα διωνύμων, διαφορά τετραγώνων και κύβους διωνύμων.",
+    "instructions": "Συμπλήρωσε τους συντελεστές του αναπτύγματος.",
+    "mode": "input-grid",
+    "usesResources": ["activity-data-4", "activity-4-entry-grid", "activity-4-equation", "activity-4-preview"]
   }
 }

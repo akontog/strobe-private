@@ -1408,7 +1408,7 @@ export default function App({ role = 'teacher' }) {
             ]}
             headerGroups={isResourceBoardActivity ? [] : getAnswerHeaderGroupsForExpression(activeExpression, labels)}
             emptyMessage={t('noStudents')}
-            tableClassName={isPolynomialTypeGroupingActivity ? 'students-accordion__table--wide' : ''}
+            tableClassName={isPolynomialTypeGroupingActivity ? 'groups-accordion__table--wide' : ''}
           />
 
         </>

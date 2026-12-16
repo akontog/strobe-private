@@ -1,7 +1,0 @@
-{"seq":1,"t":1795195817965,"activity":"3x^2y + 5xy^2 - 2x^2y + 4xy^2 - xy^2","event":"student.joined","student":"pp","data":{}}
-{"seq":2,"t":1795195820626,"activity":"polynomial:2.3:reduce-1","event":"grouping.item.moved","student":"pp","data":{"itemId":"r1-d","from":"__bank__","to":"x2y"}}
-{"seq":3,"t":1795195821427,"activity":"polynomial:2.3:reduce-1","event":"grouping.item.moved","student":"pp","data":{"itemId":"r1-c","from":"__bank__","to":"x2y"}}
-{"seq":4,"t":1795195822443,"activity":"polynomial:2.3:reduce-1","event":"grouping.item.moved","student":"pp","data":{"itemId":"r1-e","from":"__bank__","to":"x2y"}}
-{"seq":5,"t":1795195837560,"activity":"polynomial:2.3:reduce-1","event":"grouping.item.moved","student":"pp","data":{"itemId":"r1-e","from":"x2y","to":"xy2"}}
-{"seq":6,"t":1795195839575,"activity":"polynomial:2.3:reduce-1","event":"grouping.item.moved","student":"pp","data":{"itemId":"r1-d","from":"x2y","to":"xy2"}}
-{"seq":7,"t":1795195841548,"activity":"polynomial:2.3:reduce-1","event":"grouping.item.moved","student":"pp","data":{"itemId":"r1-b","from":"__bank__","to":"xy2"}}

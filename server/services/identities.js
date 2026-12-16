@@ -102,8 +102,10 @@ function initIdentities({ recordCommunication, getUpgradeClientInfo, getWebSocke
       if (type === 'teacher_lesson' && teachers.has(ws)) {
         const activityId = sanitizeString(message.lesson?.activityId, 64);
         const variantId = sanitizeString(message.lesson?.variantId, 64);
+        const equationSetId = sanitizeString(message.lesson?.equationSetId, 64);
+        const exerciseOptionId = sanitizeString(message.lesson?.exerciseOptionId, 64);
         if (!activityId) return;
-        lesson = { activityId, variantId };
+        lesson = { activityId, variantId, equationSetId, exerciseOptionId };
         emitState();
       }
     });

@@ -1,0 +1,100 @@
+.groups-accordion__content {
+  margin-top: 0.5rem;
+  overflow-x: auto;
+  background: #f8fafc;
+  border-radius: 1.2rem;
+}
+
+.groups-accordion__visibility {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1rem;
+  margin: 0 0 0.75rem;
+  padding: 0.55rem 0.8rem 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.8rem;
+  background: #ffffff;
+}
+
+.groups-accordion__visibility legend {
+  padding: 0 0.35rem;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.groups-accordion__visibility label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #1e293b;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.groups-accordion__visibility input {
+  accent-color: #2563eb;
+}
+
+.groups-accordion__answered {
+  color: #15803d;
+  font-weight: 800;
+}
+
+.groups-accordion__unanswered {
+  color: #94a3b8;
+}
+
+.groups-accordion__name-header-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.7rem;
+}
+
+.groups-accordion__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.groups-accordion__table--wide {
+  width: max-content;
+  min-width: 100%;
+}
+
+.groups-accordion__table th,
+.groups-accordion__table td {
+  color: #0f172a;
+}
+
+.groups-accordion__table .green-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+}
+
+.groups-accordion__table th {
+  padding: 0.7rem;
+  background: #e2e8f0;
+}
+
+.groups-accordion__table td {
+  padding: 0.6rem;
+  border-bottom: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
+@media (max-width: 760px) {
+  .groups-accordion__table th,
+  .groups-accordion__table td {
+    font-size: 0.8rem;
+    padding: 0.55rem 0.45rem;
+  }
+}

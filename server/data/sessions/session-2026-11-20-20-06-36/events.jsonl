@@ -1,4 +1,0 @@
-{"seq":1,"t":1795197998446,"activity":"3x^2y + 5xy^3 - 7x^4 + 2y^2","event":"student.joined","student":"pp","data":{}}
-{"seq":2,"t":1795198000658,"activity":"polynomial:2.2:poly-basic-1","event":"activity.input.changed","student":"pp","data":{"field":"degree-x","value":"5"}}
-{"seq":3,"t":1795198002059,"activity":"polynomial:2.2:poly-basic-1","event":"activity.input.changed","student":"pp","data":{"field":"degree-y","value":"3"}}
-{"seq":4,"t":1795198003229,"activity":"polynomial:2.2:poly-basic-1","event":"activity.input.changed","student":"pp","data":{"field":"total-degree","value":"2"}}
