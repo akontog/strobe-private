@@ -17,6 +17,7 @@ export function SessionLogProvider({
   const [scoreVisible, setScoreVisible] = useState(true);
   const [feedbackEnabled, setFeedbackEnabled] = useState(false);
   const [answersVisible, setAnswersVisible] = useState(true);
+  const [assignmentVisible, setAssignmentVisible] = useState(true);
   const [studentName, setStudentName] = useState(() => readIdentityName(''));
   const joinedSessionRef = useRef('');
   const previousAppRef = useRef(app);
@@ -86,6 +87,7 @@ export function SessionLogProvider({
           setScoreVisible(payload?.scoreVisible !== false);
           setFeedbackEnabled(Boolean(payload?.feedbackEnabled));
           setAnswersVisible(payload?.answersVisible !== false);
+          setAssignmentVisible(payload?.assignmentVisible !== false);
         }
       } catch {
         // Keep checking while the student page is open.
@@ -243,8 +245,25 @@ export function SessionLogProvider({
     }
   }, [activeActivityId, answersVisible, app, role]);
 
+  const updateAssignmentVisible = useCallback(async (visible) => {
+    if (!app || role !== 'teacher') return;
+    const previous = assignmentVisible;
+    setAssignmentVisible(Boolean(visible));
+    try {
+      const response = await fetch(`/api/session-logs/active/${encodeURIComponent(app)}/assignment/settings`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visible, activityId: activeActivityId || app })
+      });
+      if (!response.ok) throw new Error('Could not update assignment visibility.');
+      const payload = await response.json();
+      setAssignmentVisible(Boolean(payload.visible));
+    } catch (error) {
+      setAssignmentVisible(previous);
+      throw error;
+    }
+  }, [activeActivityId, app, assignmentVisible, role]);
+
   return (
-    <SessionLogContext.Provider value={{ logEvent, canEdit, app, role, activeSessionId, activeActivity, activeActivityId, completedSession, chatEnabled, scoreVisible, feedbackEnabled, answersVisible, endSession, updateActivity, updateChatEnabled, updateScoreVisible, updateFeedbackEnabled, updateAnswersVisible }}>
+    <SessionLogContext.Provider value={{ logEvent, canEdit, app, role, activeSessionId, activeActivity, activeActivityId, completedSession, chatEnabled, scoreVisible, feedbackEnabled, answersVisible, assignmentVisible, endSession, updateActivity, updateChatEnabled, updateScoreVisible, updateFeedbackEnabled, updateAnswersVisible, updateAssignmentVisible }}>
       {children}
     </SessionLogContext.Provider>
   );

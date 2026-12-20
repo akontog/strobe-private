@@ -95,8 +95,18 @@ function classifyNumberLineMark(mark) {
   return '';
 }
 
+function formatNumberLineMark(mark) {
+  if (!mark) return '–';
+  const formatValue = (value) => Number(Number(value).toFixed(2)).toLocaleString('el-GR');
+  if (mark.kind === 'point') return `${formatValue(mark.value)}°`;
+  if (mark.kind !== 'interval') return '–';
+  const left = mark.leftClosed ? '[' : '(';
+  const right = mark.rightClosed ? ']' : ')';
+  return `${left}${formatValue(mark.start)}°, ${formatValue(mark.end)}°${right}`;
+}
+
 function readRayAnswer(participant) {
-  const raw = participant.answers?.['1.1']?.cartesianRay;
+  const raw = participant.answers?.['geometry:1.1']?.cartesianRay ?? participant.answers?.['1.1']?.cartesianRay;
   if (!raw) return null;
   try {
     return JSON.parse(raw);
@@ -106,7 +116,7 @@ function readRayAnswer(participant) {
 }
 
 function readTrianglePoint(participant) {
-  const raw = participant.answers?.['1.4']?.cartesianPoint;
+  const raw = participant.answers?.['geometry:1.4']?.cartesianPoint ?? participant.answers?.['1.4']?.cartesianPoint;
   if (!raw) return null;
   try {
     return JSON.parse(raw);
@@ -262,14 +272,14 @@ export default function App({ role = 'student' }) {
           instructions={activity.code === '1.1'
             ? activity.objective
             : ['1.3', '1.4', '1.5'].includes(activity.code)
-              ? activity.code === '1.3'
+              ? activity.code === '1.4'
                 ? 'Με βάση το σταθερό τμήμα ΑΒ, κάνε κλικ για να τοποθετήσεις το Γ και να σχηματίσεις το τρίγωνο που αντιστοιχεί στην ανάθεσή σου.'
                 : activity.objective
               : undefined}
         />
         <SharedCommonZoneLayout leftPanel={isGeoGebraActivity ? null : (
           <aside className="lab-card lab-card--panel" style={{ flex: '0 1 320px', maxWidth: 320, width: '100%' }}>
-            {assignedAngle ? (
+            {assignedAngle && session?.assignmentVisible !== false ? (
               <EquationWidget expression={assignedAngle.expression} />
             ) : null}
             <WidgetRenderer widgets={(activity.widgets || []).map((widget) => ({ ...widget, position: widget.region }))} position="left" />
@@ -347,20 +357,29 @@ export default function App({ role = 'student' }) {
 
       {isTeacher && (
         <GroupsAccordion
+          showAssignmentVisibility={isCartesianPlaneActivity || isNumberLineActivity}
           participants={participants}
           emptyMessage="Δεν υπάρχουν ακόμη μαθητές στη συνεδρία."
           columns={((isCartesianPlaneActivity || isNumberLineActivity) ? [
             {
               key: 'assigned-angle',
+              hasResponse: (participant) => Boolean(session?.activeSessionId || participant.sessionId),
               label: 'Ανάθεση',
               render: (participant) => getAngleAssignment(session?.activeSessionId || participant.sessionId, participant.name, activity.id).label
             },
             {
               key: 'drawn-angle',
-              label: 'Γωνία που σχεδιάστηκε',
+              hasResponse: (participant) => isNumberLineActivity
+                ? Boolean(numberLineMarks.find((entry) => entry.name === participant.name))
+                : isRayAngleActivity
+                  ? Boolean(readRayAnswer(participant))
+                  : Boolean(readTrianglePoint(participant)),
+              label: isTriangleConstructionActivity ? 'Τρίγωνο που σχεδιάστηκε' : 'Γωνία που σχεδιάστηκε',
               render: (participant) => {
+                const numberLineMark = numberLineMarks.find((entry) => entry.name === participant.name);
+                if (isNumberLineActivity) return formatNumberLineMark(numberLineMark);
                 const kind = isNumberLineActivity
-                  ? classifyNumberLineMark(numberLineMarks.find((entry) => entry.name === participant.name))
+                  ? classifyNumberLineMark(numberLineMark)
                   : isRayAngleActivity
                     ? classifyAngle(readRayAnswer(participant))
                     : classifyTriangle(readTrianglePoint(participant));

@@ -2,5 +2,6 @@
   "chatEnabled": false,
   "scoreVisible": false,
   "feedbackEnabled": false,
-  "answersVisible": true
+  "answersVisible": false,
+  "assignmentVisible": true
 }

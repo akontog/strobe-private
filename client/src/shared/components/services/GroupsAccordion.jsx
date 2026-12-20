@@ -58,7 +58,8 @@ export default function GroupsAccordion({
   role = 'student',
   studentName = '',
   activity = '',
-  currentScore = 0
+  currentScore = 0,
+  showAssignmentVisibility = false
 }) {
   const { t } = useTranslation(['common', 'interface']);
   const sessionLogging = useSessionInputLogger();
@@ -180,7 +181,9 @@ export default function GroupsAccordion({
   if (!shouldRenderTable) return null;
 
   const rows = resolvedRows;
-  const extraColumns = resolvedColumns;
+  const extraColumns = resolvedColumns.filter((column) => (
+    sessionLogging?.scoreVisible !== false || !/score|grade/i.test(String(column.key || ''))
+  ));
   const safeHeaderGroups = resolvedHeaderGroups;
   const totalColumns = 1 + extraColumns.length;
   const groupedSpanTotal = safeHeaderGroups.reduce((sum, group) => sum + (group.colSpan || 1), 0);
@@ -223,6 +226,15 @@ export default function GroupsAccordion({
     }
   }
 
+  async function updateAssignment(event) {
+    setSettingsSaving(true);
+    try {
+      await sessionLogging?.updateAssignmentVisible?.(event.currentTarget.checked);
+    } finally {
+      setSettingsSaving(false);
+    }
+  }
+
   return (
     <Accordion title={resolvedTitle} icon={resolvedIcon} open={open}>
       <div className="groups-accordion__content">
@@ -241,6 +253,12 @@ export default function GroupsAccordion({
               <input type="checkbox" checked={sessionLogging?.answersVisible !== false} disabled={settingsSaving} onChange={updateAnswers} />
               <span>{t('showAnswers', { ns: 'common' })}</span>
             </label>
+            {showAssignmentVisibility ? (
+              <label>
+                <input type="checkbox" checked={sessionLogging?.assignmentVisible !== false} disabled={settingsSaving} onChange={updateAssignment} />
+                <span>{t('showAssignment', { ns: 'common' })}</span>
+              </label>
+            ) : null}
           </fieldset>
         ) : null}
         <table className={`groups-accordion__table ${tableClassName}`.trim()}>
@@ -313,10 +331,12 @@ export default function GroupsAccordion({
                     const cellValue = typeof column.render === 'function'
                       ? column.render(participant, index, {
                         feedbackEnabled: Boolean(sessionLogging?.feedbackEnabled),
-                        answersVisible: sessionLogging?.answersVisible !== false
+                        answersVisible: sessionLogging?.answersVisible !== false,
+                        assignmentVisible: sessionLogging?.assignmentVisible !== false
                       })
                       : participant?.[column.field] ?? '-';
                     const isScoreColumn = /score|grade/i.test(String(column.key || ''));
+                    const isAssignmentColumn = column.key === 'assigned-angle';
                     const answered = typeof column.hasResponse === 'function'
                       ? Boolean(column.hasResponse(participant, index, cellValue))
                       : isResponsePresent(cellValue);
@@ -337,9 +357,7 @@ export default function GroupsAccordion({
                         className={column.className || ''}
                         style={column.style}
                       >
-                        {isScoreColumn || column.isAnswer === false ? cellValue : feedbackEnabled ? (
-                          answersVisible ? <>{cellValue}{answered ? feedbackMark : null}</> : (answered ? feedbackMark : '\u2013')
-                        ) : answersVisible ? cellValue : (
+                        {isAssignmentColumn ? (sessionLogging?.assignmentVisible !== false ? cellValue : (
                           <span
                             className={answered ? 'groups-accordion__answered' : 'groups-accordion__unanswered'}
                             title={answered ? t('answered', { ns: 'common' }) : ''}
@@ -347,7 +365,15 @@ export default function GroupsAccordion({
                           >
                             {answered ? '\u25CF' : '\u2013'}
                           </span>
-                        )}
+                        )) : isScoreColumn || column.isAnswer === false ? cellValue : !answersVisible ? (
+                          <span
+                            className={answered ? 'groups-accordion__answered' : 'groups-accordion__unanswered'}
+                            title={answered ? t('answered', { ns: 'common' }) : ''}
+                            aria-label={answered ? t('answered', { ns: 'common' }) : t('notAnswered', { ns: 'common' })}
+                          >
+                            {answered ? '\u25CF' : '\u2013'}
+                          </span>
+                        ) : feedbackEnabled ? <>{cellValue}{answered ? feedbackMark : null}</> : cellValue}
                       </td>
                     );
                   })}

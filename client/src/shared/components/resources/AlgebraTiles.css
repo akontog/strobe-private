@@ -658,3 +658,35 @@
     height: 28rem;
   }
 }
+
+@media (max-width: 700px) {
+  .common-zone:fullscreen .algebra-tiles,
+  .common-zone--fullscreen-fallback .algebra-tiles {
+    gap: 0.5rem;
+  }
+
+  .common-zone:fullscreen .algebra-tiles__placed,
+  .common-zone--fullscreen-fallback .algebra-tiles__placed {
+    height: min(30vh, 15rem);
+    height: min(30dvh, 15rem);
+    min-height: 7rem;
+  }
+
+  .common-zone:fullscreen .algebra-tiles__placed.is-area,
+  .common-zone--fullscreen-fallback .algebra-tiles__placed.is-area {
+    height: min(34vh, 18rem);
+    height: min(34dvh, 18rem);
+    min-height: 8rem;
+  }
+
+  .common-zone:fullscreen .algebra-tiles__board,
+  .common-zone--fullscreen-fallback .algebra-tiles__board {
+    gap: 0.35rem;
+    padding: 0.4rem;
+  }
+
+  .common-zone:fullscreen .algebra-tiles__palette,
+  .common-zone--fullscreen-fallback .algebra-tiles__palette {
+    grid-auto-rows: clamp(38px, 8dvh, 56px);
+  }
+}

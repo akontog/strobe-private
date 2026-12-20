@@ -555,13 +555,55 @@ body.session-not-started-student .common-zone > .common-zone-theory-toggle {
   gap: 1rem;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   min-height: 100vh;
+  min-height: 100dvh;
   max-width: none;
   max-height: none;
   padding: 4rem 2rem 2rem;
   margin: 0;
   overflow: auto;
   border-radius: 0;
+}
+
+.common-zone--fullscreen-fallback {
+  position: fixed !important;
+  z-index: 9999 !important;
+  inset: 0 !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 3.75rem 1rem 1rem !important;
+  overflow: auto !important;
+  border-radius: 0 !important;
+}
+
+body.common-zone-fullscreen-fallback-active {
+  overflow: hidden;
+}
+
+.common-zone--fullscreen-fallback > :not(.common-zone-fullscreen-toggle):not(.common-zone-theory-toggle) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+}
+
+.common-zone:fullscreen > .common-zone-fullscreen-toggle,
+.common-zone--fullscreen-fallback > .common-zone-fullscreen-toggle {
+  position: fixed;
+  top: 0.4rem;
+  right: 0.4rem;
+  z-index: 10001;
 }
 
 .common-zone:fullscreen > :not(.common-zone-fullscreen-toggle):not(.common-zone-theory-toggle) {

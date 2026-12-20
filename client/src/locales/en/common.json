@@ -16,6 +16,7 @@
   "enableChat": "Show chat to students",
   "visibility": "Display",
   "showAnswers": "Answers",
+  "showAssignment": "Assignment",
   "answered": "Answered",
   "notAnswered": "Not answered",
   "enableFeedback": "Feedback",

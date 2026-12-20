@@ -9,20 +9,57 @@ export default function FullScreenButton() {
   useEffect(() => {
     const syncState = () => {
       const zone = buttonRef.current?.closest('.common-zone');
-      setIsFullscreen(Boolean(zone && document.fullscreenElement === zone));
+      setIsFullscreen(Boolean(zone && (
+        document.fullscreenElement === zone
+        || zone.classList.contains('common-zone--fullscreen-fallback')
+      )));
     };
     document.addEventListener('fullscreenchange', syncState);
-    return () => document.removeEventListener('fullscreenchange', syncState);
+    document.addEventListener('webkitfullscreenchange', syncState);
+    window.addEventListener('resize', syncState);
+    return () => {
+      document.removeEventListener('fullscreenchange', syncState);
+      document.removeEventListener('webkitfullscreenchange', syncState);
+      window.removeEventListener('resize', syncState);
+      const zone = buttonRef.current?.closest('.common-zone');
+      zone?.classList.remove('common-zone--fullscreen-fallback');
+      document.body.classList.remove('common-zone-fullscreen-fallback-active');
+    };
   }, []);
 
   async function toggleFullscreen() {
     const zone = buttonRef.current?.closest('.common-zone');
     if (!zone) return;
+    const isFallbackFullscreen = zone.classList.contains('common-zone--fullscreen-fallback');
+    const enterFallbackFullscreen = () => {
+      zone.classList.add('common-zone--fullscreen-fallback');
+      document.body.classList.add('common-zone-fullscreen-fallback-active');
+      setIsFullscreen(true);
+    };
+    const exitFallbackFullscreen = () => {
+      zone.classList.remove('common-zone--fullscreen-fallback');
+      document.body.classList.remove('common-zone-fullscreen-fallback-active');
+      setIsFullscreen(false);
+    };
+
+    if (isFallbackFullscreen) {
+      exitFallbackFullscreen();
+      return;
+    }
     try {
-      if (document.fullscreenElement === zone) await document.exitFullscreen();
-      else await zone.requestFullscreen();
-    } catch (error) {
-      console.error('Unable to change common-zone fullscreen state:', error);
+      if (document.fullscreenElement === zone) {
+        await document.exitFullscreen();
+        return;
+      }
+      if (document.fullscreenElement) await document.exitFullscreen();
+      if (typeof zone.requestFullscreen !== 'function') {
+        enterFallbackFullscreen();
+        return;
+      }
+      await zone.requestFullscreen();
+      setIsFullscreen(true);
+    } catch {
+      enterFallbackFullscreen();
     }
   }
 
