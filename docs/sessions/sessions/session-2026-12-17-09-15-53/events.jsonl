@@ -1,0 +1,87 @@
+{"seq":1,"t":1797491753370,"activity":"Σειρά 1","event":"student.joined","student":"Καλ Χρ","data":{}}
+{"seq":2,"t":1797491753386,"activity":"Σειρά 1","event":"student.joined","student":"Doomsday","data":{}}
+{"seq":3,"t":1797491753399,"activity":"Σειρά 1","event":"student.joined","student":"Booboo buggin","data":{}}
+{"seq":4,"t":1797491753472,"activity":"Σειρά 1","event":"student.joined","student":"XMK","data":{}}
+{"seq":5,"t":1797491753554,"activity":"Σειρά 1","event":"student.joined","student":"Ματ Φανου","data":{}}
+{"seq":6,"t":1797491753961,"activity":"Σειρά 1","event":"student.joined","student":"Nigga","data":{}}
+{"seq":7,"t":1797491754345,"activity":"Σειρά 1","event":"student.joined","student":"Steva","data":{}}
+{"seq":8,"t":1797491754353,"activity":"Σειρά 1","event":"student.joined","student":"MaDe","data":{}}
+{"seq":9,"t":1797491756478,"activity":"identities:1","event":"grouping.item.moved","student":"Ματ Φανου","data":{"itemId":"eq-10","from":"__bank__","to":"not-identity"}}
+{"seq":10,"t":1797491757099,"activity":"identities:1","event":"grouping.item.moved","student":"Booboo buggin","data":{"itemId":"eq-10","from":"__bank__","to":"not-identity"}}
+{"seq":11,"t":1797491759204,"activity":"identities:1","event":"grouping.item.moved","student":"MaDe","data":{"itemId":"eq-10","from":"__bank__","to":"not-identity"}}
+{"seq":12,"t":1797491759407,"activity":"identities:1","event":"grouping.item.moved","student":"XMK","data":{"itemId":"eq-10","from":"__bank__","to":"not-identity"}}
+{"seq":13,"t":1797491760209,"activity":"identities:1","event":"grouping.item.moved","student":"Booboo buggin","data":{"itemId":"eq-1","from":"__bank__","to":"identity"}}
+{"seq":14,"t":1797491763177,"activity":"identities:1","event":"grouping.item.moved","student":"XMK","data":{"itemId":"eq-11","from":"__bank__","to":"identity"}}
+{"seq":15,"t":1797491763273,"activity":"identities:1","event":"grouping.item.moved","student":"MaDe","data":{"itemId":"eq-1","from":"__bank__","to":"identity"}}
+{"seq":16,"t":1797491764091,"activity":"identities:1","event":"grouping.item.moved","student":"Doomsday","data":{"itemId":"eq-11","from":"__bank__","to":"identity"}}
+{"seq":17,"t":1797491764322,"activity":"identities:1","event":"grouping.item.moved","student":"Steva","data":{"itemId":"eq-5","from":"__bank__","to":"identity"}}
+{"seq":18,"t":1797491764722,"activity":"identities:1","event":"grouping.item.moved","student":"Καλ Χρ","data":{"itemId":"eq-1","from":"__bank__","to":"identity"}}
+{"seq":19,"t":1797491764765,"activity":"identities:1","event":"grouping.item.moved","student":"Ματ Φανου","data":{"itemId":"eq-1","from":"__bank__","to":"not-identity"}}
+{"seq":20,"t":1797491767928,"activity":"identities:1","event":"grouping.item.moved","student":"Steva","data":{"itemId":"eq-11","from":"__bank__","to":"identity"}}
+{"seq":21,"t":1797491769999,"activity":"identities:1","event":"grouping.item.moved","student":"Steva","data":{"itemId":"eq-1","from":"__bank__","to":"identity"}}
+{"seq":22,"t":1797491770922,"activity":"identities:1","event":"grouping.item.moved","student":"Booboo buggin","data":{"itemId":"eq-11","from":"__bank__","to":"identity"}}
+{"seq":23,"t":1797491773920,"activity":"identities:1","event":"grouping.item.moved","student":"MaDe","data":{"itemId":"eq-3","from":"__bank__","to":"not-identity"}}
+{"seq":24,"t":1797491775931,"activity":"identities:1","event":"grouping.item.moved","student":"XMK","data":{"itemId":"eq-5","from":"__bank__","to":"identity"}}
+{"seq":25,"t":1797491778226,"activity":"identities:1","event":"grouping.item.moved","student":"Nigga","data":{"itemId":"eq-10","from":"__bank__","to":"not-identity"}}
+{"seq":26,"t":1797491778561,"activity":"identities:1","event":"grouping.item.moved","student":"Steva","data":{"itemId":"eq-6","from":"__bank__","to":"not-identity"}}
+{"seq":27,"t":1797491778852,"activity":"identities:1","event":"grouping.item.moved","student":"MaDe","data":{"itemId":"eq-11","from":"__bank__","to":"identity"}}
+{"seq":28,"t":1797491780897,"activity":"identities:1","event":"grouping.item.moved","student":"Booboo buggin","data":{"itemId":"eq-3","from":"__bank__","to":"not-identity"}}
+{"seq":29,"t":1797491783195,"activity":"identities:1","event":"grouping.item.moved","student":"Steva","data":{"itemId":"eq-10","from":"__bank__","to":"not-identity"}}
+{"seq":30,"t":1797491785164,"activity":"identities:1","event":"grouping.item.moved","student":"Doomsday","data":{"itemId":"eq-3","from":"__bank__","to":"identity"}}
+{"seq":31,"t":1797491785179,"activity":"identities:1","event":"grouping.item.moved","student":"XMK","data":{"itemId":"eq-9","from":"__bank__","to":"identity"}}
+{"seq":32,"t":1797491786224,"activity":"Σειρά 1","event":"student.joined","student":"Ματ Φανου","data":{}}
+{"seq":33,"t":1797491789633,"activity":"identities:1","event":"grouping.item.moved","student":"Nigga","data":{"itemId":"eq-9","from":"__bank__","to":"not-identity"}}
+{"seq":34,"t":1797491792137,"activity":"identities:1","event":"grouping.item.moved","student":"Steva","data":{"itemId":"eq-3","from":"__bank__","to":"not-identity"}}
+{"seq":35,"t":1797491792973,"activity":"identities:1","event":"grouping.item.moved","student":"Ματ Φανου","data":{"itemId":"eq-10","from":"__bank__","to":"not-identity"}}
+{"seq":36,"t":1797491795976,"activity":"identities:1","event":"grouping.item.moved","student":"XMK","data":{"itemId":"eq-1","from":"__bank__","to":"not-identity"}}
+{"seq":37,"t":1797491796201,"activity":"identities:1","event":"grouping.item.moved","student":"MaDe","data":{"itemId":"eq-6","from":"__bank__","to":"not-identity"}}
+{"seq":38,"t":1797491797331,"activity":"identities:1","event":"grouping.item.moved","student":"Ματ Φανου","data":{"itemId":"eq-11","from":"__bank__","to":"identity"}}
+{"seq":39,"t":1797491799205,"activity":"identities:1","event":"grouping.item.moved","student":"Nigga","data":{"itemId":"eq-1","from":"__bank__","to":"identity"}}
+{"seq":40,"t":1797491802039,"activity":"identities:1","event":"grouping.item.moved","student":"XMK","data":{"itemId":"eq-3","from":"__bank__","to":"not-identity"}}
+{"seq":41,"t":1797491803033,"activity":"identities:1","event":"grouping.item.moved","student":"Steva","data":{"itemId":"eq-12","from":"__bank__","to":"not-identity"}}
+{"seq":42,"t":1797491804117,"activity":"identities:1","event":"grouping.item.moved","student":"Ματ Φανου","data":{"itemId":"eq-12","from":"__bank__","to":"not-identity"}}
+{"seq":43,"t":1797491804780,"activity":"identities:1","event":"grouping.item.moved","student":"MaDe","data":{"itemId":"eq-12","from":"__bank__","to":"not-identity"}}
+{"seq":44,"t":1797491807883,"activity":"identities:1","event":"grouping.item.moved","student":"Steva","data":{"itemId":"eq-9","from":"__bank__","to":"identity"}}
+{"seq":45,"t":1797491808010,"activity":"identities:1","event":"grouping.item.moved","student":"Doomsday","data":{"itemId":"eq-6","from":"__bank__","to":"identity"}}
+{"seq":46,"t":1797491808934,"activity":"identities:1","event":"grouping.item.moved","student":"Ματ Φανου","data":{"itemId":"eq-9","from":"__bank__","to":"identity"}}
+{"seq":47,"t":1797491809491,"activity":"identities:1","event":"grouping.item.moved","student":"Nigga","data":{"itemId":"eq-12","from":"__bank__","to":"not-identity"}}
+{"seq":48,"t":1797491814555,"activity":"identities:1","event":"grouping.item.moved","student":"Ματ Φανου","data":{"itemId":"eq-1","from":"__bank__","to":"not-identity"}}
+{"seq":49,"t":1797491815643,"activity":"identities:1","event":"grouping.item.moved","student":"MaDe","data":{"itemId":"eq-5","from":"__bank__","to":"identity"}}
+{"seq":50,"t":1797491817692,"activity":"identities:1","event":"grouping.item.moved","student":"Nigga","data":{"itemId":"eq-11","from":"__bank__","to":"identity"}}
+{"seq":51,"t":1797491818933,"activity":"identities:1","event":"grouping.item.moved","student":"Booboo buggin","data":{"itemId":"eq-12","from":"__bank__","to":"not-identity"}}
+{"seq":52,"t":1797491819484,"activity":"identities:1","event":"grouping.item.moved","student":"Ματ Φανου","data":{"itemId":"eq-5","from":"__bank__","to":"identity"}}
+{"seq":53,"t":1797491820145,"activity":"identities:1","event":"grouping.item.moved","student":"Doomsday","data":{"itemId":"eq-12","from":"__bank__","to":"not-identity"}}
+{"seq":54,"t":1797491820170,"activity":"identities:1","event":"grouping.item.moved","student":"Doomsday","data":{"itemId":"eq-9","from":"__bank__","to":"identity"}}
+{"seq":55,"t":1797491820496,"activity":"identities:1","event":"grouping.item.moved","student":"MaDe","data":{"itemId":"eq-9","from":"__bank__","to":"identity"}}
+{"seq":56,"t":1797491822355,"activity":"identities:1","event":"grouping.item.moved","student":"Καλ Χρ","data":{"itemId":"eq-11","from":"__bank__","to":"identity"}}
+{"seq":57,"t":1797491822640,"activity":"identities:1","event":"grouping.item.moved","student":"Ματ Φανου","data":{"itemId":"eq-6","from":"__bank__","to":"identity"}}
+{"seq":58,"t":1797491823224,"activity":"identities:1","event":"grouping.item.moved","student":"Ματ Φανου","data":{"itemId":"eq-3","from":"__bank__","to":"not-identity"}}
+{"seq":59,"t":1797491824285,"activity":"identities:1","event":"grouping.item.moved","student":"Booboo buggin","data":{"itemId":"eq-5","from":"__bank__","to":"identity"}}
+{"seq":60,"t":1797491826352,"activity":"identities:1","event":"grouping.item.moved","student":"XMK","data":{"itemId":"eq-6","from":"__bank__","to":"not-identity"}}
+{"seq":61,"t":1797491828236,"activity":"identities:1","event":"grouping.item.moved","student":"Doomsday","data":{"itemId":"eq-1","from":"__bank__","to":"not-identity"}}
+{"seq":62,"t":1797491831584,"activity":"identities:1","event":"grouping.item.moved","student":"Nigga","data":{"itemId":"eq-6","from":"__bank__","to":"identity"}}
+{"seq":63,"t":1797491834002,"activity":"identities:1","event":"grouping.item.moved","student":"Booboo buggin","data":{"itemId":"eq-9","from":"__bank__","to":"identity"}}
+{"seq":64,"t":1797491838112,"activity":"identities:1","event":"grouping.item.moved","student":"Nigga","data":{"itemId":"eq-5","from":"__bank__","to":"not-identity"}}
+{"seq":65,"t":1797491842475,"activity":"identities:1","event":"grouping.item.moved","student":"Nigga","data":{"itemId":"eq-3","from":"__bank__","to":"identity"}}
+{"seq":66,"t":1797491843264,"activity":"identities:1","event":"grouping.item.moved","student":"Booboo buggin","data":{"itemId":"eq-6","from":"__bank__","to":"not-identity"}}
+{"seq":67,"t":1797491846278,"activity":"identities:1","event":"grouping.item.moved","student":"Doomsday","data":{"itemId":"eq-10","from":"__bank__","to":"not-identity"}}
+{"seq":68,"t":1797491847872,"activity":"identities:1","event":"grouping.item.moved","student":"Doomsday","data":{"itemId":"eq-5","from":"__bank__","to":"identity"}}
+{"seq":69,"t":1797491862725,"activity":"identities:1","event":"grouping.item.moved","student":"XMK","data":{"itemId":"eq-12","from":"__bank__","to":"identity"}}
+{"seq":70,"t":1797491863911,"activity":"Σειρά 1","event":"student.joined","student":"Καλ Χρ","data":{}}
+{"seq":71,"t":1797491876255,"activity":"identities:1","event":"grouping.item.moved","student":"Doomsday","data":{"itemId":"eq-3","from":"identity","to":"not-identity"}}
+{"seq":72,"t":1797491883226,"activity":"identities:1","event":"grouping.item.moved","student":"Καλ Χρ","data":{"itemId":"eq-1","from":"__bank__","to":"identity"}}
+{"seq":73,"t":1797491892086,"activity":"identities:1","event":"grouping.item.moved","student":"Καλ Χρ","data":{"itemId":"eq-11","from":"__bank__","to":"identity"}}
+{"seq":74,"t":1797491896485,"activity":"identities:1","event":"grouping.item.moved","student":"Καλ Χρ","data":{"itemId":"eq-10","from":"__bank__","to":"not-identity"}}
+{"seq":75,"t":1797491906946,"activity":"identities:1","event":"grouping.item.moved","student":"XMK","data":{"itemId":"eq-12","from":"identity","to":"not-identity"}}
+{"seq":76,"t":1797491909745,"activity":"identities:1","event":"grouping.item.moved","student":"Καλ Χρ","data":{"itemId":"eq-3","from":"__bank__","to":"not-identity"}}
+{"seq":77,"t":1797491935156,"activity":"identities:1","event":"grouping.item.moved","student":"Καλ Χρ","data":{"itemId":"eq-12","from":"__bank__","to":"not-identity"}}
+{"seq":78,"t":1797491940198,"activity":"identities:1","event":"grouping.item.moved","student":"Καλ Χρ","data":{"itemId":"eq-5","from":"__bank__","to":"identity"}}
+{"seq":79,"t":1797491945777,"activity":"identities:1","event":"grouping.item.moved","student":"Καλ Χρ","data":{"itemId":"eq-9","from":"__bank__","to":"identity"}}
+{"seq":80,"t":1797491948229,"activity":"identities:1","event":"grouping.item.moved","student":"Καλ Χρ","data":{"itemId":"eq-6","from":"__bank__","to":"not-identity"}}
+{"seq":81,"t":1797492011254,"activity":"identities:1","event":"grouping.item.moved","student":"Nigga","data":{"itemId":"eq-10","from":"not-identity","to":"identity"}}
+{"seq":82,"t":1797492012368,"activity":"identities:1","event":"grouping.item.moved","student":"Nigga","data":{"itemId":"eq-12","from":"not-identity","to":"identity"}}
+{"seq":83,"t":1797492013477,"activity":"identities:1","event":"grouping.item.moved","student":"Nigga","data":{"itemId":"eq-5","from":"not-identity","to":"identity"}}
+{"seq":84,"t":1797492014590,"activity":"identities:1","event":"grouping.item.moved","student":"Nigga","data":{"itemId":"eq-9","from":"not-identity","to":"identity"}}
+{"seq":85,"t":1797492017243,"activity":"identities:1","event":"grouping.item.moved","student":"XMK","data":{"itemId":"eq-6","from":"not-identity","to":"identity"}}
+{"seq":86,"t":1797492029379,"activity":"identities:1","event":"grouping.item.moved","student":"XMK","data":{"itemId":"eq-6","from":"identity","to":"not-identity"}}
+{"seq":87,"t":1797492045297,"activity":"identities:1","event":"grouping.item.moved","student":"Ματ Φανου","data":{"itemId":"eq-6","from":"identity","to":"not-identity"}}

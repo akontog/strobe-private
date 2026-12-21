@@ -4,37 +4,26 @@
   "language": "el",
   "resources": [
     {
-      "id": "geometry-isosceles-coincident-lines-1.9",
-      "type": "geogebra",
-      "region": "center",
+      "id": "dataset-triangleCongruence",
+      "type": "activity-data",
       "config": {
-        "settings": {
-          "roomId": "geometry-lab-1-8-isosceles-triangle",
-         "initialCommands": [
-            "Α = (-4, 0)",
-            "Β = (4, 0)",
-            "perpendicularBisector = PerpendicularBisector(Α, Β)",
-            "Γ = Point(perpendicularBisector)",
-            "SetCoords(Γ, 0, 5)",
-            "τμήμαΑΒ = Segment(Α, Β)",
-            "τμήμαΒΓ = Segment(Β, Γ)",
-            "τμήμαΓΑ = Segment(Γ, Α)",
-            "SetDecoration(τμήμαΓΑ, 1)",
-            "SetDecoration(τμήμαΒΓ, 1)",
-            "Μ = Midpoint(Α, Β)",
-            "τμήμαΑΜ = Segment(Α, Μ)",
-            "τμήμαΒΜ = Segment(Β, Μ)",
-            "SetDecoration(τμήμαΑΜ, 2)",
-            "SetDecoration(τμήμαΒΜ, 2)",
-            "γωνίαΑ = Angle(Β, Α, Γ)",
-            "γωνίαΒ = Angle(Α, Β, Γ)",
-            "SetDecoration(γωνίαΑ, 1)",
-            "SetDecoration(γωνίαΒ, 1)",
-            "SetVisibleInView(perpendicularBisector, 1, true)",
-            "median = Segment(Γ, Μ)"
+        "settings": {},
+        "data": {
+          "bankLabel": "Συνθήκες προς ταξινόμηση",
+          "scoreCorrect": 1,
+          "scoreIncorrect": 0,
+          "groups": [
+            { "id": "sufficient", "title": "Αρκεί για ισότητα" },
+            { "id": "insufficient", "title": "Δεν αρκεί" }
           ],
-          "fixedObjectNames": [
-            
+          "items": [
+            { "id": "sss", "content": "Οι τρεις αντίστοιχες πλευρές είναι ίσες", "correctGroupId": "sufficient" },
+            { "id": "sas", "content": "Δύο πλευρές και η περιεχόμενη γωνία είναι ίσες", "correctGroupId": "sufficient" },
+            { "id": "aaa", "content": "Οι τρεις αντίστοιχες γωνίες είναι ίσες", "correctGroupId": "insufficient" },
+            { "id": "ssa", "content": "Δύο πλευρές και μία μη περιεχόμενη γωνία είναι ίσες", "correctGroupId": "insufficient" },
+            { "id": "asa", "content": "Μία πλευρά και οι προσκείμενες σε αυτήν γωνίες είναι ίσες", "correctGroupId": "sufficient" },
+            { "id": "two-sides", "content": "Δύο αντίστοιχες πλευρές είναι ίσες", "correctGroupId": "insufficient" },
+            { "id": "one-side-angle", "content": "Μία πλευρά και μία γωνία είναι ίσες", "correctGroupId": "insufficient" }
           ]
         }
       }
@@ -43,12 +32,13 @@
   "activity": {
     "id": "1.9",
     "code": "1.9",
-    "title": "Ισοσκελές: Διχοτόμος = Διάμεσος = Ύψος (🧮)",
-    "objective": "Παρατήρησε ότι στο ισοσκελές τρίγωνο η διάμεσος από την κορυφή προς τη βάση συμπίπτει με τη διχοτόμο και το ύψος.",
-    "theory": {"title":"Ισοσκελές τρίγωνο: διάμεσος, ύψος και διχοτόμος","content":"Σε ισοσκελές τρίγωνο, η κορυφή ισαπέχει από τα άκρα της βάσης και βρίσκεται στη μεσοκάθετό της.\n\nΗ διάμεσος από την κορυφή προς τη βάση είναι ταυτόχρονα:\n\n- ύψος, επειδή είναι κάθετη στη βάση·\n- διχοτόμος, επειδή χωρίζει τη γωνία της κορυφής σε δύο ίσες γωνίες."},
-    "mode": "geogebra",
-    "usesResources": [
-      "geometry-isosceles-coincident-lines-1.9"
-    ]
+    "title": "Κριτήρια ισότητας τριγώνων (🧩)",
+    "objective": "Ταξινόμησε τις συνθήκες ανάλογα με το αν αρκούν για να αποδείξουν ότι δύο τρίγωνα είναι ίσα.",
+    "theory": {
+      "title": "Κριτήρια ισότητας τριγώνων",
+      "content": "Δύο τρίγωνα είναι ίσα όταν οι αντίστοιχες πλευρές και γωνίες τους συμπίπτουν. Για να αποδειχθεί η ισότητα, αρκεί ένα από τα κριτήρια ΠΠΠ, ΠΓΠ ή ΓΠΓ. Η ισότητα μόνο των τριών γωνιών δείχνει ομοιότητα, όχι απαραίτητα ισότητα."
+    },
+    "mode": "placement-board",
+    "usesResources": ["dataset-triangleCongruence"]
   }
 }

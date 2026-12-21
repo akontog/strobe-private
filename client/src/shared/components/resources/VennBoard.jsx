@@ -213,7 +213,11 @@ export default function VennBoard({
   const renderItem = (item, itemStyle) => {
     const isDragging = draggingItemId === item.id;
     const isSelected = selectedItemId === item.id;
-    const isInvalid = invalidSet.has(item.id);
+    const assignedRegion = typeof placements[item.id] === 'object' ? placements[item.id]?.region : placements[item.id];
+    const expectedRegion = item.correctRegionId || item.correctGroupId;
+    const hasFeedbackResult = Boolean(sessionLogging?.feedbackEnabled && assignedRegion && (expectedRegion || invalidSet.has(item.id)));
+    const isCorrect = hasFeedbackResult && (expectedRegion ? assignedRegion === expectedRegion : !invalidSet.has(item.id));
+    const isInvalid = hasFeedbackResult ? !isCorrect : invalidSet.has(item.id);
     const isItemDisabled = disabledSet.has(item.id);
     return (
       <button
@@ -230,6 +234,7 @@ export default function VennBoard({
         disabled={interactionDisabled || isItemDisabled}
       >
         {item.content ?? item.label ?? item.id}
+        {hasFeedbackResult ? <strong className="placement-board__feedback" aria-label={isCorrect ? 'Correct' : 'Incorrect'}>{isCorrect ? '\u2713' : '\u2717'}</strong> : null}
       </button>
     );
   };

@@ -41,6 +41,28 @@ function renderField(field, index, labelClassName, activity, keyPrefix = '') {
   if (field.kind === 'token') {
     return <span key={key} className={fieldClassName} style={cellStyle} aria-hidden={field.ariaHidden ?? true}>{field.value}</span>;
   }
+  if (field.mode === 'dropdown' || field.Mode === 'dropdown' || field.kind === 'dropdown') {
+    return (
+      <label key={key} className={fieldClassName} style={cellStyle}>
+        {field.label ? <span className={labelClassName}>{field.label}</span> : null}
+        <select
+          id={field.id || field.key || key}
+          aria-label={field.ariaLabel || field.label || key}
+          className={field.inputClassName || 'activity-input-grid__select'}
+          value={field.value ?? ''}
+          disabled={Boolean(field.disabled)}
+          onChange={(event) => field.onChange?.(event.target.value, event)}
+        >
+          <option value="">{field.placeholder || 'Επίλεξε…'}</option>
+          {(field.options || []).map((option, optionIndex) => {
+            const entry = typeof option === 'object' ? option : { value: option, label: String(option) };
+            return <option key={`${key}-${optionIndex}`} value={entry.value}>{entry.label}</option>;
+          })}
+        </select>
+        {field.feedback ? <strong className={`activity-input-grid__feedback is-${field.feedback}`} aria-label={field.feedback === 'correct' ? 'Correct' : 'Incorrect'}>{field.feedback === 'correct' ? '\u2713' : '\u2717'}</strong> : null}
+      </label>
+    );
+  }
   if (field.kind === 'output' || field.editable === false) {
     return (
       <div key={key} className={fieldClassName} style={cellStyle}>

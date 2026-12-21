@@ -41,6 +41,9 @@ function ResourceContent({ activity, role, activityKey }) {
   const inputFields = fields.map((field) => ({
     ...field,
     value: answers[field.id] ?? '',
+    feedback: session?.feedbackEnabled && String(answers[field.id] ?? '').trim() && (correctAnswers[field.id] ?? field.correctAnswer) !== undefined
+      ? String(answers[field.id]).trim() === String(correctAnswers[field.id] ?? field.correctAnswer).trim() ? 'correct' : 'incorrect'
+      : undefined,
     onChange: (value) => setAnswers((current) => ({ ...current, [field.id]: value }))
   }));
   const score = fields.filter((field) => {
@@ -193,6 +196,12 @@ function getStudentColumns(activity, activityKey) {
   if (resource === 'input-grid') {
     return (props.fields || []).map((field, index) => ({
       key: field.id || field.key || field.label || `field-${index}`,
+      hasResponse: (student) => String(student.answers?.[activityKey]?.[field.id || field.key || field.label || `field-${index}`] ?? '').trim() !== '',
+      isCorrect: (student) => {
+        const answer = student.answers?.[activityKey]?.[field.id || field.key || field.label || `field-${index}`];
+        const expected = activity.config?.grading?.answers?.[field.id] ?? field.correctAnswer;
+        return expected !== undefined && String(answer ?? '').trim() === String(expected).trim();
+      },
       label: field.label || field.id || `Πεδίο ${index + 1}`,
       render: (student) => student.answers?.[activityKey]?.[field.id || field.key || field.label || `field-${index}`] ?? '—'
     }));
@@ -213,6 +222,17 @@ function getStudentColumns(activity, activityKey) {
       return {
         key: `ordering-${rowId}`,
         label: Array.isArray(props.rows) ? props.rows[rowIndex]?.title || `Row ${rowIndex + 1}` : `Row ${rowIndex + 1}`,
+        hasResponse: (student) => {
+          try { return JSON.parse(student.answers?.[activityKey]?.[`ordering:${rowId}`] || '[]').length > 0; } catch { return false; }
+        },
+        isCorrect: (student) => {
+          let order = [];
+          try { order = JSON.parse(student.answers?.[activityKey]?.[`ordering:${rowId}`] || '[]'); } catch { return false; }
+          const expectedOrder = rowItems.some((item) => item.correctOrder !== undefined)
+            ? [...rowItems].sort((first, second) => Number(first.correctOrder) - Number(second.correctOrder))
+            : rowItems;
+          return expectedOrder.length > 0 && expectedOrder.every((item, index) => String(order[index]) === String(item.id));
+        },
         render: (student) => {
           let order = [];
           try { order = JSON.parse(student.answers?.[activityKey]?.[`ordering:${rowId}`] || '[]'); } catch {}
@@ -235,6 +255,12 @@ function getStudentColumns(activity, activityKey) {
     return (props.items || []).map((item, index) => ({
       key: item.id || `item-${index}`,
       label: typeof item.content === 'string' ? item.content : item.label || item.id || `Item ${index + 1}`,
+      hasResponse: (student) => Boolean(student.answers?.[activityKey]?.[item.id]),
+      isCorrect: (student) => {
+        const placement = student.answers?.[activityKey]?.[item.id];
+        const regionId = typeof placement === 'object' ? placement?.region : placement;
+        return Boolean(regionId && regionId === (item.correctRegionId || item.correctGroupId));
+      },
       render: (student) => {
         const placement = student.answers?.[activityKey]?.[item.id];
         const regionId = typeof placement === 'object' ? placement?.region : placement;

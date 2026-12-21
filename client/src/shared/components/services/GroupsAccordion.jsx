@@ -185,7 +185,7 @@ export default function GroupsAccordion({
     sessionLogging?.scoreVisible !== false || !/score|grade/i.test(String(column.key || ''))
   ));
   const safeHeaderGroups = resolvedHeaderGroups;
-  const totalColumns = 1 + extraColumns.length;
+  const totalColumns = 2 + extraColumns.length;
   const groupedSpanTotal = safeHeaderGroups.reduce((sum, group) => sum + (group.colSpan || 1), 0);
   const resolvedTitle = title || t('groupsTable', { ns: 'interface' });
   const resolvedIcon = icon || '👥';
@@ -210,6 +210,17 @@ export default function GroupsAccordion({
     setSettingsSaving(true);
     try {
       await sessionLogging?.updateScoreVisible?.(event.currentTarget.checked);
+    } catch {
+      // The session context restores the previous value when saving fails.
+    } finally {
+      setSettingsSaving(false);
+    }
+  }
+
+  async function updateStatistics(event) {
+    setSettingsSaving(true);
+    try {
+      await sessionLogging?.updateStatisticsVisible?.(event.currentTarget.checked);
     } catch {
       // The session context restores the previous value when saving fails.
     } finally {
@@ -246,6 +257,10 @@ export default function GroupsAccordion({
               <span>{t('showScoreToStudents', { ns: 'common' })}</span>
             </label>
             <label>
+              <input type="checkbox" checked={sessionLogging?.statisticsVisible !== false} disabled={settingsSaving} onChange={updateStatistics} />
+              <span>Στατιστικά</span>
+            </label>
+            <label>
               <input type="checkbox" checked={Boolean(sessionLogging?.feedbackEnabled)} disabled={settingsSaving} onChange={updateFeedback} />
               <span>{t('enableFeedback', { ns: 'common' })}</span>
             </label>
@@ -265,6 +280,7 @@ export default function GroupsAccordion({
           <thead>
             {safeHeaderGroups.length > 0 && (
               <tr>
+                <th aria-hidden="true" style={{ border: 'none', background: 'transparent', padding: 0 }}></th>
                 <th aria-hidden="true" style={{ border: 'none', background: 'transparent', padding: 0 }}></th>
                 {safeHeaderGroups.map((group, index) => (
                   <th
@@ -286,6 +302,7 @@ export default function GroupsAccordion({
               </tr>
             )}
             <tr>
+              <th aria-label="Αύξων αριθμός">Α/Α</th>
               <th>
                 <div style={{ display: 'grid', justifyItems: 'start', gap: '0.35rem' }}>
                   <span>{nameColumnLabel || t('groupName', { ns: 'common' })}</span>
@@ -313,6 +330,7 @@ export default function GroupsAccordion({
 
               return (
                 <tr key={getRowKey(participant, index)} style={typeof getRowStyle === 'function' ? getRowStyle(participant, index) : undefined}>
+                  <td className="groups-accordion__row-number">{index + 1}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>
                     <span
                       className="green-dot"
@@ -380,6 +398,38 @@ export default function GroupsAccordion({
                 </tr>
               );
             })}
+            {rows.length > 0 && sessionLogging?.statisticsVisible !== false ? (
+              <tr className="groups-accordion__totals-row">
+                <td aria-hidden="true"></td>
+                <th scope="row">Σωστά / λάθη ({rows.length})</th>
+                {extraColumns.map((column, columnIndex) => {
+                  if (typeof column.isCorrect !== 'function' || /score|grade/i.test(String(column.key || ''))) {
+                    return <td key={column.key || column.label || columnIndex}>—</td>;
+                  }
+                  const counts = rows.reduce((result, participant, index) => {
+                    const value = typeof column.render === 'function'
+                      ? column.render(participant, index, {
+                        feedbackEnabled: Boolean(sessionLogging?.feedbackEnabled),
+                        answersVisible: sessionLogging?.answersVisible !== false,
+                        assignmentVisible: sessionLogging?.assignmentVisible !== false
+                      })
+                      : participant?.[column.field];
+                    const answered = typeof column.hasResponse === 'function'
+                      ? Boolean(column.hasResponse(participant, index, value))
+                      : isResponsePresent(value);
+                    if (!answered) return result;
+                    if (column.isCorrect(participant, index, value)) result.correct += 1;
+                    else result.incorrect += 1;
+                    return result;
+                  }, { correct: 0, incorrect: 0 });
+                  return <td key={column.key || column.label || columnIndex} aria-label={`${counts.correct} σωστές, ${counts.incorrect} λανθασμένες`}>
+                    <span className="groups-accordion__correct-count">{counts.correct} ✓</span>
+                    <span aria-hidden="true"> / </span>
+                    <span className="groups-accordion__incorrect-count">{counts.incorrect} ✗</span>
+                  </td>;
+                })}
+              </tr>
+            ) : null}
           </tbody>
         </table>
       </div>
@@ -392,6 +442,14 @@ export const createPlacementGroupColumns = (groups = [], items = [], getPlacemen
     key: `placement-group-${group.id}`,
     label: group.title || group.id,
     isAnswer: false,
+    hasResponse: (student) => (Array.isArray(items) ? items : []).some((item) => getPlacement?.(student, item) === group.id),
+    isCorrect: (student) => {
+      const expectedItems = (Array.isArray(items) ? items : []).filter((item) => (item.correctGroupId || item.correctRegionId) === group.id);
+      if (expectedItems.length === 0) return false;
+      const placedItems = items.filter((item) => getPlacement?.(student, item) === group.id);
+      return placedItems.length === expectedItems.length
+        && expectedItems.every((item) => placedItems.some((placedItem) => placedItem.id === item.id));
+    },
     render: (student, _index, { feedbackEnabled = false, answersVisible = true } = {}) => {
       const placedItems = (Array.isArray(items) ? items : [])
         .filter((item) => typeof getPlacement === 'function' && getPlacement(student, item) === group.id);

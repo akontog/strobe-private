@@ -1,0 +1,62 @@
+{
+  "sessionId": "session-2026-12-17-09-23-06",
+  "app": "identities-lab",
+  "startedAt": "2026-12-17T07:23:06.504Z",
+  "endedAt": "2026-12-17T07:29:21.141Z",
+  "teacherId": "antonis",
+  "students": [
+    "XMK",
+    "Steva",
+    "MaDe",
+    "Nigga",
+    "Ματ Φανου",
+    "Doomsday larpers",
+    "Charlie Kirk",
+    "Καλ Χρ",
+    "Tom Pearl"
+  ],
+  "studentScores": [
+    {
+      "student": "XMK",
+      "score": 10
+    },
+    {
+      "student": "Steva",
+      "score": 0
+    },
+    {
+      "student": "MaDe",
+      "score": 0
+    },
+    {
+      "student": "Nigga",
+      "score": 0
+    },
+    {
+      "student": "Ματ Φανου",
+      "score": 0
+    },
+    {
+      "student": "Doomsday larpers",
+      "score": 0
+    },
+    {
+      "student": "Charlie Kirk",
+      "score": 10
+    },
+    {
+      "student": "Καλ Χρ",
+      "score": 0
+    },
+    {
+      "student": "Tom Pearl",
+      "score": 0
+    }
+  ],
+  "activity": "3. Κύβος αθροίσματος - διαφοράς (⇅)",
+  "activityId": "3",
+  "chatEnabled": false,
+  "scoreVisible": true,
+  "feedbackEnabled": true,
+  "answersVisible": true
+}

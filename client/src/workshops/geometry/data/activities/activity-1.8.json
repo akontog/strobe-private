@@ -1,224 +1,229 @@
 {
-    "schemaVersion":  "1.0",
-    "documentType":  "activity",
-    "language":  "el",
-    "resources":  [
-                      {
-                          "id":  "dataset-triangleCongruenceCriteria",
-                          "type":  "activity-data",
-                          "config":  {
-                                         "settings":  {
-
-                                                      },
-                                         "data":  {
-                                                      "bankLabel":  "Συνθήκες προς αντιστοίχιση",
-                                                      "scoreCorrect":  1,
-                                                      "scoreIncorrect":  0,
-                                                      "groups":  [
-                                                                     {
-                                                                         "id":  "congruence-criterion",
-                                                                         "title":  "Κριτήριο ισότητας"
-                                                                     },
-                                                                     {
-                                                                         "id":  "not-sufficient",
-                                                                         "title":  "Δεν αρκεί από μόνο του"
-                                                                     }
-                                                                 ],
-                                                      "items":  [
-                                                                    {
-                                                                        "id":  "side-angle-side",
-                                                                        "content":  "Δύο πλευρές και η περιεχόμενη τους γωνία ίσες.",
-                                                                        "correctGroupId":  "congruence-criterion"
-                                                                    },
-                                                                    {
-                                                                        "id":  "side-and-opposite-angle",
-                                                                        "content":  "Μία πλευρά και η απέναντι γωνία ίσες.",
-                                                                        "correctGroupId":  "not-sufficient"
-                                                                    },
-                                                                    {
-                                                                        "id":  "angle-side-angle",
-                                                                        "content":  "Μία πλευρά και οι δύο προσκείμενες γωνίες ίσες.",
-                                                                        "correctGroupId":  "congruence-criterion"
-                                                                    },
-                                                                    {
-                                                                        "id":  "three-angles",
-                                                                        "content":  "Οι τρεις γωνίες ίσες.",
-                                                                        "correctGroupId":  "not-sufficient"
-                                                                    },
-                                                                    {
-                                                                        "id":  "side-side-side",
-                                                                        "content":  "Οι τρεις πλευρές ίσες.",
-                                                                        "correctGroupId":  "congruence-criterion"
-                                                                    },
-                                                                    {
-                                                                        "id":  "two-sides",
-                                                                        "content":  "Δύο πλευρές ίσες.",
-                                                                        "correctGroupId":  "not-sufficient"
-                                                                    },
-                                                                    {
-                                                                        "id":  "side-side-nonincluded-angle",
-                                                                        "content":  "Δύο πλευρές και μία γωνία ίσες.",
-                                                                        "correctGroupId":  "not-sufficient"
-                                                                    },
-                                                                    {
-                                                                        "id":  "one-side-one-angle",
-                                                                        "content":  "Μία πλευρά και μία γωνία ίσες.",
-                                                                        "correctGroupId":  "not-sufficient"
-                                                                    }
-                                                                ]
-                                                  }
-                                     }
-                      },
-                      {
-                          "id":  "activity-content-1.8",
-                          "type":  "activity-content",
-                          "region":  "center",
-                          "config":  {
-                                         "settings":  {
-
-                                                      },
-                                         "data":  {
-                                                      "bankLabel":  "Συνθήκες"
-                                                  }
-                                     }
-                      },
-                      {
-                          "id":  "geometry-congruent-triangles-1.8",
-                          "type":  "plot-widget",
-                          "region":  "left",
-                          "config":  {
-                                         "settings":  {
-                                                          "width":  280,
-                                                          "height":  260,
-                                                          "xMin":  -7,
-                                                          "xMax":  7,
-                                                          "yMin":  -4,
-                                                          "yMax":  5,
-                                                          "showGrid":  true,
-                                                          "showLegend":  false,
-                                                          "title":  "",
-                                                          "accessibleLabel":  "Δύο ίσα τρίγωνα ΑΒΓ και ΔΕΖ",
-                                                          "axisLabels":  {
-                                                                             "x":  "x",
-                                                                             "y":  "y"
-                                                                         },
-                                                          "graphItems":  [
-                                                                             {
-                                                                                 "id":  "a",
-                                                                                 "type":  "point",
-                                                                                 "x":  -5,
-                                                                                 "y":  -2,
-                                                                                 "label":  "Α",
-                                                                                 "showCoordinates":  false
-                                                                             },
-                                                                             {
-                                                                                 "id":  "b",
-                                                                                 "type":  "point",
-                                                                                 "x":  -2,
-                                                                                 "y":  -2,
-                                                                                 "label":  "Β",
-                                                                                 "showCoordinates":  false
-                                                                             },
-                                                                             {
-                                                                                 "id":  "g",
-                                                                                 "type":  "point",
-                                                                                 "x":  -4,
-                                                                                 "y":  1,
-                                                                                 "label":  "Γ",
-                                                                                 "showCoordinates":  false
-                                                                             },
-                                                                             {
-                                                                                 "id":  "d",
-                                                                                 "type":  "point",
-                                                                                 "x":  1,
-                                                                                 "y":  -2,
-                                                                                 "label":  "Δ",
-                                                                                 "showCoordinates":  false
-                                                                             },
-                                                                             {
-                                                                                 "id":  "e",
-                                                                                 "type":  "point",
-                                                                                 "x":  4,
-                                                                                 "y":  -2,
-                                                                                 "label":  "Ε",
-                                                                                 "showCoordinates":  false
-                                                                             },
-                                                                             {
-                                                                                 "id":  "z",
-                                                                                 "type":  "point",
-                                                                                 "x":  2,
-                                                                                 "y":  1,
-                                                                                 "label":  "Ζ",
-                                                                                 "showCoordinates":  false
-                                                                             },
-                                                                             {
-                                                                                 "id":  "ab",
-                                                                                 "type":  "segment",
-                                                                                 "x1":  -5,
-                                                                                 "y1":  -2,
-                                                                                 "x2":  -2,
-                                                                                 "y2":  -2
-                                                                             },
-                                                                             {
-                                                                                 "id":  "bg",
-                                                                                 "type":  "segment",
-                                                                                 "x1":  -2,
-                                                                                 "y1":  -2,
-                                                                                 "x2":  -4,
-                                                                                 "y2":  1
-                                                                             },
-                                                                             {
-                                                                                 "id":  "ga",
-                                                                                 "type":  "segment",
-                                                                                 "x1":  -4,
-                                                                                 "y1":  1,
-                                                                                 "x2":  -5,
-                                                                                 "y2":  -2
-                                                                             },
-                                                                             {
-                                                                                 "id":  "de",
-                                                                                 "type":  "segment",
-                                                                                 "x1":  1,
-                                                                                 "y1":  -2,
-                                                                                 "x2":  4,
-                                                                                 "y2":  -2
-                                                                             },
-                                                                             {
-                                                                                 "id":  "ez",
-                                                                                 "type":  "segment",
-                                                                                 "x1":  4,
-                                                                                 "y1":  -2,
-                                                                                 "x2":  2,
-                                                                                 "y2":  1
-                                                                             },
-                                                                             {
-                                                                                 "id":  "zd",
-                                                                                 "type":  "segment",
-                                                                                 "x1":  2,
-                                                                                 "y1":  1,
-                                                                                 "x2":  1,
-                                                                                 "y2":  -2
-                                                                             }
-                                                                         ],
-                                                          "showTicks":  false
-                                                      }
-                                     }
-                      }
-                  ],
-    "activity":  {
-                     "id":  "1.8",
-                     "code":  "1.8",
-                     "title":  "Κριτήρια ισότητας τριγώνων 🧩",
-                     "objective":  "Βρες ποιες συνθήκες αρκούν για ισότητα τριγώνων.",
-                     "theory":  {
-                                    "title":  "Ισότητα τριγώνων",
-                                    "content":  "Ίσα τρίγωνα έχουν ίσες αντίστοιχες πλευρές και γωνίες.\n\nΚριτήρια ισότητας:\n\n- **Πλευρά–Γωνία–Πλευρά (ΠΓΠ):** δύο πλευρές και η περιεχόμενη γωνία τους είναι ίσες.\n- **Γωνία–Πλευρά–Γωνία (ΓΠΓ):** μία πλευρά και οι προσκείμενες γωνίες της είναι ίσες.\n- **Πλευρά–Πλευρά–Πλευρά (ΠΠΠ):** οι τρεις πλευρές είναι ίσες μία προς μία."
-                                },
-                     "mode":  "placement-board",
-                     "usesResources":  [
-                                           "dataset-triangleCongruenceCriteria",
-                                           "activity-content-1.8",
-                                           "geometry-congruent-triangles-1.8"
-                                       ]
-                 }
+    "schemaVersion": "1.0",
+    "documentType": "activity",
+    "language": "el",
+    "resources": [
+        {
+            "id": "geometry-triangle-angle-relations-grid-1.8",
+            "type": "entry-grid",
+            "region": "center",
+            "config": {
+                "settings": {
+                    "questions": [
+                        { "id": "contained-ab-ag", "description": "Περιεχόμενη των πλευρών ΑΒ και ΑΓ", "expectedAnswer": "angleA" },
+                        { "id": "contained-ab-bg", "description": "Περιεχόμενη των πλευρών ΑΒ και ΒΓ", "expectedAnswer": "angleB" },
+                        { "id": "contained-ag-bg", "description": "Περιεχόμενη των πλευρών ΑΓ και ΒΓ", "expectedAnswer": "angleG" },
+                        { "id": "adjacent-bg", "description": "Προσκείμενες στη ΒΓ", "expectedAnswer": "angleB-angleG" },
+                        { "id": "adjacent-ag", "description": "Προσκείμενες στην ΑΓ", "expectedAnswer": "angleA-angleG" },
+                        { "id": "adjacent-ab", "description": "Προσκείμενες στην ΑΒ", "expectedAnswer": "angleA-angleB" },
+                        { "id": "opposite-ab", "description": "Απέναντι από την ΑΒ", "expectedAnswer": "angleG" },
+                        { "id": "opposite-ag", "description": "Απέναντι από την ΑΓ", "expectedAnswer": "angleB" },
+                        { "id": "opposite-bg", "description": "Απέναντι από τη ΒΓ", "expectedAnswer": "angleA" }
+                    ],
+                    "fields": [
+                        {
+                            "key": "answer",
+                            "label": "Επίλεξε τις γωνίες",
+                            "mode": "dropdown",
+                            "options": [
+                                { "value": "angleA", "label": "Γωνία Α" },
+                                { "value": "angleB", "label": "Γωνία Β" },
+                                { "value": "angleG", "label": "Γωνία Γ" },
+                                { "value": "angleA-angleB", "label": "Γωνίες Α και Β" },
+                                { "value": "angleA-angleG", "label": "Γωνίες Α και Γ" },
+                                { "value": "angleB-angleG", "label": "Γωνίες Β και Γ" }
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "dataset-triangleAngleVenn",
+            "type": "activity-data",
+            "config": {
+                "settings": {},
+                "data": {
+                    "bankLabel": "Περιγραφές προς τοποθέτηση",
+                    "scoreCorrect": 1,
+                    "scoreIncorrect": 0,
+                    "items": [
+                        {
+                            "id": "contained-ab-ag",
+                            "content": "Περιεχόμενη των πλευρών ΑΒ και ΑΓ",
+                            "correctGroupId": "angle-a-only"
+                        },
+                        {
+                            "id": "contained-ab-bg",
+                            "content": "Περιεχόμενη των πλευρών ΑΒ και ΒΓ",
+                            "correctGroupId": "angle-b-only"
+                        },
+                        {
+                            "id": "contained-ag-bg",
+                            "content": "Περιεχόμενη των πλευρών ΑΓ και ΒΓ",
+                            "correctGroupId": "angle-g-only"
+                        },
+                        {
+                            "id": "adjacent-bg",
+                            "content": "Προσκείμενες στην πλευρά ΒΓ",
+                            "correctGroupId": "angle-b-g"
+                        },
+                        {
+                            "id": "adjacent-ag",
+                            "content": "Προσκείμενες στην πλευρά ΑΓ",
+                            "correctGroupId": "angle-a-g"
+                        },
+                        {
+                            "id": "adjacent-ab",
+                            "content": "Προσκείμενες στην πλευρά ΑΒ",
+                            "correctGroupId": "angle-a-b"
+                        },
+                        {
+                            "id": "opposite-ab",
+                            "content": "Απέναντι από την πλευρά ΑΒ",
+                            "correctGroupId": "angle-g-only"
+                        },
+                        {
+                            "id": "opposite-ag",
+                            "content": "Απέναντι από την πλευρά ΑΓ",
+                            "correctGroupId": "angle-b-only"
+                        },
+                        {
+                            "id": "opposite-bg",
+                            "content": "Απέναντι από την πλευρά ΒΓ",
+                            "correctGroupId": "angle-a-only"
+                        }
+                    ],
+                    "groups": [
+                        {
+                            "id": "angle-a-only",
+                            "title": "Γωνία Α"
+                        },
+                        {
+                            "id": "angle-b-only",
+                            "title": "Γωνία Β"
+                        },
+                        {
+                            "id": "angle-g-only",
+                            "title": "Γωνία Γ"
+                        },
+                        {
+                            "id": "angle-a-b",
+                            "title": "Γωνίες Α και Β"
+                        },
+                        {
+                            "id": "angle-a-g",
+                            "title": "Γωνίες Α και Γ"
+                        },
+                        {
+                            "id": "angle-b-g",
+                            "title": "Γωνίες Β και Γ"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "activity-content-1.8",
+            "type": "activity-content",
+            "region": "center",
+            "config": {
+                "settings": {},
+                "data": {
+                    "bankLabel": "Περιγραφές προς τοποθέτηση"
+                }
+            }
+        },
+        {
+            "id": "geometry-triangle-plot-1.8",
+            "type": "plot-widget",
+            "region": "left",
+            "config": {
+                "settings": {
+                    "width": 280,
+                    "height": 260,
+                    "xMin": -6,
+                    "xMax": 6,
+                    "yMin": -4,
+                    "yMax": 6,
+                    "showGrid": true,
+                    "showLegend": false,
+                    "title": "",
+                    "accessibleLabel": "Σκαληνό τρίγωνο ΑΒΓ σε σύστημα αξόνων",
+                    "axisLabels": {
+                        "x": "x",
+                        "y": "y"
+                    },
+                    "graphItems": [
+                        {
+                            "id": "vertex-a",
+                            "label": "Α",
+                            "showCoordinates": true,
+                            "y": -2,
+                            "type": "point",
+                            "x": -4
+                        },
+                        {
+                            "id": "vertex-b",
+                            "label": "Β",
+                            "showCoordinates": true,
+                            "y": -1,
+                            "type": "point",
+                            "x": 4
+                        },
+                        {
+                            "id": "vertex-g",
+                            "label": "Γ",
+                            "showCoordinates": true,
+                            "y": 4,
+                            "type": "point",
+                            "x": 1
+                        },
+                        {
+                            "id": "side-ab",
+                            "y2": -1,
+                            "type": "segment",
+                            "y1": -2,
+                            "x1": -4,
+                            "x2": 4
+                        },
+                        {
+                            "id": "side-bg",
+                            "y2": 4,
+                            "type": "segment",
+                            "y1": -1,
+                            "x1": 4,
+                            "x2": 1
+                        },
+                        {
+                            "id": "side-ga",
+                            "y2": -2,
+                            "type": "segment",
+                            "y1": 4,
+                            "x1": 1,
+                            "x2": -4
+                        }
+                    ],
+                    "showTicks": false
+                }
+            }
+        }
+    ],
+    "activity": {
+        "id": "1.8",
+        "code": "1.8",
+        "title": "Γωνίες τριγώνου ΑΒΓ (▦)",
+        "objective": "Τοποθέτησε κάθε περιγραφή στη γωνία ή στο ζεύγος γωνιών στο οποίο αναφέρεται. Απέναντι από μία πλευρά βρίσκεται η γωνία στην απέναντι κορυφή (π.χ. απέναντι από την ΑΒ είναι η Γ). Προσκείμενες σε μία πλευρά είναι οι γωνίες στις δύο κορυφές της (π.χ. στην ΑΒ είναι οι Α και Β). Περιεχόμενη δύο πλευρών είναι η γωνία ανάμεσα στις πλευρές, στην κοινή κορυφή τους (π.χ. των ΑΒ και ΑΓ είναι η Α).",
+        "theory": {
+            "title": "Γωνίες τριγώνου",
+            "content": "\n- **Απέναντι από μια πλευρά** βρίσκεται η γωνία στην κορυφή που δεν ανήκει στην πλευρά. Για παράδειγμα, απέναντι από την ΑΒ είναι η Γ.\n- **Προσκείμενες σε μια πλευρά** είναι οι γωνίες στις δύο κορυφές της. Για την ΑΒ είναι οι Α και Β.\n- **Περιεχόμενη γωνία δύο πλευρών** είναι η γωνία στην κοινή κορυφή τους. Για τις ΑΒ και ΑΓ είναι η Α."
+        },
+        "mode": "entry-grid",
+        "usesResources": [
+            "geometry-triangle-angle-relations-grid-1.8",
+            "dataset-triangleAngleVenn",
+            "activity-content-1.8",
+            "geometry-triangle-plot-1.8"
+        ]
+    }
 }

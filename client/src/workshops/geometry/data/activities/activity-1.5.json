@@ -1,166 +1,60 @@
 {
-    "schemaVersion": "1.0",
-    "documentType": "activity",
-    "language": "el",
-    "resources": [
-        {
-            "id": "dataset-triangleSides",
-            "type": "activity-data",
-            "config": {
-                "settings": {},
-                "data": {
-                    "bankLabel": "Τρίγωνα προς ταξινόμηση",
-                    "scoreCorrect": 1,
-                    "scoreIncorrect": 0,
-                    "groups": [
-                        {
-                            "id": "isosceles",
-                            "title": "Ισοσκελές"
-                        },
-                        {
-                            "id": "scalene",
-                            "title": "Σκαληνό"
-                        },
-                        {
-                            "id": "equilateral",
-                            "title": "Ισόπλευρο"
-                        }
-                    ],
-                    "items": [
-                        {
-                            "id": "equilateral-2",
-                            "content": "Πλευρές: 6 cm, 6 cm, 6 cm",
-                            "correctGroupId": "equilateral"
-                        },
-                        {
-                            "id": "scalene-1",
-                            "content": "Πλευρές: 4 cm, 5 cm, 6 cm",
-                            "correctGroupId": "scalene"
-                        },
-                        {
-                            "id": "isosceles-2",
-                            "content": "Πλευρές: 7 cm, 7 cm, 10 cm",
-                            "correctGroupId": "isosceles"
-                        },
-                        {
-                            "id": "equilateral-1",
-                            "content": "Πλευρές: 4 cm, 4 cm, 4 cm",
-                            "correctGroupId": "equilateral"
-                        },
-                        {
-                            "id": "scalene-2",
-                            "content": "Πλευρές: 5 cm, 6 cm, 7 cm",
-                            "correctGroupId": "scalene"
-                        },
-                        {
-                            "id": "isosceles-1",
-                            "content": "Πλευρές: 5 cm, 5 cm, 6 cm",
-                            "correctGroupId": "isosceles"
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "id": "activity-content-1.5",
-            "type": "activity-content",
-            "region": "center",
-            "config": {
-                "settings": {},
-                "data": {
-                    "bankLabel": "Τρίγωνα προς ταξινόμηση"
-                }
-            }
-        },
-        {
-            "id": "geometry-triangle-plot-1.5",
-            "type": "plot-widget",
-            "region": "left",
-            "config": {
-                "settings": {
-                    "width": 280,
-                    "height": 260,
-                    "xMin": -6,
-                    "xMax": 6,
-                    "yMin": -4,
-                    "yMax": 6,
-                    "showGrid": true,
-                    "showLegend": false,
-                    "title": "",
-                    "accessibleLabel": "Σκαληνό τρίγωνο ΑΒΓ σε σύστημα αξόνων",
-                    "axisLabels": {
-                        "x": "x",
-                        "y": "y"
-                    },
-                    "graphItems": [
-                        {
-                            "id": "vertex-a",
-                            "label": "Α",
-                            "showCoordinates": true,
-                            "y": -2,
-                            "type": "point",
-                            "x": -4
-                        },
-                        {
-                            "id": "vertex-b",
-                            "label": "Β",
-                            "showCoordinates": true,
-                            "y": -1,
-                            "type": "point",
-                            "x": 4
-                        },
-                        {
-                            "id": "vertex-g",
-                            "label": "Γ",
-                            "showCoordinates": true,
-                            "y": 4,
-                            "type": "point",
-                            "x": 1
-                        },
-                        {
-                            "id": "side-ab",
-                            "y2": -1,
-                            "type": "segment",
-                            "y1": -2,
-                            "x1": -4,
-                            "x2": 4
-                        },
-                        {
-                            "id": "side-bg",
-                            "y2": 4,
-                            "type": "segment",
-                            "y1": -1,
-                            "x1": 4,
-                            "x2": 1
-                        },
-                        {
-                            "id": "side-ga",
-                            "y2": -2,
-                            "type": "segment",
-                            "y1": 4,
-                            "x1": 1,
-                            "x2": -4
-                        }
-                    ],
-                    "showTicks": false
-                }
-            }
+  "schemaVersion": "1.0",
+  "documentType": "activity",
+  "language": "el",
+  "resources": [
+    {
+      "id": "geometry-angle-sum-1.5",
+      "type": "geogebra",
+      "region": "center",
+      "config": {
+        "settings": {
+          "roomId": "geometry-lab-1-5-angle-sum",
+          "fixedObjectNames": ["sideAB", "sideBC", "sideCA", "angleA", "angleB", "angleC", "angleSum", "sumText"],
+          "sharedObjectNames": ["A", "B", "C", "sideAB", "sideBC", "sideCA", "angleA", "angleB", "angleC", "angleSum", "sumText"],
+          "initialCommands": [
+            "A = (-4, -2)",
+            "B = (4, -2)",
+            "C = (0, 4)",
+            "SetCaption(A, \"Α\")",
+            "SetCaption(B, \"Β\")",
+            "SetCaption(C, \"Γ\")",
+            "SetLabelMode(A, 3)",
+            "SetLabelMode(B, 3)",
+            "SetLabelMode(C, 3)",
+            "sideAB = Segment(A, B)",
+            "sideBC = Segment(B, C)",
+            "sideCA = Segment(C, A)",
+            "angleA = Angle(B, A, C)",
+            "angleB = Angle(A, B, C)",
+            "angleC = Angle(B, C, A)",
+            "SetCaption(angleA, \"Α = %v\")",
+            "SetCaption(angleB, \"Β = %v\")",
+            "SetCaption(angleC, \"Γ = %v\")",
+            "SetLabelMode(angleA, 3)",
+            "SetLabelMode(angleB, 3)",
+            "SetLabelMode(angleC, 3)",
+            "ShowLabel(angleA, true)",
+            "ShowLabel(angleB, true)",
+            "ShowLabel(angleC, true)",
+            "angleSum = angleA + angleB + angleC",
+            "ShowLabel(angleSum, false)",
+            "sumText = Text(\"Άθροισμα γωνιών = \" + angleSum + \"°\", (-4, 4.5))"
+          ]
         }
-    ],
-    "activity": {
-        "id": "1.5",
-        "code": "1.5",
-        "title": "Είδη τριγώνων ανάλογα με τη σχέση πλευρών (🧩)",
-        "objective": "Ταξινόμησε κάθε τρίγωνο με βάση τα μήκη των πλευρών του.",
-        "theory": {
-            "title": "Είδη τριγώνων ως προς τις πλευρές",
-            "content": "Τα τρίγωνα ταξινομούνται ανάλογα με το πλήθος των ίσων πλευρών τους.\n\n- **Ισόπλευρο:** έχει τρεις ίσες πλευρές.\n- **Ισοσκελές:** έχει δύο ίσες πλευρές.\n- **Σκαληνό:** έχει τρεις άνισες πλευρές.\n\nΣε ισοσκελές τρίγωνο, οι γωνίες απέναντι από τις ίσες πλευρές είναι ίσες."
-        },
-        "mode": "placement-board",
-        "usesResources": [
-            "dataset-triangleSides",
-            "activity-content-1.5",
-            "geometry-triangle-plot-1.5"
-        ]
+      }
     }
+  ],
+  "activity": {
+    "id": "1.5",
+    "code": "1.5",
+    "title": "Άθροισμα γωνιών τριγώνου (🧮)",
+    "objective": "Μετακίνησε τις κορυφές του τριγώνου και παρατήρησε τις μετρήσεις των γωνιών και το άθροισμά τους.",
+    "theory": {
+      "title": "Άθροισμα γωνιών τριγώνου",
+      "content": "Μετακίνησε ελεύθερα τις κορυφές του τριγώνου. Οι τρεις γωνίες αλλάζουν, αλλά το άθροισμά τους παραμένει 180°."
+    },
+    "mode": "geogebra",
+    "usesResources": ["geometry-angle-sum-1.5"]
+  }
 }

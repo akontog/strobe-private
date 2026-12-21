@@ -32,37 +32,48 @@ export default function DataAccordion({
   labelClassName = '',
   selectClassName = '',
   getOptionLabel,
+  sessionActivityId,
+  sessionActivityLabel,
+  endSessionOnChange = true,
+  notifyClassroomSelection = true,
+  dispatchActivityChange = true,
   children
 }) {
   const session = useSessionInputLogger();
   const normalizedOptions = normalizeOptions(options, getOptionLabel);
   const selectedOption = normalizedOptions.find((option) => option.value === String(value));
+  const resolvedSessionActivityId = typeof sessionActivityId === 'function' ? sessionActivityId(value) : sessionActivityId ?? value;
+  const resolvedSessionActivityLabel = typeof sessionActivityLabel === 'function' ? sessionActivityLabel(selectedOption) : sessionActivityLabel ?? selectedOption?.label;
   const previousValue = useRef(String(value || ''));
 
   useEffect(() => {
+    if (!dispatchActivityChange) {
+      previousValue.current = String(value || '');
+      return;
+    }
     if (previousValue.current === String(value || '')) return;
     previousValue.current = String(value || '');
     window.dispatchEvent(new CustomEvent('strobe:activity-changed', { detail: { activityId: String(value || '') } }));
-  }, [value]);
+  }, [dispatchActivityChange, value]);
 
   useEffect(() => {
-    if (session?.role !== 'teacher' || !session.activeSessionId || !selectedOption?.label) return;
-    session.updateActivity(selectedOption.label, value).catch(() => {});
-  }, [selectedOption?.label, session?.activeSessionId, session?.role, session?.updateActivity, value]);
+    if (session?.role !== 'teacher' || !session.activeSessionId || !resolvedSessionActivityLabel) return;
+    session.updateActivity(resolvedSessionActivityLabel, resolvedSessionActivityId).catch(() => {});
+  }, [resolvedSessionActivityId, resolvedSessionActivityLabel, session?.activeSessionId, session?.role, session?.updateActivity]);
 
   useEffect(() => {
-    if (session?.role !== 'teacher' || !session.app || !value) return;
+    if (!notifyClassroomSelection || session?.role !== 'teacher' || !session.app || !value) return;
     fetch('/teacher/classroom/selection', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ app: session.app, activityId: String(value) })
+      body: JSON.stringify({ app: session.app, activityId: String(resolvedSessionActivityId) })
     }).catch(() => {});
-  }, [session?.app, session?.role, value]);
+  }, [notifyClassroomSelection, resolvedSessionActivityId, session?.app, session?.role, value]);
 
   const handleChange = async (nextValue) => {
     if (nextValue === value || typeof onChange !== 'function') return;
     try {
-      if (session?.role === 'teacher') await session.endSession();
+      if (endSessionOnChange && session?.role === 'teacher') await session.endSession();
       onChange(nextValue);
     } catch (error) {
       window.alert(error.message || 'Could not end the current session.');

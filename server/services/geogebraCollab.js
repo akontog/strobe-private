@@ -802,6 +802,7 @@ function initGeogebraCollab({ io, recordCommunication, sessionManager, geogebraL
         id: key,
         state: new Map(),
         perms: new Map(),
+        sharedObjectNames: new Set(),
         members: new Set(),
         membersMeta: new Map()
       });
@@ -930,6 +931,8 @@ function initGeogebraCollab({ io, recordCommunication, sessionManager, geogebraL
     }
 
     if (!isElevated(user) && !getActiveSessionForApp(socketSessionApps.get(user.socketId))) return false;
+
+    if (room.sharedObjectNames?.has(objectName)) return true;
 
     const perm = room.perms.get(objectName);
     if (!perm) {
@@ -1462,6 +1465,10 @@ function initGeogebraCollab({ io, recordCommunication, sessionManager, geogebraL
     room.members.add(socket);
 
     const user = getUserFromSocket(socket);
+    if (isElevated(user) && Array.isArray(data && data.sharedObjectNames)) {
+      room.sharedObjectNames = new Set(data.sharedObjectNames.map(cleanObjectName).filter(Boolean));
+      broadcastPermissions(room);
+    }
     const member = updateMemberMeta(room, socket, {
       displayName: isElevated(user) ? user.displayName : data && data.displayName,
       color: data && data.color,

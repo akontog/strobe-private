@@ -71,6 +71,27 @@
   color: #0f172a;
 }
 
+.groups-accordion__row-number {
+  width: 3rem;
+  color: #64748b !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.groups-accordion__totals-row th,
+.groups-accordion__totals-row td {
+  border-top: 2px solid #94a3b8;
+  background: #e2e8f0;
+  font-weight: 800;
+}
+
+.groups-accordion__correct-count {
+  color: #15803d;
+}
+
+.groups-accordion__incorrect-count {
+  color: #b91c1c;
+}
+
 .groups-accordion__table .green-dot {
   display: inline-block;
   width: 10px;

@@ -15,6 +15,7 @@ export function SessionLogProvider({
   const [completedSession, setCompletedSession] = useState(null);
   const [chatEnabled, setChatEnabled] = useState(false);
   const [scoreVisible, setScoreVisible] = useState(true);
+  const [statisticsVisible, setStatisticsVisible] = useState(true);
   const [feedbackEnabled, setFeedbackEnabled] = useState(false);
   const [answersVisible, setAnswersVisible] = useState(true);
   const [assignmentVisible, setAssignmentVisible] = useState(true);
@@ -85,6 +86,7 @@ export function SessionLogProvider({
           setCompletedSession(payload?.completedSession && typeof payload.completedSession === 'object' ? payload.completedSession : null);
           setChatEnabled(Boolean(payload?.chatEnabled));
           setScoreVisible(payload?.scoreVisible !== false);
+          setStatisticsVisible(payload?.statisticsVisible !== false);
           setFeedbackEnabled(Boolean(payload?.feedbackEnabled));
           setAnswersVisible(payload?.answersVisible !== false);
           setAssignmentVisible(payload?.assignmentVisible !== false);
@@ -228,6 +230,23 @@ export function SessionLogProvider({
     }
   }, [activeActivityId, app, feedbackEnabled, role]);
 
+  const updateStatisticsVisible = useCallback(async (visible) => {
+    if (!app || role !== 'teacher') return;
+    const previous = statisticsVisible;
+    setStatisticsVisible(Boolean(visible));
+    try {
+      const response = await fetch(`/api/session-logs/active/${encodeURIComponent(app)}/statistics/settings`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visible, activityId: activeActivityId || app })
+      });
+      if (!response.ok) throw new Error('Could not update statistics visibility.');
+      const payload = await response.json();
+      setStatisticsVisible(Boolean(payload.visible));
+    } catch (error) {
+      setStatisticsVisible(previous);
+      throw error;
+    }
+  }, [activeActivityId, app, role, statisticsVisible]);
+
   const updateAnswersVisible = useCallback(async (visible) => {
     if (!app || role !== 'teacher') return;
     const previous = answersVisible;
@@ -263,7 +282,7 @@ export function SessionLogProvider({
   }, [activeActivityId, app, assignmentVisible, role]);
 
   return (
-    <SessionLogContext.Provider value={{ logEvent, canEdit, app, role, activeSessionId, activeActivity, activeActivityId, completedSession, chatEnabled, scoreVisible, feedbackEnabled, answersVisible, assignmentVisible, endSession, updateActivity, updateChatEnabled, updateScoreVisible, updateFeedbackEnabled, updateAnswersVisible, updateAssignmentVisible }}>
+    <SessionLogContext.Provider value={{ logEvent, canEdit, app, role, activeSessionId, activeActivity, activeActivityId, completedSession, chatEnabled, scoreVisible, statisticsVisible, feedbackEnabled, answersVisible, assignmentVisible, endSession, updateActivity, updateChatEnabled, updateScoreVisible, updateStatisticsVisible, updateFeedbackEnabled, updateAnswersVisible, updateAssignmentVisible }}>
       {children}
     </SessionLogContext.Provider>
   );

@@ -1,0 +1,15 @@
+{
+  "sessionId": "session-2026-12-17-09-31-01",
+  "app": "identities-lab",
+  "startedAt": "2026-12-17T07:31:01.074Z",
+  "endedAt": "2026-12-17T07:31:33.140Z",
+  "teacherId": "antonis",
+  "students": [],
+  "studentScores": [],
+  "activity": "(x + 2)²",
+  "activityId": "x-plus-2-square",
+  "chatEnabled": false,
+  "scoreVisible": true,
+  "feedbackEnabled": false,
+  "answersVisible": true
+}

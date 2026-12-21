@@ -151,6 +151,7 @@ export default function GeoGebra({
   showSuggestionButtons = false, // Shows GeoGebra's suggestion controls.
   initialCommands = EMPTY_COMMANDS, // Creates an activity-specific starter construction in each shared board.
   fixedObjectNames = EMPTY_FIXED_OBJECT_NAMES, // Keeps starter construction objects fixed while participants work.
+  sharedObjectNames = EMPTY_FIXED_OBJECT_NAMES, // Lets active participants edit selected shared construction objects.
   onConnectionChange, // Receives connection status changes.
   onObjectsChange, // Receives construction object changes.
   onPermissionsChange // Receives permission changes.
@@ -319,6 +320,7 @@ export default function GeoGebra({
     }
 
     const lockedSet = new Set(Array.isArray(locked) ? locked : []);
+    const fixedNameSet = new Set(Array.isArray(fixedObjectNames) ? fixedObjectNames : []);
 
     withRemoteApply(() => {
       const names = api.getAllObjectNames();
@@ -331,7 +333,7 @@ export default function GeoGebra({
           return;
         }
 
-        const isLocked = lockedSet.has(name);
+        const isLocked = lockedSet.has(name) || fixedNameSet.has(name);
         api.setFixed(name, isLocked, true);
       });
     });
@@ -542,7 +544,8 @@ export default function GeoGebra({
             roomId,
             sessionApp,
             displayName: studentIdentity.name,
-            color: studentIdentity.color
+            color: studentIdentity.color,
+            sharedObjectNames: Array.isArray(sharedObjectNames) ? sharedObjectNames : []
           });
           if (typeof onConnectionChange === 'function') {
             onConnectionChange(true);
@@ -606,7 +609,8 @@ export default function GeoGebra({
     showFullscreenButton,
     showSuggestionButtons,
     initialCommands,
-    fixedObjectNames
+    fixedObjectNames,
+    sharedObjectNames
   ]);
 
   return (

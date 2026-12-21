@@ -1,0 +1,22 @@
+{
+  "sessionId": "session-2026-12-19-19-03-11",
+  "app": "geometry-lab",
+  "startedAt": "2026-12-19T17:03:11.431Z",
+  "endedAt": "2026-12-19T17:03:42.352Z",
+  "teacherId": "antonis",
+  "students": [
+    "Chriss"
+  ],
+  "studentScores": [
+    {
+      "student": "Chriss",
+      "score": 0
+    }
+  ],
+  "activity": "1.1 Κατασκευή γωνίας με ημιευθείες (📐)",
+  "activityId": "1.1",
+  "chatEnabled": false,
+  "scoreVisible": true,
+  "feedbackEnabled": false,
+  "answersVisible": true
+}

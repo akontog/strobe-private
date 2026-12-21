@@ -1,0 +1,1 @@
+import{j as t}from"./index-DzgslfgG.js";import{A as r}from"./App-CPA-rZ4x.js";import"./DataAccordion-DpYm8RFn.js";import"./ActivitiesAccordion-BxYGV7vX.js";import"./SharedInputRow-QDG9zYQt.js";function s(){return t.jsx(r,{role:"student"})}export{s as StudentView,s as default};

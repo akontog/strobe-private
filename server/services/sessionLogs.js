@@ -73,7 +73,7 @@ function readActivitySettings(app, activityId) {
 
 function getActivitySettings(app, activityId) {
   const saved = readActivitySettings(app, activityId);
-  return { chatEnabled: Boolean(saved.chatEnabled), scoreVisible: saved.scoreVisible !== false, feedbackEnabled: Boolean(saved.feedbackEnabled), answersVisible: saved.answersVisible !== false, assignmentVisible: saved.assignmentVisible !== false };
+  return { chatEnabled: Boolean(saved.chatEnabled), scoreVisible: saved.scoreVisible !== false, statisticsVisible: saved.statisticsVisible !== false, feedbackEnabled: Boolean(saved.feedbackEnabled), answersVisible: saved.answersVisible !== false, assignmentVisible: saved.assignmentVisible !== false };
 }
 
 function setAppSetting(app, key, value, requestedActivityId) {
@@ -121,6 +121,7 @@ function createSession({ app, activity, activityId, teacherId }) {
     activityId: resolvedActivityId,
     chatEnabled: appSettings.chatEnabled,
     scoreVisible: appSettings.scoreVisible,
+    statisticsVisible: appSettings.statisticsVisible,
     feedbackEnabled: appSettings.feedbackEnabled,
     answersVisible: appSettings.answersVisible,
     assignmentVisible: appSettings.assignmentVisible

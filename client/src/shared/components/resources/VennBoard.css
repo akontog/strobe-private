@@ -326,3 +326,7 @@
     margin-right: 0.7rem;
   }
 }
+.venn-board .placement-board__feedback {
+  margin-left: 0.4rem;
+  font-weight: 800;
+}

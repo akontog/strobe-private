@@ -1,0 +1,1 @@
+import{j as r}from"./index-DzgslfgG.js";import{A as t}from"./App-CPA-rZ4x.js";import"./DataAccordion-DpYm8RFn.js";import"./ActivitiesAccordion-BxYGV7vX.js";import"./SharedInputRow-QDG9zYQt.js";function a(){return r.jsx(t,{role:"teacher"})}export{a as TeacherView,a as default};

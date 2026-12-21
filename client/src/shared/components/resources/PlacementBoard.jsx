@@ -198,6 +198,7 @@ export default function PlacementBoard({
         disabled={interactionDisabled || isItemDisabled}
       >
         {item.content}
+        {hasFeedbackResult ? <strong className="placement-board__feedback" aria-label={isCorrect ? 'Correct' : 'Incorrect'}>{isCorrect ? '\u2713' : '\u2717'}</strong> : null}
       </button>
     );
   };

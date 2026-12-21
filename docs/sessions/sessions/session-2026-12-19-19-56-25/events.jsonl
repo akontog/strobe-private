@@ -1,0 +1,4 @@
+{"seq":1,"t":1797702985464,"activity":"1.6 Γωνίες τριγώνου ΑΒΓ (🧩)","event":"student.joined","student":"Chriss","data":{}}
+{"seq":2,"t":1797702986711,"activity":"geometry:1.6","event":"grouping.item.moved","student":"Chriss","data":{"itemId":"contained-ab-ag","from":"__bank__","to":"angle-b-g"}}
+{"seq":3,"t":1797702996033,"activity":"geometry:1.6","event":"grouping.item.moved","student":"Chriss","data":{"itemId":"contained-ab-ag","from":"angle-b-g","to":"angle-a-g"}}
+{"seq":4,"t":1797703024631,"activity":"geometry:1.6","event":"grouping.item.moved","student":"abc","data":{"itemId":"contained-ab-ag","from":"__bank__","to":"angle-a-g"}}

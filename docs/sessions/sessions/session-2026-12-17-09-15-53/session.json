@@ -1,0 +1,62 @@
+{
+  "sessionId": "session-2026-12-17-09-15-53",
+  "app": "identities-lab",
+  "startedAt": "2026-12-17T07:15:53.170Z",
+  "endedAt": "2026-12-17T07:20:58.447Z",
+  "teacherId": "antonis",
+  "students": [
+    "Καλ Χρ",
+    "Doomsday",
+    "Booboo buggin",
+    "XMK",
+    "Ματ Φανου",
+    "Nigga",
+    "Steva",
+    "MaDe",
+    "Doomsday larpers"
+  ],
+  "studentScores": [
+    {
+      "student": "Καλ Χρ",
+      "score": 0
+    },
+    {
+      "student": "Booboo buggin",
+      "score": 0
+    },
+    {
+      "student": "Doomsday",
+      "score": 6
+    },
+    {
+      "student": "Ματ Φανου",
+      "score": 0
+    },
+    {
+      "student": "XMK",
+      "score": 0
+    },
+    {
+      "student": "Nigga",
+      "score": 0
+    },
+    {
+      "student": "Steva",
+      "score": 0
+    },
+    {
+      "student": "MaDe",
+      "score": 0
+    },
+    {
+      "student": "Doomsday larpers",
+      "score": 0
+    }
+  ],
+  "activity": "Σειρά 1",
+  "activityId": "set-1",
+  "chatEnabled": false,
+  "scoreVisible": false,
+  "feedbackEnabled": false,
+  "answersVisible": true
+}

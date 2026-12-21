@@ -13,7 +13,7 @@ router.get('/api/session-logs/active/:app', (req, res) => {
   const session = sessionId ? getActiveSession(sessionId) : null;
   const completedSession = session ? null : getCompletedSessionForApp(req.params.app);
   const settings = session?.metadata || getActivitySettings(req.params.app, req.params.app);
-  return res.json({ sessionId, activity: session?.metadata.activity || '', activityId: session?.metadata.activityId || req.params.app, completedSession, chatEnabled: Boolean(settings.chatEnabled), scoreVisible: settings.scoreVisible !== false, feedbackEnabled: Boolean(settings.feedbackEnabled), answersVisible: settings.answersVisible !== false, assignmentVisible: settings.assignmentVisible !== false });
+  return res.json({ sessionId, activity: session?.metadata.activity || '', activityId: session?.metadata.activityId || req.params.app, completedSession, chatEnabled: Boolean(settings.chatEnabled), scoreVisible: settings.scoreVisible !== false, statisticsVisible: settings.statisticsVisible !== false, feedbackEnabled: Boolean(settings.feedbackEnabled), answersVisible: settings.answersVisible !== false, assignmentVisible: settings.assignmentVisible !== false });
 });
 
 router.get('/api/session-logs/active/:app/chat', (req, res) => {
@@ -58,6 +58,11 @@ router.post('/api/session-logs/active/:app/chat/settings', requireRole(['teacher
 router.post('/api/session-logs/active/:app/score/settings', requireRole(['teacher']), (req, res) => {
   if (!isSessionApp(req.params.app)) return res.status(404).json({ error: 'Unknown app.' });
   return res.json({ visible: setAppSetting(req.params.app, 'scoreVisible', req.body?.visible, req.body?.activityId) });
+});
+
+router.post('/api/session-logs/active/:app/statistics/settings', requireRole(['teacher']), (req, res) => {
+  if (!isSessionApp(req.params.app)) return res.status(404).json({ error: 'Unknown app.' });
+  return res.json({ visible: setAppSetting(req.params.app, 'statisticsVisible', req.body?.visible, req.body?.activityId) });
 });
 
 router.post('/api/session-logs/active/:app/feedback/settings', requireRole(['teacher']), (req, res) => {

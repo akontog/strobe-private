@@ -100,6 +100,11 @@
   box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.15) !important;
 }
 
+.placement-board__feedback {
+  margin-left: 0.4rem;
+  font-weight: 800;
+}
+
 .grouping-dd-item.is-locked {
   opacity: 0.55;
   cursor: not-allowed;
