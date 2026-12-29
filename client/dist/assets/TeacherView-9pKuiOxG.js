@@ -1,0 +1,1 @@
+import{j as r}from"./index-BiZ7U6eD.js";import{A as t}from"./App-BCbB5aLe.js";import"./DataAccordion-BzuhLqIJ.js";import"./ActivitiesAccordion-DW8EVfHS.js";import"./SharedInputRow-DgWPvDcX.js";import"./algebraTileScoring-DHSbPGSh.js";function s(){return r.jsx(t,{role:"teacher"})}export{s as TeacherView,s as default};

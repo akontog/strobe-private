@@ -1,1 +1,0 @@
-import{j as t}from"./index-DzgslfgG.js";import{A as r}from"./App-NwAoMFcO.js";import"./ActivitiesAccordion-BxYGV7vX.js";function s(){return t.jsx(r,{role:"student"})}export{s as StudentView,s as default};

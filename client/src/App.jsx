@@ -467,12 +467,12 @@ function App() {
     labs: { label: tNav('labs'), items: [
       { label: tNav('items.polynomial'), path: '/workshops/polynomials' },
       { label: tNav('items.identities'), path: '/workshops/identities-lab' },
+      { label: tNav('items.factorization'), path: '/workshops/factorization-lab' },
       { label: tNav('items.equations'), path: '/workshops/equations-lab' },
       { label: tNav('items.linearSystems'), path: '/workshops/linear-systems' },
       { label: tNav('items.probabilities'), path: '/workshops/probabilities-lab' },
       { label: tNav('items.geometry'), path: '/workshops/geometry-lab' },
       { label: tNav('items.buffon'), path: '/workshops/buffon-needle' },
-      { label: tNav('items.factorization'), path: '/workshops/factorization-lab' },
       { label: tNav('items.neural'), path: '/workshops/neural-lab' },
       { label: tNav('items.primes'), path: '/workshops/primes-lab' }
     ] },

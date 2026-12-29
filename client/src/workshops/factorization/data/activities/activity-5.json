@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "activity",
+  "language": "el",
+  "resources": [
+    {
+      "id": "activity-data-5",
+      "type": "activity-data",
+      "config": {
+        "settings": {},
+        "data": {
+          "initialTiles": [
+            { "id": "tile-xy", "type": "xy", "sign": 1, "orientation": "horizontal", "x": 12, "y": 10 },
+            { "id": "tile-x", "type": "x", "sign": 1, "orientation": "horizontal", "x": 6, "y": 12 },
+            { "id": "tile-y", "type": "y", "sign": 1, "orientation": "vertical", "x": 17, "y": 4 },
+            { "id": "tile-one", "type": "one", "sign": 1, "orientation": "horizontal", "x": 10, "y": 5 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "activity-5-algebra-tiles",
+      "type": "algebra-tiles",
+      "region": "center",
+      "config": {
+        "settings": {
+          "mode": "area",
+          "variables": ["x", "y"],
+          "preserveTilesOnSessionStart": true,
+          "card": false
+        }
+      }
+    },
+    {
+      "id": "activity-5-area-preview",
+      "type": "math-preview",
+      "region": "bottom",
+      "config": {
+        "settings": {
+          "label": "Εμβαδόν ορθογωνίου",
+          "formula": "(x + 1)(y + 1)"
+        }
+      }
+    }
+  ],
+  "activity": {
+    "id": "5",
+    "code": "5.",
+    "title": "Διαστάσεις Ορθογωνίου (🧱)",
+    "objective": "Τοποθέτησε τα πλακίδια x, xy, y και 1 ώστε να σχηματίσουν ορθογώνιο με πλευρές x + 1 και y + 1.",
+    "instructions": "Σύρε τα τέσσερα πλακίδια ώστε να σχηματίσουν ένα ορθογώνιο. Το εμβαδόν του ορθογωνίου είναι (x + 1)(y + 1).",
+    "mode": "algebraTiles",
+    "usesResources": [
+      "activity-data-5",
+      "activity-5-algebra-tiles",
+      "activity-5-area-preview"
+    ]
+  }
+}
+

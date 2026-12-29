@@ -6,10 +6,13 @@ Strobe is a collaborative learning environment that brings interactive activitie
 
 ## Table of Contents
 
-- [Tech Stack](#tech-stack)
-- [Structure](#structure)
-- [Requirements](#requirements)
-- [Install & Deploy](#install-deploy)
+- [Strobe](#strobe)
+  - [About](#about)
+  - [Table of Contents](#table-of-contents)
+  - [Tech Stack](#tech-stack)
+  - [Structure](#structure)
+  - [Requirements](#requirements)
+  - [Install Deploy](#install-deploy)
 
 ## Tech Stack
 
@@ -23,21 +26,12 @@ Strobe is a collaborative learning environment that brings interactive activitie
 ## Structure
 
 - [Strobe](#strobe)
+  - [About](#about)
   - [Table of Contents](#table-of-contents)
   - [Tech Stack](#tech-stack)
   - [Structure](#structure)
-    - [Client](#client)
-    - [Application Server](#application-server)
-    - [Vision Server](#vision-server)
-    - [Documentation](#documentation)
-    - [node\_modules](#node_modules)
-    - [package.json](#packagejson)
-    - [agents](#agents)
   - [Requirements](#requirements)
   - [Install Deploy](#install-deploy)
-    - [Install](#install)
-    - [Client (Vite dev)](#client-vite-dev)
-    - [Server](#server)
 
 ### Client
 
@@ -111,6 +105,9 @@ npm run build:all
 
 The folder client/dist contains build output only.
 
+### Vision (TODO - να τσεκάρω)
+
+pip install opencv-python numpy ultralytics deep-sort-realtime setuptools==80.9.0
 
 ### Server
 ```powershell

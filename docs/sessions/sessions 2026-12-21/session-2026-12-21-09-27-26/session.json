@@ -1,0 +1,64 @@
+{
+  "sessionId": "session-2026-12-21-09-27-26",
+  "app": "geometry-lab",
+  "startedAt": "2026-12-21T07:27:26.783Z",
+  "endedAt": "2026-12-21T07:29:10.178Z",
+  "teacherId": "antonis",
+  "students": [
+    "ATK",
+    "Clock it",
+    "Δεμα",
+    "Doctor goon",
+    "ΧΑ",
+    "Giwrgos",
+    "Kebab Giaourtlou 🤤",
+    "Mar_chriss",
+    "ΚΒ"
+  ],
+  "studentScores": [
+    {
+      "student": "ATK",
+      "score": 0
+    },
+    {
+      "student": "Clock it",
+      "score": 1
+    },
+    {
+      "student": "Δεμα",
+      "score": 1
+    },
+    {
+      "student": "Doctor goon",
+      "score": 0
+    },
+    {
+      "student": "Giwrgos",
+      "score": 1
+    },
+    {
+      "student": "Kebab Giaourtlou 🤤",
+      "score": 0
+    },
+    {
+      "student": "ΧΑ",
+      "score": 0
+    },
+    {
+      "student": "Mar_chriss",
+      "score": 1
+    },
+    {
+      "student": "ΚΒ",
+      "score": 1
+    }
+  ],
+  "activity": "1.2 Είδη γωνιών στον αριθμητικό άξονα (↔)",
+  "activityId": "1.2",
+  "chatEnabled": false,
+  "scoreVisible": false,
+  "statisticsVisible": true,
+  "feedbackEnabled": true,
+  "answersVisible": true,
+  "assignmentVisible": true
+}

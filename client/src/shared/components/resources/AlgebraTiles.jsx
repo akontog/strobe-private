@@ -357,14 +357,55 @@ export default function AlgebraTiles({
     || (equationsFromTiles ? tileEquationSides : suppliedEquationSides)
     || tileEquationSides;
   const getRegionCorrectness = (regionTiles, regionId) => {
-    if (!feedbackEnabled || !regionTiles?.length) return null;
+    if (!feedbackEnabled) return null;
     if (typeof regionFeedback?.[regionId] === 'boolean') return regionFeedback[regionId];
+    const unorderedFactorPair = boardMode === 'area'
+      && ['top', 'left', 'center'].includes(regionId)
+      && (tileScoring?.unorderedGroups || []).some((group) => (
+        Array.isArray(group) && group.includes('top') && group.includes('left')
+      ));
+    if (unorderedFactorPair) {
+      const getExpectedValues = (region) => {
+        const expected = tileScoring?.regions?.[region];
+        return (Array.isArray(expected) ? expected : [expected])
+          .filter((entry) => entry && typeof entry === 'object');
+      };
+      const getActualCounts = (regionTilesForCounts = []) => {
+        const counts = Object.fromEntries(TILE_TYPES.map((type) => [type, 0]));
+        regionTilesForCounts.forEach((tile) => {
+          if (Object.hasOwn(counts, tile.type)) counts[tile.type] += tile.sign < 0 ? -1 : 1;
+        });
+        return counts;
+      };
+      const matches = (actual, expected) => TILE_TYPES.every((type) => (
+        actual[type] === Number(expected[type] || 0)
+      ));
+      const topActual = getActualCounts(areaTiles?.horizontal);
+      const leftActual = getActualCounts(areaTiles?.vertical);
+      const topExpected = getExpectedValues('top');
+      const leftExpected = getExpectedValues('left');
+      const distinctFactors = (tileScoring?.distinctGroups || []).some((group) => (
+        Array.isArray(group) && group.includes('top') && group.includes('left')
+      ));
+      const factorPairCorrect = topExpected.some((top) => leftExpected.some((left) => {
+        const sameExpectedFactor = TILE_TYPES.every((type) => (
+          Number(top[type] || 0) === Number(left[type] || 0)
+        ));
+        return (!distinctFactors || !sameExpectedFactor)
+          && matches(topActual, top)
+          && matches(leftActual, left);
+      }));
+      const centerExpected = getExpectedValues('center');
+      const centerActual = getActualCounts(areaTiles?.product);
+      const centerCorrect = centerExpected.some((expected) => matches(centerActual, expected));
+      return factorPairCorrect && centerCorrect;
+    }
     const expected = tileScoring?.regions?.[regionId];
     const alternatives = (Array.isArray(expected) ? expected : [expected])
       .filter((entry) => entry && typeof entry === 'object');
     if (!alternatives.length) return null;
     const actualCounts = Object.fromEntries(TILE_TYPES.map((type) => [type, 0]));
-    regionTiles.forEach((tile) => {
+    (Array.isArray(regionTiles) ? regionTiles : []).forEach((tile) => {
       if (Object.hasOwn(actualCounts, tile.type)) actualCounts[tile.type] += tile.sign < 0 ? -1 : 1;
     });
     return alternatives.some((alternative) => TILE_TYPES.every((type) => (
@@ -1179,19 +1220,19 @@ export default function AlgebraTiles({
               </div>
             ))
           ) : null}
-          {areaTiles?.horizontal.length ? (
+          {areaTiles?.horizontal.length || (feedbackEnabled && getRegionCorrectness(areaTiles?.horizontal, 'top') !== null) ? (
             <output className="algebra-tiles__factor algebra-tiles__factor--horizontal" style={{
-              left: `${(horizontalBounds.left + horizontalBounds.right) / 2}px`,
-              top: `${Math.max(0, horizontalBounds.top - 34)}px`
+              left: Number.isFinite(horizontalBounds.left) ? `${(horizontalBounds.left + horizontalBounds.right) / 2}px` : `${T_CHART_AXIS_X + GRID_UNIT}px`,
+              top: Number.isFinite(horizontalBounds.top) ? `${Math.max(0, horizontalBounds.top - 34)}px` : '2px'
             }}>
               ({formatPolynomial(areaTiles.horizontal, variables)})
               {renderFeedbackMark(getRegionCorrectness(areaTiles.horizontal, 'top'))}
             </output>
           ) : null}
-          {areaTiles?.vertical.length ? (
+          {areaTiles?.vertical.length || (feedbackEnabled && getRegionCorrectness(areaTiles?.vertical, 'left') !== null) ? (
             <output className="algebra-tiles__factor algebra-tiles__factor--vertical" style={{
-              left: `${Math.max(0, verticalBounds.left - 80)}px`,
-              top: `${(verticalBounds.top + verticalBounds.bottom) / 2}px`
+              left: Number.isFinite(verticalBounds.left) ? `${Math.max(0, verticalBounds.left - 80)}px` : `${Math.max(0, T_CHART_AXIS_X - 80)}px`,
+              top: Number.isFinite(verticalBounds.top) ? `${(verticalBounds.top + verticalBounds.bottom) / 2}px` : `${T_CHART_AXIS_Y}px`
             }}>
               ({formatPolynomial(areaTiles.vertical, variables)})
               {renderFeedbackMark(getRegionCorrectness(areaTiles.vertical, 'left'))}

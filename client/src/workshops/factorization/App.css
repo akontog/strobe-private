@@ -10,6 +10,29 @@
   max-width: none;
 }
 
+.factorization-common-zone--grid .factorization-workspace {
+  flex: 1 1 0;
+}
+
+.factorization-equation-panel {
+  flex: 0 1 300px;
+  max-width: 320px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.factorization-input-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.factorization-input-grid .activity-input-grid__group-fields {
+  gap: 0.45rem;
+}
+
 .factorization-target {
   margin: 0 0 0.75rem;
   color: #0f172a;

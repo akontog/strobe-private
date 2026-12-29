@@ -1,0 +1,272 @@
+﻿{
+    "schemaVersion":  "1.0",
+    "documentType":  "activity",
+    "language":  "el",
+    "resources":  [
+                      {
+                          "id":  "activity-data-4",
+                          "type":  "activity-data",
+                          "config":  {
+                                         "settings":  {
+
+                                                      },
+                                         "data":  {
+                                                      "questionSetTitle":  "Ομάδα τριωνύμων",
+                                                      "questionSetLabel":  "Επέλεξε ομάδα",
+                                                      "questionSets":  [
+                                                                           {
+                                                                               "id":  "trinomial-pair-1",
+                                                                               "label":  "x² + 3x + 2, x² − 3x + 2",
+                                                                               "inputGroups":  [
+                                                                                                   {
+                                                                                                       "id":  "trinomial-positive",
+                                                                                                       "legend":  "\\(x^2 + 3x + 2\\)",
+                                                                                                       "legendFormat":  "mathjax",
+                                                                                                       "columns":  5,
+                                                                                                       "fields":  [
+                                                                                                                      {
+                                                                                                                          "id":  "product",
+                                                                                                                          "label":  "αβ",
+                                                                                                                          "ariaLabel":  "αβ για x² + 3x + 2"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "sum",
+                                                                                                                          "label":  "α + β",
+                                                                                                                          "ariaLabel":  "α + β για x² + 3x + 2"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "alpha",
+                                                                                                                          "label":  "α",
+                                                                                                                          "ariaLabel":  "α για x² + 3x + 2"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "beta",
+                                                                                                                          "label":  "β",
+                                                                                                                          "ariaLabel":  "β για x² + 3x + 2"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "factors",
+                                                                                                                          "label":  "(x + α) (x + β)",
+                                                                                                                          "ariaLabel":  "Παράγοντες για x² + 3x + 2"
+                                                                                                                      }
+                                                                                                                  ]
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "id":  "trinomial-negative-linear",
+                                                                                                       "legend":  "\\(x^2 - 3x + 2\\)",
+                                                                                                       "legendFormat":  "mathjax",
+                                                                                                       "columns":  5,
+                                                                                                       "fields":  [
+                                                                                                                      {
+                                                                                                                          "id":  "product",
+                                                                                                                          "label":  "αβ",
+                                                                                                                          "ariaLabel":  "αβ για x² − 3x + 2"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "sum",
+                                                                                                                          "label":  "α + β",
+                                                                                                                          "ariaLabel":  "α + β για x² − 3x + 2"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "alpha",
+                                                                                                                          "label":  "α",
+                                                                                                                          "ariaLabel":  "α για x² − 3x + 2"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "beta",
+                                                                                                                          "label":  "β",
+                                                                                                                          "ariaLabel":  "β για x² − 3x + 2"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "factors",
+                                                                                                                          "label":  "(x + α) (x + β)",
+                                                                                                                          "ariaLabel":  "Παράγοντες για x² − 3x + 2"
+                                                                                                                      }
+                                                                                                                  ]
+                                                                                                   }
+                                                                                               ]
+                                                                           },
+                                                                           {
+                                                                               "id":  "trinomial-pair-2",
+                                                                               "label":  "x² + 5x − 6, x² − x − 2",
+                                                                               "inputGroups":  [
+                                                                                                   {
+                                                                                                       "id":  "trinomial-mixed-signs",
+                                                                                                       "legend":  "\\(x^2 + 5x - 6\\)",
+                                                                                                       "legendFormat":  "mathjax",
+                                                                                                       "columns":  5,
+                                                                                                       "fields":  [
+                                                                                                                      {
+                                                                                                                          "id":  "product",
+                                                                                                                          "label":  "αβ",
+                                                                                                                          "ariaLabel":  "αβ για x² + 5x − 6"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "sum",
+                                                                                                                          "label":  "α + β",
+                                                                                                                          "ariaLabel":  "α + β για x² + 5x − 6"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "alpha",
+                                                                                                                          "label":  "α",
+                                                                                                                          "ariaLabel":  "α για x² + 5x − 6"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "beta",
+                                                                                                                          "label":  "β",
+                                                                                                                          "ariaLabel":  "β για x² + 5x − 6"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "factors",
+                                                                                                                          "label":  "(x + α) (x + β)",
+                                                                                                                          "ariaLabel":  "Παράγοντες για x² + 5x − 6"
+                                                                                                                      }
+                                                                                                                  ]
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "id":  "trinomial-negative-two",
+                                                                                                       "legend":  "\\(x^2 - x - 2\\)",
+                                                                                                       "legendFormat":  "mathjax",
+                                                                                                       "columns":  5,
+                                                                                                       "fields":  [
+                                                                                                                      {
+                                                                                                                          "id":  "product",
+                                                                                                                          "label":  "αβ",
+                                                                                                                          "ariaLabel":  "αβ για x² − x − 2"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "sum",
+                                                                                                                          "label":  "α + β",
+                                                                                                                          "ariaLabel":  "α + β για x² − x − 2"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "alpha",
+                                                                                                                          "label":  "α",
+                                                                                                                          "ariaLabel":  "α για x² − x − 2"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "beta",
+                                                                                                                          "label":  "β",
+                                                                                                                          "ariaLabel":  "β για x² − x − 2"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "factors",
+                                                                                                                          "label":  "(x + α) (x + β)",
+                                                                                                                          "ariaLabel":  "Παράγοντες για x² − x − 2"
+                                                                                                                      }
+                                                                                                                  ]
+                                                                                                   }
+                                                                                               ]
+                                                                           },
+                                                                           {
+                                                                               "id":  "trinomial-pair-3",
+                                                                               "label":  "x² + x − 2, x² − 5x + 6",
+                                                                               "inputGroups":  [
+                                                                                                   {
+                                                                                                       "id":  "trinomial-positive-x",
+                                                                                                       "legend":  "\\(x^2 + x - 2\\)",
+                                                                                                       "legendFormat":  "mathjax",
+                                                                                                       "columns":  5,
+                                                                                                       "fields":  [
+                                                                                                                      {
+                                                                                                                          "id":  "product",
+                                                                                                                          "label":  "αβ",
+                                                                                                                          "ariaLabel":  "αβ για x² + x − 2"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "sum",
+                                                                                                                          "label":  "α + β",
+                                                                                                                          "ariaLabel":  "α + β για x² + x − 2"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "alpha",
+                                                                                                                          "label":  "α",
+                                                                                                                          "ariaLabel":  "α για x² + x − 2"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "beta",
+                                                                                                                          "label":  "β",
+                                                                                                                          "ariaLabel":  "β για x² + x − 2"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "factors",
+                                                                                                                          "label":  "(x + α) (x + β)",
+                                                                                                                          "ariaLabel":  "Παράγοντες για x² + x − 2"
+                                                                                                                      }
+                                                                                                                  ]
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "id":  "trinomial-five-six",
+                                                                                                       "legend":  "\\(x^2 - 5x + 6\\)",
+                                                                                                       "legendFormat":  "mathjax",
+                                                                                                       "columns":  5,
+                                                                                                       "fields":  [
+                                                                                                                      {
+                                                                                                                          "id":  "product",
+                                                                                                                          "label":  "αβ",
+                                                                                                                          "ariaLabel":  "αβ για x² − 5x + 6"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "sum",
+                                                                                                                          "label":  "α + β",
+                                                                                                                          "ariaLabel":  "α + β για x² − 5x + 6"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "alpha",
+                                                                                                                          "label":  "α",
+                                                                                                                          "ariaLabel":  "α για x² − 5x + 6"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "beta",
+                                                                                                                          "label":  "β",
+                                                                                                                          "ariaLabel":  "β για x² − 5x + 6"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "id":  "factors",
+                                                                                                                          "label":  "(x + α) (x + β)",
+                                                                                                                          "ariaLabel":  "Παράγοντες για x² − 5x + 6"
+                                                                                                                      }
+                                                                                                                  ]
+                                                                                                   }
+                                                                                               ]
+                                                                           }
+                                                                       ]
+                                                  }
+                                     }
+                      },
+                      {
+                          "id":  "activity-4-input-grid",
+                          "type":  "input-grid",
+                          "region":  "center",
+                          "config":  {
+                                         "settings":  {
+                                                          "columns":  1,
+                                                          "card":  false
+                                                      }
+                                     }
+                      },
+                      {
+                          "id":  "activity-4-equation",
+                          "type":  "equation",
+                          "region":  "left",
+                          "config":  {
+                                         "settings":  {
+                                                          "expression":  "x^2 + (\\alpha + \\beta)x + \\alpha\\beta"
+                                                      }
+                                     }
+                      }
+                  ],
+    "activity":  {
+                     "id":  "4",
+                     "code":  "4.",
+                     "title":  "Παραγοντοποίηση τριωνύμων με α και β (▦)",
+                     "objective":  "Βρες τις τιμές των αβ, α + β, α και β και γράψε την παραγοντοποίηση κάθε τριωνύμου.",
+                     "instructions":  "Για κάθε τριώνυμο, συμπλήρωσε το γινόμενο αβ, το άθροισμα α + β, τις τιμές των α και β και τους παράγοντες (x + α) (x + β).",
+                     "mode":  "input-grid",
+                     "usesResources":  [
+                                           "activity-data-4",
+                                           "activity-4-input-grid",
+                                           "activity-4-equation"
+                                       ]
+                 }
+}

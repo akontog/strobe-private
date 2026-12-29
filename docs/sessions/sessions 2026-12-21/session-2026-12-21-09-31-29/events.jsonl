@@ -1,0 +1,94 @@
+{"seq":1,"t":1797838289486,"activity":"1.3 Είδη τριγώνων ανάλογα τις γωνίες (🧩)","event":"student.joined","student":"Mar_chriss","data":{}}
+{"seq":2,"t":1797838289620,"activity":"1.3 Είδη τριγώνων ανάλογα τις γωνίες (🧩)","event":"student.joined","student":"ΚΒ","data":{}}
+{"seq":3,"t":1797838289890,"activity":"1.3 Είδη τριγώνων ανάλογα τις γωνίες (🧩)","event":"student.joined","student":"Clock it","data":{}}
+{"seq":4,"t":1797838289894,"activity":"1.3 Είδη τριγώνων ανάλογα τις γωνίες (🧩)","event":"student.joined","student":"Giwrgos","data":{}}
+{"seq":5,"t":1797838289938,"activity":"1.3 Είδη τριγώνων ανάλογα τις γωνίες (🧩)","event":"student.joined","student":"Δεμα","data":{}}
+{"seq":6,"t":1797838290284,"activity":"1.3 Είδη τριγώνων ανάλογα τις γωνίες (🧩)","event":"student.joined","student":"ΧΑ","data":{}}
+{"seq":7,"t":1797838290338,"activity":"1.3 Είδη τριγώνων ανάλογα τις γωνίες (🧩)","event":"student.joined","student":"Doctor goon","data":{}}
+{"seq":8,"t":1797838290370,"activity":"1.3 Είδη τριγώνων ανάλογα τις γωνίες (🧩)","event":"student.joined","student":"MFC","data":{}}
+{"seq":9,"t":1797838290372,"activity":"1.3 Είδη τριγώνων ανάλογα τις γωνίες (🧩)","event":"student.joined","student":"FISH. MAN.","data":{}}
+{"seq":10,"t":1797838292068,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Doctor goon","data":{"itemId":"right-2","from":"__bank__","to":"right"}}
+{"seq":11,"t":1797838292903,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"acute-1","from":"__bank__","to":"right"}}
+{"seq":12,"t":1797838293850,"activity":"geometry:1.3","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"right-2","from":"__bank__","to":"right"}}
+{"seq":13,"t":1797838295333,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"acute-1","from":"right","to":"acute"}}
+{"seq":14,"t":1797838297225,"activity":"geometry:1.3","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"right-1","from":"__bank__","to":"right"}}
+{"seq":15,"t":1797838298655,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"right-1","from":"__bank__","to":"right"}}
+{"seq":16,"t":1797838298823,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"obtuse-2","from":"__bank__","to":"obtuse"}}
+{"seq":17,"t":1797838298923,"activity":"geometry:1.3","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"acute-2","from":"__bank__","to":"acute"}}
+{"seq":18,"t":1797838299947,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"obtuse-2","from":"__bank__","to":"right"}}
+{"seq":19,"t":1797838299981,"activity":"geometry:1.3","event":"grouping.item.moved","student":"MFC","data":{"itemId":"right-1","from":"__bank__","to":"acute"}}
+{"seq":20,"t":1797838300963,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"right-1","from":"__bank__","to":"right"}}
+{"seq":21,"t":1797838301717,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"right-2","from":"__bank__","to":"right"}}
+{"seq":22,"t":1797838302778,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"right-1","from":"__bank__","to":"acute"}}
+{"seq":23,"t":1797838302910,"activity":"geometry:1.3","event":"grouping.item.moved","student":"MFC","data":{"itemId":"right-2","from":"__bank__","to":"acute"}}
+{"seq":24,"t":1797838303497,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Doctor goon","data":{"itemId":"acute-1","from":"__bank__","to":"acute"}}
+{"seq":25,"t":1797838303798,"activity":"geometry:1.3","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"obtuse-1","from":"__bank__","to":"obtuse"}}
+{"seq":26,"t":1797838303998,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"right-2","from":"__bank__","to":"right"}}
+{"seq":27,"t":1797838305297,"activity":"geometry:1.3","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"obtuse-2","from":"__bank__","to":"obtuse"}}
+{"seq":28,"t":1797838306303,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"acute-1","from":"__bank__","to":"acute"}}
+{"seq":29,"t":1797838306480,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"right-1","from":"acute","to":"right"}}
+{"seq":30,"t":1797838306951,"activity":"geometry:1.3","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"acute-1","from":"__bank__","to":"acute"}}
+{"seq":31,"t":1797838308371,"activity":"geometry:1.3","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"acute-2","from":"__bank__","to":"acute"}}
+{"seq":32,"t":1797838308552,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"obtuse-2","from":"__bank__","to":"obtuse"}}
+{"seq":33,"t":1797838308863,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"acute-1","from":"__bank__","to":"acute"}}
+{"seq":34,"t":1797838309150,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"obtuse-1","from":"__bank__","to":"obtuse"}}
+{"seq":35,"t":1797838309226,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"right-2","from":"__bank__","to":"right"}}
+{"seq":36,"t":1797838309573,"activity":"geometry:1.3","event":"grouping.item.moved","student":"FISH. MAN.","data":{"itemId":"right-1","from":"__bank__","to":"right"}}
+{"seq":37,"t":1797838309706,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"obtuse-1","from":"__bank__","to":"acute"}}
+{"seq":38,"t":1797838311143,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"acute-1","from":"__bank__","to":"obtuse"}}
+{"seq":39,"t":1797838311316,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"acute-2","from":"__bank__","to":"acute"}}
+{"seq":40,"t":1797838312445,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"acute-2","from":"__bank__","to":"acute"}}
+{"seq":41,"t":1797838312542,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"obtuse-1","from":"__bank__","to":"obtuse"}}
+{"seq":42,"t":1797838313013,"activity":"geometry:1.3","event":"grouping.item.moved","student":"FISH. MAN.","data":{"itemId":"acute-1","from":"__bank__","to":"acute"}}
+{"seq":43,"t":1797838313103,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"acute-1","from":"acute","to":"obtuse"}}
+{"seq":44,"t":1797838313578,"activity":"geometry:1.3","event":"grouping.item.moved","student":"MFC","data":{"itemId":"right-2","from":"acute","to":"right"}}
+{"seq":45,"t":1797838313683,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Doctor goon","data":{"itemId":"obtuse-1","from":"__bank__","to":"obtuse"}}
+{"seq":46,"t":1797838314453,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"acute-1","from":"obtuse","to":"acute"}}
+{"seq":47,"t":1797838314721,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"acute-2","from":"__bank__","to":"obtuse"}}
+{"seq":48,"t":1797838315244,"activity":"geometry:1.3","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"acute-1","from":"__bank__","to":"acute"}}
+{"seq":49,"t":1797838315382,"activity":"geometry:1.3","event":"grouping.item.moved","student":"FISH. MAN.","data":{"itemId":"obtuse-2","from":"__bank__","to":"obtuse"}}
+{"seq":50,"t":1797838315883,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"right-2","from":"right","to":"__bank__"}}
+{"seq":51,"t":1797838316308,"activity":"geometry:1.3","event":"grouping.item.moved","student":"MFC","data":{"itemId":"right-1","from":"acute","to":"right"}}
+{"seq":52,"t":1797838317157,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"obtuse-2","from":"right","to":"__bank__"}}
+{"seq":53,"t":1797838317730,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"right-2","from":"__bank__","to":"right"}}
+{"seq":54,"t":1797838317958,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"acute-1","from":"acute","to":"right"}}
+{"seq":55,"t":1797838318257,"activity":"geometry:1.3","event":"grouping.item.moved","student":"FISH. MAN.","data":{"itemId":"obtuse-1","from":"__bank__","to":"obtuse"}}
+{"seq":56,"t":1797838318596,"activity":"geometry:1.3","event":"grouping.item.moved","student":"MFC","data":{"itemId":"acute-1","from":"__bank__","to":"acute"}}
+{"seq":57,"t":1797838319135,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"acute-1","from":"right","to":"acute"}}
+{"seq":58,"t":1797838320328,"activity":"geometry:1.3","event":"grouping.item.moved","student":"FISH. MAN.","data":{"itemId":"right-2","from":"__bank__","to":"right"}}
+{"seq":59,"t":1797838323104,"activity":"geometry:1.3","event":"grouping.item.moved","student":"FISH. MAN.","data":{"itemId":"acute-2","from":"__bank__","to":"acute"}}
+{"seq":60,"t":1797838323708,"activity":"geometry:1.3","event":"grouping.item.moved","student":"MFC","data":{"itemId":"obtuse-2","from":"__bank__","to":"obtuse"}}
+{"seq":61,"t":1797838324137,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"acute-1","from":"acute","to":"right"}}
+{"seq":62,"t":1797838324878,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Doctor goon","data":{"itemId":"obtuse-1","from":"obtuse","to":"__bank__"}}
+{"seq":63,"t":1797838326008,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Doctor goon","data":{"itemId":"obtuse-2","from":"__bank__","to":"obtuse"}}
+{"seq":64,"t":1797838326105,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"acute-2","from":"obtuse","to":"__bank__"}}
+{"seq":65,"t":1797838327527,"activity":"geometry:1.3","event":"grouping.item.moved","student":"MFC","data":{"itemId":"acute-2","from":"__bank__","to":"obtuse"}}
+{"seq":66,"t":1797838328162,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"acute-2","from":"__bank__","to":"acute"}}
+{"seq":67,"t":1797838329692,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"obtuse-2","from":"__bank__","to":"obtuse"}}
+{"seq":68,"t":1797838330328,"activity":"geometry:1.3","event":"grouping.item.moved","student":"MFC","data":{"itemId":"acute-2","from":"obtuse","to":"acute"}}
+{"seq":69,"t":1797838333101,"activity":"geometry:1.3","event":"grouping.item.moved","student":"MFC","data":{"itemId":"obtuse-1","from":"__bank__","to":"obtuse"}}
+{"seq":70,"t":1797838333175,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"obtuse-2","from":"obtuse","to":"__bank__"}}
+{"seq":71,"t":1797838338715,"activity":"geometry:1.3","event":"grouping.item.moved","student":"MFC","data":{"itemId":"acute-2","from":"acute","to":"__bank__"}}
+{"seq":72,"t":1797838339873,"activity":"geometry:1.3","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"obtuse-1","from":"__bank__","to":"obtuse"}}
+{"seq":73,"t":1797838340530,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"obtuse-2","from":"__bank__","to":"obtuse"}}
+{"seq":74,"t":1797838341970,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Doctor goon","data":{"itemId":"acute-1","from":"acute","to":"__bank__"}}
+{"seq":75,"t":1797838343570,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Doctor goon","data":{"itemId":"obtuse-1","from":"__bank__","to":"acute"}}
+{"seq":76,"t":1797838348043,"activity":"geometry:1.3","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"obtuse-2","from":"__bank__","to":"obtuse"}}
+{"seq":77,"t":1797838349373,"activity":"geometry:1.3","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"right-1","from":"__bank__","to":"right"}}
+{"seq":78,"t":1797838350754,"activity":"geometry:1.3","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"right-2","from":"__bank__","to":"right"}}
+{"seq":79,"t":1797838352423,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"right-2","from":"__bank__","to":"acute"}}
+{"seq":80,"t":1797838362688,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"right-2","from":"acute","to":"obtuse"}}
+{"seq":81,"t":1797838364678,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"right-2","from":"obtuse","to":"right"}}
+{"seq":82,"t":1797838365728,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"acute-1","from":"right","to":"acute"}}
+{"seq":83,"t":1797838367176,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"obtuse-2","from":"__bank__","to":"obtuse"}}
+{"seq":84,"t":1797838367312,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Doctor goon","data":{"itemId":"right-1","from":"__bank__","to":"acute"}}
+{"seq":85,"t":1797838368383,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"obtuse-1","from":"__bank__","to":"acute"}}
+{"seq":86,"t":1797838368653,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Doctor goon","data":{"itemId":"obtuse-1","from":"acute","to":"__bank__"}}
+{"seq":87,"t":1797838369532,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"obtuse-1","from":"acute","to":"obtuse"}}
+{"seq":88,"t":1797838369879,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Doctor goon","data":{"itemId":"right-1","from":"acute","to":"__bank__"}}
+{"seq":89,"t":1797838370781,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Doctor goon","data":{"itemId":"acute-1","from":"__bank__","to":"acute"}}
+{"seq":90,"t":1797838371118,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"acute-2","from":"__bank__","to":"right"}}
+{"seq":91,"t":1797838372108,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"acute-2","from":"right","to":"acute"}}
+{"seq":92,"t":1797838372718,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Mar_chriss","data":{"itemId":"right-1","from":"__bank__","to":"right"}}
+{"seq":93,"t":1797838384879,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Doctor goon","data":{"itemId":"obtuse-2","from":"obtuse","to":"acute"}}
+{"seq":94,"t":1797838385613,"activity":"geometry:1.3","event":"grouping.item.moved","student":"Doctor goon","data":{"itemId":"obtuse-2","from":"acute","to":"obtuse"}}

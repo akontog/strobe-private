@@ -1,0 +1,69 @@
+{"seq":1,"t":1797838926995,"activity":"1.7 Είδη τριγώνων ανάλογα με τη σχέση πλευρών (🧩)","event":"student.joined","student":"Giwrgos","data":{}}
+{"seq":2,"t":1797838927049,"activity":"1.7 Είδη τριγώνων ανάλογα με τη σχέση πλευρών (🧩)","event":"student.joined","student":"Monsterholic","data":{}}
+{"seq":3,"t":1797838927089,"activity":"1.7 Είδη τριγώνων ανάλογα με τη σχέση πλευρών (🧩)","event":"student.joined","student":"Δεμα","data":{}}
+{"seq":4,"t":1797838927185,"activity":"1.7 Είδη τριγώνων ανάλογα με τη σχέση πλευρών (🧩)","event":"student.joined","student":"Clock it","data":{}}
+{"seq":5,"t":1797838927224,"activity":"1.7 Είδη τριγώνων ανάλογα με τη σχέση πλευρών (🧩)","event":"student.joined","student":"MFC","data":{}}
+{"seq":6,"t":1797838927236,"activity":"1.7 Είδη τριγώνων ανάλογα με τη σχέση πλευρών (🧩)","event":"student.joined","student":"ΧΑ","data":{}}
+{"seq":7,"t":1797838927306,"activity":"1.7 Είδη τριγώνων ανάλογα με τη σχέση πλευρών (🧩)","event":"student.joined","student":"ΚΒ","data":{}}
+{"seq":8,"t":1797838927330,"activity":"1.7 Είδη τριγώνων ανάλογα με τη σχέση πλευρών (🧩)","event":"student.joined","student":"Kebab Giaourtlou 🤤","data":{}}
+{"seq":9,"t":1797838927455,"activity":"1.7 Είδη τριγώνων ανάλογα με τη σχέση πλευρών (🧩)","event":"student.joined","student":"Negroi ths tailandhs","data":{}}
+{"seq":10,"t":1797838929456,"activity":"geometry:1.7","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"equilateral-2","from":"__bank__","to":"equilateral"}}
+{"seq":11,"t":1797838929660,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"equilateral-2","from":"__bank__","to":"equilateral"}}
+{"seq":12,"t":1797838930051,"activity":"geometry:1.7","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"scalene-2","from":"__bank__","to":"scalene"}}
+{"seq":13,"t":1797838930465,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Kebab Giaourtlou 🤤","data":{"itemId":"equilateral-2","from":"__bank__","to":"equilateral"}}
+{"seq":14,"t":1797838931334,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"equilateral-2","from":"__bank__","to":"equilateral"}}
+{"seq":15,"t":1797838931647,"activity":"geometry:1.7","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"scalene-1","from":"__bank__","to":"scalene"}}
+{"seq":16,"t":1797838932524,"activity":"geometry:1.7","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"equilateral-1","from":"__bank__","to":"equilateral"}}
+{"seq":17,"t":1797838932611,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"scalene-1","from":"__bank__","to":"scalene"}}
+{"seq":18,"t":1797838932672,"activity":"geometry:1.7","event":"grouping.item.moved","student":"MFC","data":{"itemId":"equilateral-2","from":"__bank__","to":"equilateral"}}
+{"seq":19,"t":1797838932875,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Kebab Giaourtlou 🤤","data":{"itemId":"scalene-1","from":"__bank__","to":"scalene"}}
+{"seq":20,"t":1797838933563,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"scalene-1","from":"__bank__","to":"scalene"}}
+{"seq":21,"t":1797838934510,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"equilateral-2","from":"__bank__","to":"isosceles"}}
+{"seq":22,"t":1797838934685,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Kebab Giaourtlou 🤤","data":{"itemId":"isosceles-2","from":"__bank__","to":"isosceles"}}
+{"seq":23,"t":1797838935533,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"isosceles-2","from":"__bank__","to":"isosceles"}}
+{"seq":24,"t":1797838935905,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"equilateral-1","from":"__bank__","to":"equilateral"}}
+{"seq":25,"t":1797838936372,"activity":"geometry:1.7","event":"grouping.item.moved","student":"MFC","data":{"itemId":"equilateral-1","from":"__bank__","to":"equilateral"}}
+{"seq":26,"t":1797838936609,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"equilateral-2","from":"__bank__","to":"equilateral"}}
+{"seq":27,"t":1797838937211,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Kebab Giaourtlou 🤤","data":{"itemId":"equilateral-1","from":"__bank__","to":"equilateral"}}
+{"seq":28,"t":1797838937332,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"scalene-1","from":"__bank__","to":"isosceles"}}
+{"seq":29,"t":1797838937821,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"equilateral-1","from":"__bank__","to":"equilateral"}}
+{"seq":30,"t":1797838938140,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"isosceles-2","from":"__bank__","to":"isosceles"}}
+{"seq":31,"t":1797838938431,"activity":"geometry:1.7","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"isosceles-2","from":"__bank__","to":"isosceles"}}
+{"seq":32,"t":1797838939425,"activity":"geometry:1.7","event":"grouping.item.moved","student":"MFC","data":{"itemId":"isosceles-2","from":"__bank__","to":"isosceles"}}
+{"seq":33,"t":1797838939435,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Kebab Giaourtlou 🤤","data":{"itemId":"scalene-2","from":"__bank__","to":"scalene"}}
+{"seq":34,"t":1797838940353,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"isosceles-1","from":"__bank__","to":"isosceles"}}
+{"seq":35,"t":1797838940926,"activity":"geometry:1.7","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"equilateral-1","from":"__bank__","to":"equilateral"}}
+{"seq":36,"t":1797838940939,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Kebab Giaourtlou 🤤","data":{"itemId":"isosceles-1","from":"__bank__","to":"isosceles"}}
+{"seq":37,"t":1797838941482,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"scalene-2","from":"__bank__","to":"scalene"}}
+{"seq":38,"t":1797838941498,"activity":"geometry:1.7","event":"grouping.item.moved","student":"MFC","data":{"itemId":"scalene-1","from":"__bank__","to":"scalene"}}
+{"seq":39,"t":1797838941648,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"equilateral-1","from":"__bank__","to":"equilateral"}}
+{"seq":40,"t":1797838942096,"activity":"geometry:1.7","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"isosceles-1","from":"__bank__","to":"isosceles"}}
+{"seq":41,"t":1797838942616,"activity":"geometry:1.7","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"equilateral-2","from":"__bank__","to":"equilateral"}}
+{"seq":42,"t":1797838943008,"activity":"geometry:1.7","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"scalene-2","from":"__bank__","to":"scalene"}}
+{"seq":43,"t":1797838943258,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"equilateral-1","from":"__bank__","to":"isosceles"}}
+{"seq":44,"t":1797838943629,"activity":"geometry:1.7","event":"grouping.item.moved","student":"MFC","data":{"itemId":"isosceles-1","from":"__bank__","to":"isosceles"}}
+{"seq":45,"t":1797838943873,"activity":"geometry:1.7","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"scalene-1","from":"__bank__","to":"scalene"}}
+{"seq":46,"t":1797838943987,"activity":"geometry:1.7","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"isosceles-1","from":"__bank__","to":"isosceles"}}
+{"seq":47,"t":1797838944616,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"scalene-2","from":"__bank__","to":"scalene"}}
+{"seq":48,"t":1797838944796,"activity":"geometry:1.7","event":"grouping.item.moved","student":"MFC","data":{"itemId":"scalene-2","from":"__bank__","to":"scalene"}}
+{"seq":49,"t":1797838944956,"activity":"geometry:1.7","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"isosceles-2","from":"__bank__","to":"isosceles"}}
+{"seq":50,"t":1797838945147,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"scalene-1","from":"isosceles","to":"scalene"}}
+{"seq":51,"t":1797838945430,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"isosceles-1","from":"__bank__","to":"isosceles"}}
+{"seq":52,"t":1797838946085,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"isosceles-1","from":"__bank__","to":"isosceles"}}
+{"seq":53,"t":1797838948582,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"isosceles-2","from":"__bank__","to":"isosceles"}}
+{"seq":54,"t":1797838949547,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"scalene-1","from":"__bank__","to":"scalene"}}
+{"seq":55,"t":1797838950823,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"equilateral-2","from":"isosceles","to":"equilateral"}}
+{"seq":56,"t":1797838951110,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"scalene-2","from":"__bank__","to":"scalene"}}
+{"seq":57,"t":1797838952230,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"equilateral-1","from":"isosceles","to":"equilateral"}}
+{"seq":58,"t":1797838953692,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"scalene-1","from":"scalene","to":"isosceles"}}
+{"seq":59,"t":1797838954629,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"isosceles-2","from":"__bank__","to":"isosceles"}}
+{"seq":60,"t":1797838954880,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Negroi ths tailandhs","data":{"itemId":"equilateral-1","from":"__bank__","to":"equilateral"}}
+{"seq":61,"t":1797838955774,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"isosceles-1","from":"__bank__","to":"scalene"}}
+{"seq":62,"t":1797838956691,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"scalene-2","from":"__bank__","to":"scalene"}}
+{"seq":63,"t":1797838956700,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Negroi ths tailandhs","data":{"itemId":"equilateral-2","from":"__bank__","to":"equilateral"}}
+{"seq":64,"t":1797838966342,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"scalene-1","from":"isosceles","to":"scalene"}}
+{"seq":65,"t":1797838967861,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"isosceles-1","from":"scalene","to":"isosceles"}}
+{"seq":66,"t":1797838970557,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Negroi ths tailandhs","data":{"itemId":"scalene-2","from":"__bank__","to":"scalene"}}
+{"seq":67,"t":1797838972915,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Negroi ths tailandhs","data":{"itemId":"scalene-1","from":"__bank__","to":"scalene"}}
+{"seq":68,"t":1797838974000,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Negroi ths tailandhs","data":{"itemId":"isosceles-1","from":"__bank__","to":"isosceles"}}
+{"seq":69,"t":1797838975120,"activity":"geometry:1.7","event":"grouping.item.moved","student":"Negroi ths tailandhs","data":{"itemId":"isosceles-2","from":"__bank__","to":"isosceles"}}

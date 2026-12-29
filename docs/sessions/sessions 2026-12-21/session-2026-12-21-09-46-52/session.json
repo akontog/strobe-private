@@ -1,0 +1,64 @@
+{
+  "sessionId": "session-2026-12-21-09-46-52",
+  "app": "geometry-lab",
+  "startedAt": "2026-12-21T07:46:52.411Z",
+  "endedAt": "2026-12-21T07:48:36.630Z",
+  "teacherId": "antonis",
+  "students": [
+    "Clock it",
+    "ΚΒ",
+    "Δεμα",
+    "Monsterholic",
+    "MFC",
+    "Negroi ths tailandhs",
+    "ΧΑ",
+    "Giwrgos",
+    "Kebab Giaourtlou 🤤"
+  ],
+  "studentScores": [
+    {
+      "student": "Clock it",
+      "score": 7
+    },
+    {
+      "student": "ΚΒ",
+      "score": 7
+    },
+    {
+      "student": "Δεμα",
+      "score": 7
+    },
+    {
+      "student": "MFC",
+      "score": 7
+    },
+    {
+      "student": "Monsterholic",
+      "score": 2
+    },
+    {
+      "student": "Negroi ths tailandhs",
+      "score": 7
+    },
+    {
+      "student": "Giwrgos",
+      "score": 6
+    },
+    {
+      "student": "ΧΑ",
+      "score": 7
+    },
+    {
+      "student": "Kebab Giaourtlou 🤤",
+      "score": 7
+    }
+  ],
+  "activity": "1.9 Κριτήρια ισότητας τριγώνων (🧩)",
+  "activityId": "1.9",
+  "chatEnabled": false,
+  "scoreVisible": true,
+  "statisticsVisible": true,
+  "feedbackEnabled": true,
+  "answersVisible": false,
+  "assignmentVisible": true
+}

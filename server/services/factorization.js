@@ -7,6 +7,8 @@ const QUESTION_IDS = new Set([
   '2x2-plus-5xy-plus-2y2',
   '3x2-plus-5xy-plus-2y2'
 ]);
+const QUESTION_SET_IDS = new Set(['trinomial-set-1', 'trinomial-set-2']);
+const POLYNOMIAL_IDS = new Set(['alpha-beta-1', 'alpha-beta-2', 'alpha-beta-3']);
 const TILE_TYPES = new Set(['one', 'x', 'y', 'x2', 'xy', 'y2']);
 
 function cleanTiles(value) {
@@ -31,7 +33,10 @@ function initFactorization({ recordCommunication, getUpgradeClientInfo, getWebSo
   const studentsBySocket = new Map();
   let studentSeq = 0;
   let sessionSeq = 0;
+  let activityId = '1';
   let questionId = 'perfect-square';
+  let questionSetId = 'trinomial-set-1';
+  let polynomialId = 'alpha-beta-1';
   let tiles = [];
 
   function record(event, direction, from, to, payload) {
@@ -43,7 +48,7 @@ function initFactorization({ recordCommunication, getUpgradeClientInfo, getWebSo
       id: student.id, name: student.name, username: student.name,
       isCorrect: student.isCorrect, tiles: student.tiles || [], isConnected: true, connected: true
     }));
-    const message = JSON.stringify({ type: 'factorization_state', questionId, tiles, participants, roster: participants });
+    const message = JSON.stringify({ type: 'factorization_state', activityId, questionId, questionSetId, polynomialId, tiles, participants, roster: participants });
     (target ? [target] : [...teachers, ...studentsBySocket.keys()]).forEach((socket) => {
       if (socket.readyState === 1) socket.send(message);
     });
@@ -76,13 +81,22 @@ function initFactorization({ recordCommunication, getUpgradeClientInfo, getWebSo
       } else if (type === 'request_state') {
         emitState(ws);
       } else if (type === 'teacher_lesson' && teachers.has(ws)) {
+        const nextActivityId = sanitizeString(message.activityId, 8) || '1';
         const nextQuestionId = sanitizeString(message.questionId, 80);
-        if (!QUESTION_IDS.has(nextQuestionId)) return;
-        questionId = nextQuestionId;
+        const nextQuestionSetId = sanitizeString(message.questionSetId, 80);
+        const nextPolynomialId = sanitizeString(message.polynomialId, 80);
+        if (!['1', '2', '3', '4', '5'].includes(nextActivityId)) return;
+        if (nextActivityId === '1' && !QUESTION_IDS.has(nextQuestionId)) return;
+        if (nextActivityId === '2' && !POLYNOMIAL_IDS.has(nextPolynomialId)) return;
+        if (nextActivityId === '4' && !QUESTION_SET_IDS.has(nextQuestionSetId)) return;
+        activityId = nextActivityId;
+        if (nextActivityId === '1') questionId = nextQuestionId;
+        if (nextActivityId === '2') polynomialId = nextPolynomialId;
+        if (nextActivityId === '4') questionSetId = nextQuestionSetId;
         tiles = cleanTiles(message.tiles);
         studentsBySocket.forEach((student) => { student.isCorrect = false; student.tiles = tiles.map((tile) => ({ ...tile })); });
         emitState();
-      } else if (type === 'tiles_update' && studentsBySocket.has(ws)) {
+      } else if (type === 'tiles_update' && ['1', '5'].includes(activityId) && studentsBySocket.has(ws)) {
         const nextTiles = cleanTiles(message.tiles);
         const student = studentsBySocket.get(ws);
         student.tiles = nextTiles;

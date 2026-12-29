@@ -1,0 +1,8 @@
+{
+  "chatEnabled": false,
+  "scoreVisible": true,
+  "statisticsVisible": false,
+  "feedbackEnabled": true,
+  "answersVisible": false,
+  "assignmentVisible": true
+}

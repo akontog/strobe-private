@@ -1,4 +1,0 @@
-{"seq":1,"t":1797431477384,"activity":"(a + b)² =","event":"student.joined","student":"Chriss","data":{}}
-{"seq":2,"t":1797431483459,"activity":"identities:2","event":"activity.tiles.changed","student":"Chriss","data":{"tiles":[{"id":"1797431516500-0.042633210172629776","type":"x","sign":1,"x":8,"y":25}]}}
-{"seq":3,"t":1797431492194,"activity":"identities:2","event":"activity.tiles.changed","student":"Chriss","data":{"tiles":[{"id":"1797431516500-0.042633210172629776","type":"x","sign":1,"x":8,"y":14}]}}
-{"seq":4,"t":1797431494076,"activity":"identities:2","event":"activity.tiles.changed","student":"Chriss","data":{"tiles":[{"id":"1797431516500-0.042633210172629776","type":"x","sign":1,"x":4,"y":11}]}}

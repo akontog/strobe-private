@@ -1,0 +1,69 @@
+{
+  "sessionId": "session-2026-12-21-09-21-49",
+  "app": "geometry-lab",
+  "startedAt": "2026-12-21T07:21:49.950Z",
+  "endedAt": "2026-12-21T07:24:25.222Z",
+  "teacherId": "antonis",
+  "students": [
+    "Δεμα",
+    "ATK",
+    "ΚΒ",
+    "Mar_chriss",
+    "Giwrgos",
+    "Clock it 💗",
+    "Kouneli mple",
+    "Doomsday gooners",
+    "ΧΑ",
+    "Gio kar"
+  ],
+  "studentScores": [
+    {
+      "student": "Δεμα",
+      "score": 1
+    },
+    {
+      "student": "ATK",
+      "score": 1
+    },
+    {
+      "student": "Giwrgos",
+      "score": 0
+    },
+    {
+      "student": "ΚΒ",
+      "score": 1
+    },
+    {
+      "student": "Mar_chriss",
+      "score": 1
+    },
+    {
+      "student": "Clock it 💗",
+      "score": 1
+    },
+    {
+      "student": "Kouneli mple",
+      "score": 1
+    },
+    {
+      "student": "Doomsday gooners",
+      "score": 1
+    },
+    {
+      "student": "ΧΑ",
+      "score": 0
+    },
+    {
+      "student": "Gio kar",
+      "score": 1
+    }
+  ],
+  "activity": "1.1 Κατασκευή γωνίας με ημιευθείες (📐)",
+  "activityId": "1.1",
+  "chatEnabled": false,
+  "scoreVisible": true,
+  "statisticsVisible": true,
+  "feedbackEnabled": false,
+  "answersVisible": true,
+  "assignmentVisible": true
+}

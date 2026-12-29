@@ -18,10 +18,42 @@
     {
       "id": "1",
       "code": "1.",
-      "title": "Παραγοντοποίηση τριωνύμων με πλακίδια",
+      "title": "Παραγοντοποίηση τριωνύμων με πλακίδια (🧱)",
       "objective": "Τοποθέτησε τα πλακίδια ώστε να σχηματίσουν ορθογώνιο και διάβασε τους παράγοντες από τις πλευρές.",
       "mode": "activity-content",
       "activityFile": "activities/activity-1.json"
+    },
+    {
+      "id": "2",
+      "code": "2.",
+      "title": "Κοινός παράγοντας (▦)",
+      "objective": "Βρες τον κοινό αριθμητικό παράγοντα και τις κοινές δυνάμεις των α και β.",
+      "mode": "input-grid",
+      "activityFile": "activities/activity-2.json"
+    },
+    {
+      "id": "3",
+      "code": "3.",
+      "title": "Ομαδοποίηση (🧩)",
+      "objective": "Ομαδοποίησε κατάλληλα τους όρους ώστε να προκύψει κοινός διωνυμικός παράγοντας.",
+      "mode": "placement-board",
+      "activityFile": "activities/activity-3.json"
+    },
+    {
+      "id": "4",
+      "code": "4.",
+      "title": "Παραγοντοποίηση τριωνύμων με α και β (▦)",
+      "objective": "Βρες τις τιμές των αβ, α + β, α και β και γράψε την παραγοντοποίηση κάθε τριωνύμου.",
+      "mode": "input-grid",
+      "activityFile": "activities/activity-4.json"
+    },
+    {
+      "id": "5",
+      "code": "5.",
+      "title": "Διαστάσεις Ορθογωνίου (🧱)",
+      "objective": "Τοποθέτησε τα πλακίδια x, xy, y και 1 ώστε να σχηματίσουν ορθογώνιο με πλευρές x + 1 και y + 1.",
+      "mode": "algebraTiles",
+      "activityFile": "activities/activity-5.json"
     }
   ]
 }

@@ -1,0 +1,104 @@
+{"seq":1,"t":1797839212665,"activity":"1.9 Κριτήρια ισότητας τριγώνων (🧩)","event":"student.joined","student":"Clock it","data":{}}
+{"seq":2,"t":1797839212875,"activity":"1.9 Κριτήρια ισότητας τριγώνων (🧩)","event":"student.joined","student":"ΚΒ","data":{}}
+{"seq":3,"t":1797839212928,"activity":"1.9 Κριτήρια ισότητας τριγώνων (🧩)","event":"student.joined","student":"Δεμα","data":{}}
+{"seq":4,"t":1797839213024,"activity":"1.9 Κριτήρια ισότητας τριγώνων (🧩)","event":"student.joined","student":"Monsterholic","data":{}}
+{"seq":5,"t":1797839213042,"activity":"1.9 Κριτήρια ισότητας τριγώνων (🧩)","event":"student.joined","student":"MFC","data":{}}
+{"seq":6,"t":1797839213069,"activity":"1.9 Κριτήρια ισότητας τριγώνων (🧩)","event":"student.joined","student":"Negroi ths tailandhs","data":{}}
+{"seq":7,"t":1797839213146,"activity":"1.9 Κριτήρια ισότητας τριγώνων (🧩)","event":"student.joined","student":"ΧΑ","data":{}}
+{"seq":8,"t":1797839213215,"activity":"1.9 Κριτήρια ισότητας τριγώνων (🧩)","event":"student.joined","student":"Giwrgos","data":{}}
+{"seq":9,"t":1797839213356,"activity":"1.9 Κριτήρια ισότητας τριγώνων (🧩)","event":"student.joined","student":"Kebab Giaourtlou 🤤","data":{}}
+{"seq":10,"t":1797839214219,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"sss","from":"__bank__","to":"sufficient"}}
+{"seq":11,"t":1797839216144,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Negroi ths tailandhs","data":{"itemId":"one-side-angle","from":"__bank__","to":"sufficient"}}
+{"seq":12,"t":1797839216174,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Kebab Giaourtlou 🤤","data":{"itemId":"sss","from":"__bank__","to":"insufficient"}}
+{"seq":13,"t":1797839216200,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"sss","from":"__bank__","to":"sufficient"}}
+{"seq":14,"t":1797839217519,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Negroi ths tailandhs","data":{"itemId":"one-side-angle","from":"sufficient","to":"insufficient"}}
+{"seq":15,"t":1797839218600,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"sas","from":"__bank__","to":"sufficient"}}
+{"seq":16,"t":1797839218654,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Negroi ths tailandhs","data":{"itemId":"aaa","from":"__bank__","to":"sufficient"}}
+{"seq":17,"t":1797839218962,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Kebab Giaourtlou 🤤","data":{"itemId":"sss","from":"insufficient","to":"sufficient"}}
+{"seq":18,"t":1797839219899,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Negroi ths tailandhs","data":{"itemId":"aaa","from":"sufficient","to":"insufficient"}}
+{"seq":19,"t":1797839220061,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"sss","from":"__bank__","to":"sufficient"}}
+{"seq":20,"t":1797839220207,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"sss","from":"__bank__","to":"insufficient"}}
+{"seq":21,"t":1797839220495,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"aaa","from":"__bank__","to":"sufficient"}}
+{"seq":22,"t":1797839220934,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Negroi ths tailandhs","data":{"itemId":"sss","from":"__bank__","to":"sufficient"}}
+{"seq":23,"t":1797839221064,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"aaa","from":"__bank__","to":"insufficient"}}
+{"seq":24,"t":1797839221749,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"sss","from":"insufficient","to":"sufficient"}}
+{"seq":25,"t":1797839222044,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Negroi ths tailandhs","data":{"itemId":"sas","from":"__bank__","to":"sufficient"}}
+{"seq":26,"t":1797839222378,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"aaa","from":"sufficient","to":"insufficient"}}
+{"seq":27,"t":1797839223240,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Negroi ths tailandhs","data":{"itemId":"ssa","from":"__bank__","to":"sufficient"}}
+{"seq":28,"t":1797839223387,"activity":"geometry:1.9","event":"grouping.item.moved","student":"MFC","data":{"itemId":"sss","from":"__bank__","to":"insufficient"}}
+{"seq":29,"t":1797839223592,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"sss","from":"__bank__","to":"sufficient"}}
+{"seq":30,"t":1797839224274,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Negroi ths tailandhs","data":{"itemId":"ssa","from":"sufficient","to":"insufficient"}}
+{"seq":31,"t":1797839224894,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Kebab Giaourtlou 🤤","data":{"itemId":"sas","from":"__bank__","to":"sufficient"}}
+{"seq":32,"t":1797839225169,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"sas","from":"__bank__","to":"sufficient"}}
+{"seq":33,"t":1797839225394,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Negroi ths tailandhs","data":{"itemId":"asa","from":"__bank__","to":"sufficient"}}
+{"seq":34,"t":1797839225566,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"aaa","from":"__bank__","to":"insufficient"}}
+{"seq":35,"t":1797839226121,"activity":"geometry:1.9","event":"grouping.item.moved","student":"MFC","data":{"itemId":"sss","from":"insufficient","to":"sufficient"}}
+{"seq":36,"t":1797839226494,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Negroi ths tailandhs","data":{"itemId":"two-sides","from":"__bank__","to":"insufficient"}}
+{"seq":37,"t":1797839226528,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"sas","from":"__bank__","to":"insufficient"}}
+{"seq":38,"t":1797839227033,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"aaa","from":"__bank__","to":"insufficient"}}
+{"seq":39,"t":1797839227444,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Kebab Giaourtlou 🤤","data":{"itemId":"aaa","from":"__bank__","to":"insufficient"}}
+{"seq":40,"t":1797839227889,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"ssa","from":"__bank__","to":"insufficient"}}
+{"seq":41,"t":1797839229067,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"sas","from":"insufficient","to":"sufficient"}}
+{"seq":42,"t":1797839229239,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"sas","from":"__bank__","to":"sufficient"}}
+{"seq":43,"t":1797839230100,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"ssa","from":"__bank__","to":"sufficient"}}
+{"seq":44,"t":1797839231049,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"ssa","from":"sufficient","to":"insufficient"}}
+{"seq":45,"t":1797839232306,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"asa","from":"__bank__","to":"sufficient"}}
+{"seq":46,"t":1797839232431,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"ssa","from":"__bank__","to":"insufficient"}}
+{"seq":47,"t":1797839233083,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"sss","from":"__bank__","to":"sufficient"}}
+{"seq":48,"t":1797839233469,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"two-sides","from":"__bank__","to":"sufficient"}}
+{"seq":49,"t":1797839234506,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"two-sides","from":"sufficient","to":"insufficient"}}
+{"seq":50,"t":1797839234667,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"sas","from":"__bank__","to":"sufficient"}}
+{"seq":51,"t":1797839235153,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"aaa","from":"__bank__","to":"sufficient"}}
+{"seq":52,"t":1797839235321,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Giwrgos","data":{"itemId":"one-side-angle","from":"__bank__","to":"sufficient"}}
+{"seq":53,"t":1797839235756,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"ssa","from":"__bank__","to":"sufficient"}}
+{"seq":54,"t":1797839239245,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"sas","from":"__bank__","to":"sufficient"}}
+{"seq":55,"t":1797839239643,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"ssa","from":"sufficient","to":"__bank__"}}
+{"seq":56,"t":1797839239756,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"aaa","from":"__bank__","to":"insufficient"}}
+{"seq":57,"t":1797839240636,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"aaa","from":"sufficient","to":"__bank__"}}
+{"seq":58,"t":1797839241433,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"sas","from":"sufficient","to":"__bank__"}}
+{"seq":59,"t":1797839243583,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"asa","from":"__bank__","to":"sufficient"}}
+{"seq":60,"t":1797839243714,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Kebab Giaourtlou 🤤","data":{"itemId":"ssa","from":"__bank__","to":"insufficient"}}
+{"seq":61,"t":1797839246745,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"asa","from":"__bank__","to":"sufficient"}}
+{"seq":62,"t":1797839247676,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"ssa","from":"__bank__","to":"insufficient"}}
+{"seq":63,"t":1797839248749,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"sas","from":"__bank__","to":"sufficient"}}
+{"seq":64,"t":1797839250132,"activity":"geometry:1.9","event":"grouping.item.moved","student":"MFC","data":{"itemId":"aaa","from":"__bank__","to":"sufficient"}}
+{"seq":65,"t":1797839250736,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"asa","from":"__bank__","to":"sufficient"}}
+{"seq":66,"t":1797839252003,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"two-sides","from":"__bank__","to":"insufficient"}}
+{"seq":67,"t":1797839252270,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"two-sides","from":"__bank__","to":"insufficient"}}
+{"seq":68,"t":1797839252789,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Kebab Giaourtlou 🤤","data":{"itemId":"asa","from":"__bank__","to":"sufficient"}}
+{"seq":69,"t":1797839254127,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"one-side-angle","from":"__bank__","to":"insufficient"}}
+{"seq":70,"t":1797839254859,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"one-side-angle","from":"__bank__","to":"insufficient"}}
+{"seq":71,"t":1797839255060,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"one-side-angle","from":"__bank__","to":"insufficient"}}
+{"seq":72,"t":1797839256869,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"two-sides","from":"__bank__","to":"insufficient"}}
+{"seq":73,"t":1797839256954,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Δεμα","data":{"itemId":"asa","from":"__bank__","to":"sufficient"}}
+{"seq":74,"t":1797839258789,"activity":"geometry:1.9","event":"grouping.item.moved","student":"MFC","data":{"itemId":"sas","from":"__bank__","to":"insufficient"}}
+{"seq":75,"t":1797839259878,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"ssa","from":"__bank__","to":"sufficient"}}
+{"seq":76,"t":1797839260083,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"sas","from":"sufficient","to":"__bank__"}}
+{"seq":77,"t":1797839261119,"activity":"geometry:1.9","event":"grouping.item.moved","student":"MFC","data":{"itemId":"ssa","from":"__bank__","to":"insufficient"}}
+{"seq":78,"t":1797839261547,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"sss","from":"sufficient","to":"__bank__"}}
+{"seq":79,"t":1797839262210,"activity":"geometry:1.9","event":"grouping.item.moved","student":"MFC","data":{"itemId":"asa","from":"__bank__","to":"sufficient"}}
+{"seq":80,"t":1797839262571,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Kebab Giaourtlou 🤤","data":{"itemId":"two-sides","from":"__bank__","to":"insufficient"}}
+{"seq":81,"t":1797839263284,"activity":"geometry:1.9","event":"grouping.item.moved","student":"MFC","data":{"itemId":"one-side-angle","from":"__bank__","to":"insufficient"}}
+{"seq":82,"t":1797839265254,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"one-side-angle","from":"insufficient","to":"__bank__"}}
+{"seq":83,"t":1797839267224,"activity":"geometry:1.9","event":"grouping.item.moved","student":"MFC","data":{"itemId":"two-sides","from":"__bank__","to":"sufficient"}}
+{"seq":84,"t":1797839268054,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Kebab Giaourtlou 🤤","data":{"itemId":"one-side-angle","from":"__bank__","to":"insufficient"}}
+{"seq":85,"t":1797839273433,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"aaa","from":"insufficient","to":"sufficient"}}
+{"seq":86,"t":1797839275382,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"aaa","from":"sufficient","to":"insufficient"}}
+{"seq":87,"t":1797839277241,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΧΑ","data":{"itemId":"one-side-angle","from":"__bank__","to":"insufficient"}}
+{"seq":88,"t":1797839277868,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"two-sides","from":"__bank__","to":"insufficient"}}
+{"seq":89,"t":1797839278244,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"ssa","from":"__bank__","to":"sufficient"}}
+{"seq":90,"t":1797839281045,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"sas","from":"__bank__","to":"sufficient"}}
+{"seq":91,"t":1797839282527,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Clock it","data":{"itemId":"ssa","from":"sufficient","to":"insufficient"}}
+{"seq":92,"t":1797839295227,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"one-side-angle","from":"__bank__","to":"sufficient"}}
+{"seq":93,"t":1797839301029,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"sss","from":"__bank__","to":"insufficient"}}
+{"seq":94,"t":1797839303104,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"ssa","from":"sufficient","to":"__bank__"}}
+{"seq":95,"t":1797839303116,"activity":"geometry:1.9","event":"grouping.item.moved","student":"ΚΒ","data":{"itemId":"one-side-angle","from":"sufficient","to":"insufficient"}}
+{"seq":96,"t":1797839304155,"activity":"geometry:1.9","event":"grouping.item.moved","student":"MFC","data":{"itemId":"aaa","from":"sufficient","to":"insufficient"}}
+{"seq":97,"t":1797839304673,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"sss","from":"insufficient","to":"__bank__"}}
+{"seq":98,"t":1797839305121,"activity":"geometry:1.9","event":"grouping.item.moved","student":"MFC","data":{"itemId":"sas","from":"insufficient","to":"sufficient"}}
+{"seq":99,"t":1797839306209,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"ssa","from":"__bank__","to":"sufficient"}}
+{"seq":100,"t":1797839306259,"activity":"geometry:1.9","event":"grouping.item.moved","student":"MFC","data":{"itemId":"two-sides","from":"sufficient","to":"insufficient"}}
+{"seq":101,"t":1797839307330,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"ssa","from":"sufficient","to":"__bank__"}}
+{"seq":102,"t":1797839308530,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"aaa","from":"__bank__","to":"sufficient"}}
+{"seq":103,"t":1797839309952,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"aaa","from":"sufficient","to":"__bank__"}}
+{"seq":104,"t":1797839311499,"activity":"geometry:1.9","event":"grouping.item.moved","student":"Monsterholic","data":{"itemId":"asa","from":"__bank__","to":"sufficient"}}

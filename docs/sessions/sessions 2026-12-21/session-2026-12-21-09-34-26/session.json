@@ -1,0 +1,74 @@
+{
+  "sessionId": "session-2026-12-21-09-34-26",
+  "app": "geometry-lab",
+  "startedAt": "2026-12-21T07:34:26.124Z",
+  "endedAt": "2026-12-21T07:35:28.196Z",
+  "teacherId": "antonis",
+  "students": [
+    "MFC",
+    "ΧΑ",
+    "FISH. MAN.",
+    "ΚΒ",
+    "Giwrgos",
+    "Clock it",
+    "Δεμα",
+    "Mar_chriss",
+    "Doctor goon",
+    "Kebab Giaourtlou 🤤",
+    "Stin porta poia porta"
+  ],
+  "studentScores": [
+    {
+      "student": "ΧΑ",
+      "score": 0
+    },
+    {
+      "student": "MFC",
+      "score": 1
+    },
+    {
+      "student": "ΚΒ",
+      "score": 1
+    },
+    {
+      "student": "Giwrgos",
+      "score": 1
+    },
+    {
+      "student": "Clock it",
+      "score": 1
+    },
+    {
+      "student": "FISH. MAN.",
+      "score": 0
+    },
+    {
+      "student": "Δεμα",
+      "score": 1
+    },
+    {
+      "student": "Mar_chriss",
+      "score": 1
+    },
+    {
+      "student": "Doctor goon",
+      "score": 1
+    },
+    {
+      "student": "Kebab Giaourtlou 🤤",
+      "score": 1
+    },
+    {
+      "student": "Stin porta poia porta",
+      "score": 0
+    }
+  ],
+  "activity": "1.4 Κατασκευή τριγώνων ανάλογα με τις γωνίες (📐)",
+  "activityId": "1.4",
+  "chatEnabled": false,
+  "scoreVisible": true,
+  "statisticsVisible": true,
+  "feedbackEnabled": true,
+  "answersVisible": true,
+  "assignmentVisible": true
+}

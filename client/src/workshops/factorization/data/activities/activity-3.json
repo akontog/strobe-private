@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "activity",
+  "language": "el",
+  "resources": [
+    {
+      "id": "activity-data-3",
+      "type": "activity-data",
+      "config": {
+        "settings": {},
+        "data": {
+          "bankLabel": "Όροι προς ομαδοποίηση",
+          "groups": [
+            { "id": "group-a", "title": "Πρώτη ομάδα" },
+            { "id": "group-b", "title": "Δεύτερη ομάδα" }
+          ],
+          "items": [
+            { "id": "term-x3", "content": "3x³", "correctGroupId": "group-a" },
+            { "id": "term-x2", "content": "−12x²", "correctGroupId": "group-a" },
+            { "id": "term-x", "content": "5x", "correctGroupId": "group-b" },
+            { "id": "term-constant", "content": "−20", "correctGroupId": "group-b" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "activity-3-placement-board",
+      "type": "placement-board",
+      "region": "center",
+      "config": {
+        "settings": {}
+      }
+    },
+    {
+      "id": "activity-3-factorization-preview",
+      "type": "math-preview",
+      "region": "bottom",
+      "config": {
+        "settings": {
+          "label": "Παραγοντοποίηση",
+          "formula": ""
+        }
+      }
+    }
+  ],
+  "activity": {
+    "id": "3",
+    "code": "3.",
+    "title": "Ομαδοποίηση (🧩)",
+    "objective": "Ομαδοποίησε κατάλληλα τους όρους ώστε να προκύψει κοινός διωνυμικός παράγοντας.",
+    "instructions": "Βάλε μαζί τους όρους που επιτρέπουν να βγάλεις κοινό παράγοντα από κάθε ομάδα και να εμφανιστεί ο ίδιος διωνυμικός παράγοντας και στις δύο.",
+    "solutionFormula": "3x^3-12x^2+5x-20=3x^2(x-4)+5(x-4)=(3x^2+5)(x-4)",
+    "mode": "placement-board",
+    "usesResources": [
+      "activity-data-3",
+      "activity-3-placement-board",
+      "activity-3-factorization-preview"
+    ]
+  }
+}
+

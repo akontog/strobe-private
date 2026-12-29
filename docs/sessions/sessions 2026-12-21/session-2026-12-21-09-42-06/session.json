@@ -1,0 +1,64 @@
+{
+  "sessionId": "session-2026-12-21-09-42-06",
+  "app": "geometry-lab",
+  "startedAt": "2026-12-21T07:42:06.567Z",
+  "endedAt": "2026-12-21T07:43:03.649Z",
+  "teacherId": "antonis",
+  "students": [
+    "Giwrgos",
+    "Monsterholic",
+    "Δεμα",
+    "Clock it",
+    "MFC",
+    "ΧΑ",
+    "ΚΒ",
+    "Kebab Giaourtlou 🤤",
+    "Negroi ths tailandhs"
+  ],
+  "studentScores": [
+    {
+      "student": "Giwrgos",
+      "score": 6
+    },
+    {
+      "student": "Δεμα",
+      "score": 6
+    },
+    {
+      "student": "Monsterholic",
+      "score": 6
+    },
+    {
+      "student": "Clock it",
+      "score": 6
+    },
+    {
+      "student": "MFC",
+      "score": 6
+    },
+    {
+      "student": "ΚΒ",
+      "score": 6
+    },
+    {
+      "student": "Kebab Giaourtlou 🤤",
+      "score": 6
+    },
+    {
+      "student": "ΧΑ",
+      "score": 6
+    },
+    {
+      "student": "Negroi ths tailandhs",
+      "score": 6
+    }
+  ],
+  "activity": "1.7 Είδη τριγώνων ανάλογα με τη σχέση πλευρών (🧩)",
+  "activityId": "1.7",
+  "chatEnabled": false,
+  "scoreVisible": true,
+  "statisticsVisible": true,
+  "feedbackEnabled": true,
+  "answersVisible": false,
+  "assignmentVisible": true
+}

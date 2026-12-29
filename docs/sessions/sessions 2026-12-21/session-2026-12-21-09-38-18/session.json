@@ -1,0 +1,64 @@
+{
+  "sessionId": "session-2026-12-21-09-38-18",
+  "app": "geometry-lab",
+  "startedAt": "2026-12-21T07:38:18.559Z",
+  "endedAt": "2026-12-21T07:41:11.716Z",
+  "teacherId": "antonis",
+  "students": [
+    "Giwrgos",
+    "Δεμα",
+    "ΚΒ",
+    "Clock it",
+    "Monsterholic",
+    "Negroi ths tailandhs",
+    "MFC",
+    "ΧΑ",
+    "Kebab Giaourtlou 🤤"
+  ],
+  "studentScores": [
+    {
+      "student": "Giwrgos",
+      "score": 6
+    },
+    {
+      "student": "Δεμα",
+      "score": 6
+    },
+    {
+      "student": "ΚΒ",
+      "score": 6
+    },
+    {
+      "student": "Clock it",
+      "score": 6
+    },
+    {
+      "student": "Monsterholic",
+      "score": 4
+    },
+    {
+      "student": "Negroi ths tailandhs",
+      "score": 6
+    },
+    {
+      "student": "MFC",
+      "score": 0
+    },
+    {
+      "student": "ΧΑ",
+      "score": 4
+    },
+    {
+      "student": "Kebab Giaourtlou 🤤",
+      "score": 6
+    }
+  ],
+  "activity": "1.6 Άθροισμα γωνιών τριγώνου (▦) — Τριάδα 1",
+  "activityId": "1.6::set-1",
+  "chatEnabled": false,
+  "scoreVisible": false,
+  "statisticsVisible": true,
+  "feedbackEnabled": true,
+  "answersVisible": true,
+  "assignmentVisible": true
+}

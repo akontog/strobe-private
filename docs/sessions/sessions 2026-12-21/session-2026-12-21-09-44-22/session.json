@@ -1,0 +1,64 @@
+{
+  "sessionId": "session-2026-12-21-09-44-22",
+  "app": "geometry-lab",
+  "startedAt": "2026-12-21T07:44:22.461Z",
+  "endedAt": "2026-12-21T07:46:42.422Z",
+  "teacherId": "antonis",
+  "students": [
+    "Clock it",
+    "ΚΒ",
+    "Δεμα",
+    "MFC",
+    "Negroi ths tailandhs",
+    "Monsterholic",
+    "ΧΑ",
+    "Giwrgos",
+    "Kebab Giaourtlou 🤤"
+  ],
+  "studentScores": [
+    {
+      "student": "Clock it",
+      "score": 9
+    },
+    {
+      "student": "ΚΒ",
+      "score": 9
+    },
+    {
+      "student": "Δεμα",
+      "score": 9
+    },
+    {
+      "student": "MFC",
+      "score": 9
+    },
+    {
+      "student": "Negroi ths tailandhs",
+      "score": 7
+    },
+    {
+      "student": "Monsterholic",
+      "score": 9
+    },
+    {
+      "student": "ΧΑ",
+      "score": 9
+    },
+    {
+      "student": "Giwrgos",
+      "score": 9
+    },
+    {
+      "student": "Kebab Giaourtlou 🤤",
+      "score": 9
+    }
+  ],
+  "activity": "1.8 Γωνίες τριγώνου ΑΒΓ (▦)",
+  "activityId": "1.8",
+  "chatEnabled": false,
+  "scoreVisible": true,
+  "statisticsVisible": true,
+  "feedbackEnabled": true,
+  "answersVisible": true,
+  "assignmentVisible": true
+}

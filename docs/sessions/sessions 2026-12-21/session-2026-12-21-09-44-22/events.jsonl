@@ -1,0 +1,144 @@
+{"seq":1,"t":1797839062666,"activity":"1.8 Γωνίες τριγώνου ΑΒΓ (▦)","event":"student.joined","student":"Clock it","data":{}}
+{"seq":2,"t":1797839062894,"activity":"1.8 Γωνίες τριγώνου ΑΒΓ (▦)","event":"student.joined","student":"ΚΒ","data":{}}
+{"seq":3,"t":1797839062964,"activity":"1.8 Γωνίες τριγώνου ΑΒΓ (▦)","event":"student.joined","student":"Δεμα","data":{}}
+{"seq":4,"t":1797839063000,"activity":"1.8 Γωνίες τριγώνου ΑΒΓ (▦)","event":"student.joined","student":"MFC","data":{}}
+{"seq":5,"t":1797839063004,"activity":"1.8 Γωνίες τριγώνου ΑΒΓ (▦)","event":"student.joined","student":"Negroi ths tailandhs","data":{}}
+{"seq":6,"t":1797839063019,"activity":"1.8 Γωνίες τριγώνου ΑΒΓ (▦)","event":"student.joined","student":"Monsterholic","data":{}}
+{"seq":7,"t":1797839063086,"activity":"1.8 Γωνίες τριγώνου ΑΒΓ (▦)","event":"student.joined","student":"ΧΑ","data":{}}
+{"seq":8,"t":1797839063171,"activity":"1.8 Γωνίες τριγώνου ΑΒΓ (▦)","event":"student.joined","student":"Giwrgos","data":{}}
+{"seq":9,"t":1797839063304,"activity":"1.8 Γωνίες τριγώνου ΑΒΓ (▦)","event":"student.joined","student":"Kebab Giaourtlou 🤤","data":{}}
+{"seq":10,"t":1797839065033,"activity":"geometry:1.8","event":"activity.input.changed","student":"Clock it","data":{"field":"contained-ab-ag-answer","value":"angleA"}}
+{"seq":11,"t":1797839065204,"activity":"geometry:1.8","event":"activity.input.changed","student":"Monsterholic","data":{"field":"contained-ab-ag-answer","value":"angleA"}}
+{"seq":12,"t":1797839065349,"activity":"geometry:1.8","event":"activity.input.changed","student":"Δεμα","data":{"field":"contained-ab-ag-answer","value":"angleA"}}
+{"seq":13,"t":1797839065494,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"contained-ab-ag-answer","value":"angleA"}}
+{"seq":14,"t":1797839066270,"activity":"geometry:1.8","event":"activity.input.changed","student":"Kebab Giaourtlou 🤤","data":{"field":"contained-ab-ag-answer","value":"angleA"}}
+{"seq":15,"t":1797839066541,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΚΒ","data":{"field":"contained-ab-ag-answer","value":"angleA"}}
+{"seq":16,"t":1797839067413,"activity":"geometry:1.8","event":"activity.input.changed","student":"Δεμα","data":{"field":"contained-ab-bg-answer","value":"angleB"}}
+{"seq":17,"t":1797839068350,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"contained-ab-ag-answer","value":"angleA"}}
+{"seq":18,"t":1797839068805,"activity":"geometry:1.8","event":"activity.input.changed","student":"Kebab Giaourtlou 🤤","data":{"field":"contained-ab-bg-answer","value":"angleB"}}
+{"seq":19,"t":1797839068857,"activity":"geometry:1.8","event":"activity.input.changed","student":"MFC","data":{"field":"contained-ab-ag-answer","value":"angleA"}}
+{"seq":20,"t":1797839068901,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"contained-ab-ag-answer","value":"angleA"}}
+{"seq":21,"t":1797839069370,"activity":"geometry:1.8","event":"activity.input.changed","student":"Δεμα","data":{"field":"contained-ag-bg-answer","value":"angleG"}}
+{"seq":22,"t":1797839069803,"activity":"geometry:1.8","event":"activity.input.changed","student":"Clock it","data":{"field":"contained-ab-bg-answer","value":"angleB"}}
+{"seq":23,"t":1797839070564,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"contained-ab-bg-answer","value":"angleB"}}
+{"seq":24,"t":1797839071402,"activity":"geometry:1.8","event":"activity.input.changed","student":"Kebab Giaourtlou 🤤","data":{"field":"contained-ag-bg-answer","value":"angleG"}}
+{"seq":25,"t":1797839071435,"activity":"geometry:1.8","event":"activity.input.changed","student":"MFC","data":{"field":"adjacent-bg-answer","value":"angleB-angleG"}}
+{"seq":26,"t":1797839072113,"activity":"geometry:1.8","event":"activity.input.changed","student":"Clock it","data":{"field":"contained-ag-bg-answer","value":"angleG"}}
+{"seq":27,"t":1797839072609,"activity":"geometry:1.8","event":"activity.input.changed","student":"Monsterholic","data":{"field":"contained-ab-bg-answer","value":"angleB"}}
+{"seq":28,"t":1797839072629,"activity":"geometry:1.8","event":"activity.input.changed","student":"Δεμα","data":{"field":"adjacent-bg-answer","value":"angleA"}}
+{"seq":29,"t":1797839075576,"activity":"geometry:1.8","event":"activity.input.changed","student":"Monsterholic","data":{"field":"contained-ag-bg-answer","value":"angleG"}}
+{"seq":30,"t":1797839076365,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"contained-ab-bg-answer","value":"angleB"}}
+{"seq":31,"t":1797839076500,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"contained-ab-bg-answer","value":"angleB"}}
+{"seq":32,"t":1797839076751,"activity":"geometry:1.8","event":"activity.input.changed","student":"Clock it","data":{"field":"adjacent-bg-answer","value":"angleB-angleG"}}
+{"seq":33,"t":1797839076829,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"contained-ab-bg-answer","value":"angleA-angleB"}}
+{"seq":34,"t":1797839079394,"activity":"geometry:1.8","event":"activity.input.changed","student":"Monsterholic","data":{"field":"adjacent-bg-answer","value":"angleB-angleG"}}
+{"seq":35,"t":1797839079936,"activity":"geometry:1.8","event":"activity.input.changed","student":"Clock it","data":{"field":"adjacent-ag-answer","value":"angleA-angleG"}}
+{"seq":36,"t":1797839081094,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΚΒ","data":{"field":"contained-ab-bg-answer","value":"angleB"}}
+{"seq":37,"t":1797839081994,"activity":"geometry:1.8","event":"activity.input.changed","student":"Δεμα","data":{"field":"adjacent-bg-answer","value":"angleB-angleG"}}
+{"seq":38,"t":1797839082359,"activity":"geometry:1.8","event":"activity.input.changed","student":"Monsterholic","data":{"field":"adjacent-ag-answer","value":"angleA-angleG"}}
+{"seq":39,"t":1797839082537,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"contained-ag-bg-answer","value":"angleG"}}
+{"seq":40,"t":1797839082915,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"contained-ag-bg-answer","value":"angleG"}}
+{"seq":41,"t":1797839083078,"activity":"geometry:1.8","event":"activity.input.changed","student":"Clock it","data":{"field":"adjacent-ab-answer","value":"angleA-angleB"}}
+{"seq":42,"t":1797839084484,"activity":"geometry:1.8","event":"activity.input.changed","student":"Kebab Giaourtlou 🤤","data":{"field":"adjacent-bg-answer","value":"angleB-angleG"}}
+{"seq":43,"t":1797839084630,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΚΒ","data":{"field":"contained-ag-bg-answer","value":"angleG"}}
+{"seq":44,"t":1797839086314,"activity":"geometry:1.8","event":"activity.input.changed","student":"Monsterholic","data":{"field":"adjacent-ab-answer","value":"angleA-angleB"}}
+{"seq":45,"t":1797839087190,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"adjacent-bg-answer","value":"angleG"}}
+{"seq":46,"t":1797839089453,"activity":"geometry:1.8","event":"activity.input.changed","student":"MFC","data":{"field":"opposite-ab-answer","value":"angleG"}}
+{"seq":47,"t":1797839090276,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"adjacent-bg-answer","value":"angleB-angleG"}}
+{"seq":48,"t":1797839090298,"activity":"geometry:1.8","event":"activity.input.changed","student":"Clock it","data":{"field":"opposite-ab-answer","value":"angleG"}}
+{"seq":49,"t":1797839091086,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΚΒ","data":{"field":"opposite-ab-answer","value":"angleG"}}
+{"seq":50,"t":1797839092201,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"adjacent-ag-answer","value":"angleG"}}
+{"seq":51,"t":1797839092883,"activity":"geometry:1.8","event":"activity.input.changed","student":"Clock it","data":{"field":"opposite-ag-answer","value":"angleB"}}
+{"seq":52,"t":1797839093290,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"adjacent-ab-answer","value":"angleB"}}
+{"seq":53,"t":1797839093635,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"adjacent-ag-answer","value":"angleA-angleG"}}
+{"seq":54,"t":1797839094044,"activity":"geometry:1.8","event":"activity.input.changed","student":"Monsterholic","data":{"field":"opposite-ab-answer","value":"angleG"}}
+{"seq":55,"t":1797839094190,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΚΒ","data":{"field":"opposite-ag-answer","value":"angleB"}}
+{"seq":56,"t":1797839094826,"activity":"geometry:1.8","event":"activity.input.changed","student":"Clock it","data":{"field":"opposite-bg-answer","value":"angleA"}}
+{"seq":57,"t":1797839094985,"activity":"geometry:1.8","event":"activity.input.changed","student":"Kebab Giaourtlou 🤤","data":{"field":"adjacent-ag-answer","value":"angleA-angleG"}}
+{"seq":58,"t":1797839095795,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"contained-ag-bg-answer","value":"angleA-angleG"}}
+{"seq":59,"t":1797839096074,"activity":"geometry:1.8","event":"activity.input.changed","student":"Δεμα","data":{"field":"adjacent-ag-answer","value":"angleA-angleG"}}
+{"seq":60,"t":1797839097516,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"adjacent-ab-answer","value":"angleA-angleB"}}
+{"seq":61,"t":1797839097684,"activity":"geometry:1.8","event":"activity.input.changed","student":"Monsterholic","data":{"field":"opposite-ag-answer","value":"angleB"}}
+{"seq":62,"t":1797839098319,"activity":"geometry:1.8","event":"activity.input.changed","student":"Δεμα","data":{"field":"adjacent-ab-answer","value":"angleA-angleB"}}
+{"seq":63,"t":1797839098931,"activity":"geometry:1.8","event":"activity.input.changed","student":"MFC","data":{"field":"contained-ab-bg-answer","value":"angleB"}}
+{"seq":64,"t":1797839099075,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΚΒ","data":{"field":"opposite-bg-answer","value":"angleA"}}
+{"seq":65,"t":1797839099909,"activity":"geometry:1.8","event":"activity.input.changed","student":"Monsterholic","data":{"field":"opposite-bg-answer","value":"angleA"}}
+{"seq":66,"t":1797839100515,"activity":"geometry:1.8","event":"activity.input.changed","student":"Kebab Giaourtlou 🤤","data":{"field":"adjacent-ab-answer","value":"angleA-angleB"}}
+{"seq":67,"t":1797839102844,"activity":"geometry:1.8","event":"activity.input.changed","student":"Δεμα","data":{"field":"opposite-ab-answer","value":"angleB-angleG"}}
+{"seq":68,"t":1797839103066,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"opposite-ab-answer","value":"angleA-angleG"}}
+{"seq":69,"t":1797839104380,"activity":"geometry:1.8","event":"activity.input.changed","student":"Kebab Giaourtlou 🤤","data":{"field":"opposite-ab-answer","value":"angleG"}}
+{"seq":70,"t":1797839104583,"activity":"geometry:1.8","event":"activity.input.changed","student":"Δεμα","data":{"field":"opposite-ab-answer","value":"angleG"}}
+{"seq":71,"t":1797839106125,"activity":"geometry:1.8","event":"activity.input.changed","student":"Kebab Giaourtlou 🤤","data":{"field":"opposite-ag-answer","value":"angleB"}}
+{"seq":72,"t":1797839106287,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΚΒ","data":{"field":"adjacent-bg-answer","value":"angleB-angleG"}}
+{"seq":73,"t":1797839106484,"activity":"geometry:1.8","event":"activity.input.changed","student":"Δεμα","data":{"field":"opposite-ag-answer","value":"angleB"}}
+{"seq":74,"t":1797839106927,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"opposite-ag-answer","value":"angleA-angleB"}}
+{"seq":75,"t":1797839108433,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"opposite-ab-answer","value":"angleB-angleG"}}
+{"seq":76,"t":1797839108492,"activity":"geometry:1.8","event":"activity.input.changed","student":"Δεμα","data":{"field":"opposite-bg-answer","value":"angleA"}}
+{"seq":77,"t":1797839108874,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΚΒ","data":{"field":"adjacent-ag-answer","value":"angleA-angleG"}}
+{"seq":78,"t":1797839111177,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΚΒ","data":{"field":"adjacent-ab-answer","value":"angleA-angleB"}}
+{"seq":79,"t":1797839111606,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"opposite-ag-answer","value":"angleA-angleG"}}
+{"seq":80,"t":1797839113816,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"opposite-ab-answer","value":"angleA-angleB"}}
+{"seq":81,"t":1797839115852,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"opposite-ag-answer","value":"angleB-angleG"}}
+{"seq":82,"t":1797839117406,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"opposite-ab-answer","value":"angleA-angleG"}}
+{"seq":83,"t":1797839119186,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"opposite-ag-answer","value":"angleA-angleB"}}
+{"seq":84,"t":1797839119708,"activity":"geometry:1.8","event":"activity.input.changed","student":"Kebab Giaourtlou 🤤","data":{"field":"opposite-bg-answer","value":"angleA"}}
+{"seq":85,"t":1797839120858,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"opposite-bg-answer","value":"angleG"}}
+{"seq":86,"t":1797839121240,"activity":"geometry:1.8","event":"activity.input.changed","student":"MFC","data":{"field":"adjacent-ag-answer","value":"angleA-angleG"}}
+{"seq":87,"t":1797839122739,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"contained-ab-bg-answer","value":"angleA-angleG"}}
+{"seq":88,"t":1797839123106,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"opposite-bg-answer","value":"angleA-angleB"}}
+{"seq":89,"t":1797839125932,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"opposite-ag-answer","value":"angleA-angleG"}}
+{"seq":90,"t":1797839127830,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"opposite-ag-answer","value":"angleA-angleB"}}
+{"seq":91,"t":1797839128095,"activity":"geometry:1.8","event":"activity.input.changed","student":"MFC","data":{"field":"opposite-ag-answer","value":"angleB"}}
+{"seq":92,"t":1797839128659,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"contained-ab-bg-answer","value":"angleB-angleG"}}
+{"seq":93,"t":1797839134236,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"opposite-bg-answer","value":"angleB-angleG"}}
+{"seq":94,"t":1797839136084,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"opposite-bg-answer","value":"angleA"}}
+{"seq":95,"t":1797839139164,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"contained-ab-bg-answer","value":"angleA-angleB"}}
+{"seq":96,"t":1797839146511,"activity":"geometry:1.8","event":"activity.input.changed","student":"MFC","data":{"field":"contained-ag-bg-answer","value":"angleG"}}
+{"seq":97,"t":1797839151097,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"contained-ab-bg-answer","value":"angleB-angleG"}}
+{"seq":98,"t":1797839160037,"activity":"geometry:1.8","event":"activity.input.changed","student":"MFC","data":{"field":"adjacent-ab-answer","value":"angleA-angleB"}}
+{"seq":99,"t":1797839163219,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"contained-ab-bg-answer","value":"angleA-angleB"}}
+{"seq":100,"t":1797839164898,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"contained-ab-bg-answer","value":"angleA"}}
+{"seq":101,"t":1797839167175,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"contained-ab-bg-answer","value":"angleB"}}
+{"seq":102,"t":1797839168038,"activity":"geometry:1.8","event":"activity.input.changed","student":"MFC","data":{"field":"opposite-bg-answer","value":"angleA"}}
+{"seq":103,"t":1797839170074,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"contained-ag-bg-answer","value":"angleB"}}
+{"seq":104,"t":1797839171177,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"contained-ag-bg-answer","value":"angleA"}}
+{"seq":105,"t":1797839172320,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"contained-ag-bg-answer","value":"angleB"}}
+{"seq":106,"t":1797839173783,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"contained-ag-bg-answer","value":"angleG"}}
+{"seq":107,"t":1797839176199,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"adjacent-bg-answer","value":"angleB-angleG"}}
+{"seq":108,"t":1797839176466,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"opposite-ab-answer","value":"angleB-angleG"}}
+{"seq":109,"t":1797839176612,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"adjacent-bg-answer","value":"angleA-angleB"}}
+{"seq":110,"t":1797839177996,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"adjacent-ag-answer","value":"angleA-angleG"}}
+{"seq":111,"t":1797839178176,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"adjacent-bg-answer","value":"angleG"}}
+{"seq":112,"t":1797839178406,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"opposite-ab-answer","value":"angleA-angleG"}}
+{"seq":113,"t":1797839179342,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"adjacent-bg-answer","value":"angleB"}}
+{"seq":114,"t":1797839180074,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"adjacent-ab-answer","value":"angleG"}}
+{"seq":115,"t":1797839180206,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"opposite-ab-answer","value":"angleA-angleB"}}
+{"seq":116,"t":1797839180474,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"adjacent-bg-answer","value":"angleA"}}
+{"seq":117,"t":1797839181745,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"adjacent-ab-answer","value":"angleA-angleG"}}
+{"seq":118,"t":1797839181769,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"adjacent-bg-answer","value":"angleB-angleG"}}
+{"seq":119,"t":1797839182006,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"opposite-ab-answer","value":"angleG"}}
+{"seq":120,"t":1797839182702,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΚΒ","data":{"field":"contained-ab-bg-answer","value":"angleA"}}
+{"seq":121,"t":1797839183133,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"adjacent-ab-answer","value":"angleB-angleG"}}
+{"seq":122,"t":1797839183757,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"adjacent-ag-answer","value":"angleA-angleG"}}
+{"seq":123,"t":1797839184309,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"adjacent-ab-answer","value":"angleA-angleG"}}
+{"seq":124,"t":1797839184547,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΚΒ","data":{"field":"contained-ab-bg-answer","value":"angleB"}}
+{"seq":125,"t":1797839184894,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"adjacent-ab-answer","value":"angleA-angleB"}}
+{"seq":126,"t":1797839185704,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"adjacent-ab-answer","value":"angleB"}}
+{"seq":127,"t":1797839186957,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"opposite-ab-answer","value":"angleB"}}
+{"seq":128,"t":1797839187469,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"adjacent-ab-answer","value":"angleA"}}
+{"seq":129,"t":1797839188145,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"opposite-ab-answer","value":"angleA-angleG"}}
+{"seq":130,"t":1797839188944,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"adjacent-ab-answer","value":"angleG"}}
+{"seq":131,"t":1797839189156,"activity":"geometry:1.8","event":"activity.input.changed","student":"ΧΑ","data":{"field":"opposite-ag-answer","value":"angleB"}}
+{"seq":132,"t":1797839190616,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"adjacent-ab-answer","value":"angleA-angleB"}}
+{"seq":133,"t":1797839190661,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"opposite-ab-answer","value":"angleA-angleB"}}
+{"seq":134,"t":1797839191758,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"opposite-ab-answer","value":"angleB-angleG"}}
+{"seq":135,"t":1797839192948,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"opposite-ab-answer","value":"angleB-angleG"}}
+{"seq":136,"t":1797839194906,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"opposite-ab-answer","value":"angleA-angleG"}}
+{"seq":137,"t":1797839195179,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"opposite-ab-answer","value":"angleB"}}
+{"seq":138,"t":1797839195695,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"opposite-ab-answer","value":"angleA-angleB"}}
+{"seq":139,"t":1797839196574,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"opposite-ab-answer","value":"angleG"}}
+{"seq":140,"t":1797839197016,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"opposite-ab-answer","value":"angleG"}}
+{"seq":141,"t":1797839198308,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"opposite-ag-answer","value":"angleB"}}
+{"seq":142,"t":1797839199528,"activity":"geometry:1.8","event":"activity.input.changed","student":"Giwrgos","data":{"field":"opposite-bg-answer","value":"angleA"}}
+{"seq":143,"t":1797839199899,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"opposite-ag-answer","value":"angleB-angleG"}}
+{"seq":144,"t":1797839201002,"activity":"geometry:1.8","event":"activity.input.changed","student":"Negroi ths tailandhs","data":{"field":"opposite-ag-answer","value":"angleA-angleG"}}

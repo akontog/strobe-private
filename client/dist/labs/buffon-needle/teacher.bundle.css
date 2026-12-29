@@ -784,6 +784,12 @@
 .groups-accordion__visibility input {
   accent-color: #2563eb;
 }
+.groups-accordion__visibility-icon {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
 .groups-accordion__answered {
   color: #15803d;
   font-weight: 800;

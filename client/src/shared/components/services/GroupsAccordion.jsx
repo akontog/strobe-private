@@ -254,18 +254,22 @@ export default function GroupsAccordion({
             <legend>{t('visibility', { ns: 'common' })}</legend>
             <label>
               <input type="checkbox" checked={sessionLogging?.scoreVisible !== false} disabled={settingsSaving} onChange={updateScore} />
+              <img className="groups-accordion__visibility-icon" src="/icons/score-grid.svg" alt="" aria-hidden="true" />
               <span>{t('showScoreToStudents', { ns: 'common' })}</span>
             </label>
             <label>
               <input type="checkbox" checked={sessionLogging?.statisticsVisible !== false} disabled={settingsSaving} onChange={updateStatistics} />
-              <span>Στατιστικά</span>
+              <img className="groups-accordion__visibility-icon" src="/icons/statistics-grid.svg" alt="" aria-hidden="true" />
+              <span>{t('statistics', { ns: 'common' })}</span>
             </label>
             <label>
               <input type="checkbox" checked={Boolean(sessionLogging?.feedbackEnabled)} disabled={settingsSaving} onChange={updateFeedback} />
+              <img className="groups-accordion__visibility-icon" src="/icons/feedback-grid.svg" alt="" aria-hidden="true" />
               <span>{t('enableFeedback', { ns: 'common' })}</span>
             </label>
             <label>
               <input type="checkbox" checked={sessionLogging?.answersVisible !== false} disabled={settingsSaving} onChange={updateAnswers} />
+              <img className="groups-accordion__visibility-icon" src="/icons/answers-grid.svg" alt="" aria-hidden="true" />
               <span>{t('showAnswers', { ns: 'common' })}</span>
             </label>
             {showAssignmentVisibility ? (

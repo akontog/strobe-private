@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "activity",
+  "language": "el",
+  "resources": [
+    {
+      "id": "activity-data-2",
+      "type": "activity-data",
+      "config": {
+        "settings": {},
+        "data": {
+          "inputGridMode": "common-factor",
+          "polynomialTitle": "Πολυώνυμα",
+          "polynomialLabel": "Επέλεξε πολυώνυμο",
+          "polynomials": [
+            {
+              "id": "alpha-beta-1",
+              "label": "6α³β² + 9α²β⁴",
+              "expression": "6\\alpha^3\\beta^2 + 9\\alpha^2\\beta^4",
+              "terms": [
+                { "coefficient": 6, "alphaPower": 3, "betaPower": 2 },
+                { "coefficient": 9, "alphaPower": 2, "betaPower": 4 }
+              ]
+            },
+            {
+              "id": "alpha-beta-2",
+              "label": "12α⁴β³ − 18α²β²",
+              "expression": "12\\alpha^4\\beta^3 - 18\\alpha^2\\beta^2",
+              "terms": [
+                { "coefficient": 12, "alphaPower": 4, "betaPower": 3 },
+                { "coefficient": -18, "alphaPower": 2, "betaPower": 2 }
+              ]
+            },
+            {
+              "id": "alpha-beta-3",
+              "label": "15α⁵β² + 25α³β³",
+              "expression": "15\\alpha^5\\beta^2 + 25\\alpha^3\\beta^3",
+              "terms": [
+                { "coefficient": 15, "alphaPower": 5, "betaPower": 2 },
+                { "coefficient": 25, "alphaPower": 3, "betaPower": 3 }
+              ]
+            }
+          ],
+          "inputFields": [
+            {
+              "id": "numberFactor",
+              "label": "Αριθμητικός παράγοντας",
+              "ariaLabel": "Αριθμητικός κοινός παράγοντας",
+              "placeholder": "π.χ. 3",
+              "allowIntegers": true,
+              "allowDecimals": false
+            },
+            {
+              "id": "alphaPower",
+              "label": "Εκθέτης του α",
+              "ariaLabel": "Δύναμη του α στον κοινό παράγοντα",
+              "mode": "dropdown",
+              "placeholder": "Επίλεξε δύναμη",
+              "options": [
+                { "value": "0", "label": "0" },
+                { "value": "1", "label": "1" },
+                { "value": "2", "label": "2" },
+                { "value": "3", "label": "3" },
+                { "value": "4", "label": "4" },
+                { "value": "5", "label": "5" }
+              ]
+            },
+            {
+              "id": "betaPower",
+              "label": "Εκθέτης του β",
+              "ariaLabel": "Δύναμη του β στον κοινό παράγοντα",
+              "mode": "dropdown",
+              "placeholder": "Επίλεξε δύναμη",
+              "options": [
+                { "value": "0", "label": "0" },
+                { "value": "1", "label": "1" },
+                { "value": "2", "label": "2" },
+                { "value": "3", "label": "3" },
+                { "value": "4", "label": "4" },
+                { "value": "5", "label": "5" }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "activity-2-input-grid",
+      "type": "input-grid",
+      "region": "center",
+      "config": {
+        "settings": {
+          "columns": 3,
+          "card": false
+        }
+      }
+    },
+    {
+      "id": "activity-2-equation",
+      "type": "equation",
+      "region": "left",
+      "config": {
+        "settings": {
+          "expression": "6\\alpha^3\\beta^2 + 9\\alpha^2\\beta^4"
+        }
+      }
+    },
+    {
+      "id": "activity-2-preview",
+      "type": "math-preview",
+      "region": "bottom",
+      "config": {
+        "settings": {
+          "label": "Παραγοντοποίηση",
+          "formula": ""
+        }
+      }
+    }
+  ],
+  "activity": {
+    "id": "2",
+    "code": "2.",
+    "title": "Κοινός παράγοντας (▦)",
+    "objective": "Βρες τον κοινό αριθμητικό παράγοντα και τις κοινές δυνάμεις των α και β.",
+    "instructions": "Επίλεξε πολυώνυμο, συμπλήρωσε τον αριθμητικό παράγοντα και τις δυνάμεις των α και β. Η προεπισκόπηση δείχνει την παραγοντοποίηση με βάση τις τιμές που έδωσες.",
+    "mode": "input-grid",
+    "usesResources": [
+      "activity-data-2",
+      "activity-2-input-grid",
+      "activity-2-equation",
+      "activity-2-preview"
+    ]
+  }
+}
+

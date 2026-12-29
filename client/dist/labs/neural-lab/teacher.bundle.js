@@ -2246,7 +2246,7 @@ function GroupsAccordion({
       setSettingsSaving(false);
     }
   }
-  return /* @__PURE__ */ import_react27.default.createElement(Accordion, { title: resolvedTitle, icon: resolvedIcon, open }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "groups-accordion__content" }, isTeacher ? /* @__PURE__ */ import_react27.default.createElement("fieldset", { className: "groups-accordion__visibility" }, /* @__PURE__ */ import_react27.default.createElement("legend", null, t3("visibility", { ns: "common" })), /* @__PURE__ */ import_react27.default.createElement("label", null, /* @__PURE__ */ import_react27.default.createElement("input", { type: "checkbox", checked: sessionLogging?.scoreVisible !== false, disabled: settingsSaving, onChange: updateScore }), /* @__PURE__ */ import_react27.default.createElement("span", null, t3("showScoreToStudents", { ns: "common" }))), /* @__PURE__ */ import_react27.default.createElement("label", null, /* @__PURE__ */ import_react27.default.createElement("input", { type: "checkbox", checked: sessionLogging?.statisticsVisible !== false, disabled: settingsSaving, onChange: updateStatistics }), /* @__PURE__ */ import_react27.default.createElement("span", null, "\u03A3\u03C4\u03B1\u03C4\u03B9\u03C3\u03C4\u03B9\u03BA\u03AC")), /* @__PURE__ */ import_react27.default.createElement("label", null, /* @__PURE__ */ import_react27.default.createElement("input", { type: "checkbox", checked: Boolean(sessionLogging?.feedbackEnabled), disabled: settingsSaving, onChange: updateFeedback }), /* @__PURE__ */ import_react27.default.createElement("span", null, t3("enableFeedback", { ns: "common" }))), /* @__PURE__ */ import_react27.default.createElement("label", null, /* @__PURE__ */ import_react27.default.createElement("input", { type: "checkbox", checked: sessionLogging?.answersVisible !== false, disabled: settingsSaving, onChange: updateAnswers }), /* @__PURE__ */ import_react27.default.createElement("span", null, t3("showAnswers", { ns: "common" }))), showAssignmentVisibility ? /* @__PURE__ */ import_react27.default.createElement("label", null, /* @__PURE__ */ import_react27.default.createElement("input", { type: "checkbox", checked: sessionLogging?.assignmentVisible !== false, disabled: settingsSaving, onChange: updateAssignment }), /* @__PURE__ */ import_react27.default.createElement("span", null, t3("showAssignment", { ns: "common" }))) : null) : null, /* @__PURE__ */ import_react27.default.createElement("table", { className: `groups-accordion__table ${tableClassName}`.trim() }, /* @__PURE__ */ import_react27.default.createElement("thead", null, safeHeaderGroups.length > 0 && /* @__PURE__ */ import_react27.default.createElement("tr", null, /* @__PURE__ */ import_react27.default.createElement("th", { "aria-hidden": "true", style: { border: "none", background: "transparent", padding: 0 } }), /* @__PURE__ */ import_react27.default.createElement("th", { "aria-hidden": "true", style: { border: "none", background: "transparent", padding: 0 } }), safeHeaderGroups.map((group, index) => /* @__PURE__ */ import_react27.default.createElement(
+  return /* @__PURE__ */ import_react27.default.createElement(Accordion, { title: resolvedTitle, icon: resolvedIcon, open }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "groups-accordion__content" }, isTeacher ? /* @__PURE__ */ import_react27.default.createElement("fieldset", { className: "groups-accordion__visibility" }, /* @__PURE__ */ import_react27.default.createElement("legend", null, t3("visibility", { ns: "common" })), /* @__PURE__ */ import_react27.default.createElement("label", null, /* @__PURE__ */ import_react27.default.createElement("input", { type: "checkbox", checked: sessionLogging?.scoreVisible !== false, disabled: settingsSaving, onChange: updateScore }), /* @__PURE__ */ import_react27.default.createElement("img", { className: "groups-accordion__visibility-icon", src: "/icons/score-grid.svg", alt: "", "aria-hidden": "true" }), /* @__PURE__ */ import_react27.default.createElement("span", null, t3("showScoreToStudents", { ns: "common" }))), /* @__PURE__ */ import_react27.default.createElement("label", null, /* @__PURE__ */ import_react27.default.createElement("input", { type: "checkbox", checked: sessionLogging?.statisticsVisible !== false, disabled: settingsSaving, onChange: updateStatistics }), /* @__PURE__ */ import_react27.default.createElement("img", { className: "groups-accordion__visibility-icon", src: "/icons/statistics-grid.svg", alt: "", "aria-hidden": "true" }), /* @__PURE__ */ import_react27.default.createElement("span", null, t3("statistics", { ns: "common" }))), /* @__PURE__ */ import_react27.default.createElement("label", null, /* @__PURE__ */ import_react27.default.createElement("input", { type: "checkbox", checked: Boolean(sessionLogging?.feedbackEnabled), disabled: settingsSaving, onChange: updateFeedback }), /* @__PURE__ */ import_react27.default.createElement("img", { className: "groups-accordion__visibility-icon", src: "/icons/feedback-grid.svg", alt: "", "aria-hidden": "true" }), /* @__PURE__ */ import_react27.default.createElement("span", null, t3("enableFeedback", { ns: "common" }))), /* @__PURE__ */ import_react27.default.createElement("label", null, /* @__PURE__ */ import_react27.default.createElement("input", { type: "checkbox", checked: sessionLogging?.answersVisible !== false, disabled: settingsSaving, onChange: updateAnswers }), /* @__PURE__ */ import_react27.default.createElement("img", { className: "groups-accordion__visibility-icon", src: "/icons/answers-grid.svg", alt: "", "aria-hidden": "true" }), /* @__PURE__ */ import_react27.default.createElement("span", null, t3("showAnswers", { ns: "common" }))), showAssignmentVisibility ? /* @__PURE__ */ import_react27.default.createElement("label", null, /* @__PURE__ */ import_react27.default.createElement("input", { type: "checkbox", checked: sessionLogging?.assignmentVisible !== false, disabled: settingsSaving, onChange: updateAssignment }), /* @__PURE__ */ import_react27.default.createElement("span", null, t3("showAssignment", { ns: "common" }))) : null) : null, /* @__PURE__ */ import_react27.default.createElement("table", { className: `groups-accordion__table ${tableClassName}`.trim() }, /* @__PURE__ */ import_react27.default.createElement("thead", null, safeHeaderGroups.length > 0 && /* @__PURE__ */ import_react27.default.createElement("tr", null, /* @__PURE__ */ import_react27.default.createElement("th", { "aria-hidden": "true", style: { border: "none", background: "transparent", padding: 0 } }), /* @__PURE__ */ import_react27.default.createElement("th", { "aria-hidden": "true", style: { border: "none", background: "transparent", padding: 0 } }), safeHeaderGroups.map((group, index) => /* @__PURE__ */ import_react27.default.createElement(
     "th",
     {
       key: group.key || group.label || index,
@@ -5277,6 +5277,7 @@ var common_default = {
   visibility: "\u0395\u03BC\u03C6\u03AC\u03BD\u03B9\u03C3\u03B7",
   showAnswers: "\u0391\u03C0\u03B1\u03BD\u03C4\u03AE\u03C3\u03B5\u03B9\u03C2",
   showAssignment: "\u0391\u03BD\u03AC\u03B8\u03B5\u03C3\u03B7",
+  statistics: "\u03A3\u03C4\u03B1\u03C4\u03B9\u03C3\u03C4\u03B9\u03BA\u03AC",
   answered: "\u0391\u03C0\u03AC\u03BD\u03C4\u03B7\u03C3\u03B5",
   notAnswered: "\u0394\u03B5\u03BD \u03B1\u03C0\u03AC\u03BD\u03C4\u03B7\u03C3\u03B5",
   enableFeedback: "\u0391\u03BD\u03B1\u03C4\u03C1\u03BF\u03C6\u03BF\u03B4\u03CC\u03C4\u03B7\u03C3\u03B7",
@@ -5957,7 +5958,23 @@ var interface_default = {
       "factorization-lab": [
         {
           value: "1",
-          label: "1. \u03A0\u03B1\u03C1\u03B1\u03B3\u03BF\u03BD\u03C4\u03BF\u03C0\u03BF\u03AF\u03B7\u03C3\u03B7 \u03C4\u03C1\u03B9\u03C9\u03BD\u03CD\u03BC\u03C9\u03BD \u03BC\u03B5 \u03C0\u03BB\u03B1\u03BA\u03AF\u03B4\u03B9\u03B1"
+          label: "1. \u03A0\u03B1\u03C1\u03B1\u03B3\u03BF\u03BD\u03C4\u03BF\u03C0\u03BF\u03AF\u03B7\u03C3\u03B7 \u03C4\u03C1\u03B9\u03C9\u03BD\u03CD\u03BC\u03C9\u03BD \u03BC\u03B5 \u03C0\u03BB\u03B1\u03BA\u03AF\u03B4\u03B9\u03B1 (\u{1F9F1})"
+        },
+        {
+          value: "2",
+          label: "2. \u039A\u03BF\u03B9\u03BD\u03CC\u03C2 \u03C0\u03B1\u03C1\u03AC\u03B3\u03BF\u03BD\u03C4\u03B1\u03C2 (\u25A6)"
+        },
+        {
+          value: "3",
+          label: "3. \u039F\u03BC\u03B1\u03B4\u03BF\u03C0\u03BF\u03AF\u03B7\u03C3\u03B7 (\u{1F9E9})"
+        },
+        {
+          value: "4",
+          label: "4. \u03A0\u03B1\u03C1\u03B1\u03B3\u03BF\u03BD\u03C4\u03BF\u03C0\u03BF\u03AF\u03B7\u03C3\u03B7 \u03C4\u03C1\u03B9\u03C9\u03BD\u03CD\u03BC\u03C9\u03BD \u03BC\u03B5 \u03B1 \u03BA\u03B1\u03B9 \u03B2 (\u25A6)"
+        },
+        {
+          value: "5",
+          label: "5. \u0394\u03B9\u03B1\u03C3\u03C4\u03AC\u03C3\u03B5\u03B9\u03C2 \u039F\u03C1\u03B8\u03BF\u03B3\u03C9\u03BD\u03AF\u03BF\u03C5 (\u{1F9F1})"
         }
       ]
     },
@@ -6409,6 +6426,7 @@ var common_default2 = {
   visibility: "Display",
   showAnswers: "Answers",
   showAssignment: "Assignment",
+  statistics: "Statistics",
   answered: "Answered",
   notAnswered: "Not answered",
   enableFeedback: "Feedback",
@@ -7117,7 +7135,23 @@ var interface_default2 = {
       "factorization-lab": [
         {
           value: "1",
-          label: "1. Factor trinomials with algebra tiles"
+          label: "1. Factor trinomials with algebra tiles (\u{1F9F1})"
+        },
+        {
+          value: "2",
+          label: "2. Common factor (\u25A6)"
+        },
+        {
+          value: "3",
+          label: "3. Grouping (\u{1F9E9})"
+        },
+        {
+          value: "4",
+          label: "4. Factor trinomials with \u03B1 and \u03B2 (\u25A6)"
+        },
+        {
+          value: "5",
+          label: "5. Rectangle Dimensions (\u{1F9F1})"
         }
       ]
     },
